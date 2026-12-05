@@ -503,7 +503,7 @@ function reportBrokenMappings(array $components): array
 
 function request(string $url): string
 {
-    $headers = ['User-Agent: onelegstudios-laravel-refit', 'Accept: application/vnd.github+json'];
+    $headers = ['User-Agent: onelegdev-laravel-refit', 'Accept: application/vnd.github+json'];
     $token = getenv('GITHUB_TOKEN') ?: getenv('GH_TOKEN');
 
     // Only the API reads the token; raw.githubusercontent.com is public.

@@ -7,7 +7,7 @@ order: 1
 # Setup
 
 ```bash
-git clone git@github.com:onelegstudios/refit.git
+git clone git@github.com:onelegdev/refit.git
 cd refit
 composer install
 ```

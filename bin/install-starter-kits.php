@@ -277,7 +277,7 @@ function linkPackage(string $composer, string $path, string $package): bool
 
     $steps = [
         [$composer, 'config', 'repositories.refit', '--json', (string) $repository],
-        [$composer, 'require', '--dev', '--no-interaction', 'onelegstudios/refit:*@dev'],
+        [$composer, 'require', '--dev', '--no-interaction', 'onelegdev/refit:*@dev'],
     ];
 
     foreach ($steps as $step) {

@@ -1,13 +1,13 @@
 {
   "$schema": "https://getcomposer.org/schema.json",
-  "name": "onelegstudios/refit",
+  "name": "onelegdev/refit",
   "description": "Refit the starter - One-time scaffolding for Laravel's Livewire starter kit.",
   "keywords": [
     "laravel",
-    "onelegstudios",
+    "onelegdev",
     "refit"
   ],
-  "homepage": "https://github.com/onelegstudios/refit",
+  "homepage": "https://github.com/onelegdev/refit",
   "license": "MIT",
   "authors": [
     {

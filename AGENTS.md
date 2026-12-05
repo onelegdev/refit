@@ -4,14 +4,14 @@ This repository is a Laravel package. Keep the package focused, idiomatic, and e
 
 Refit is in `0.x`. The shipped `Task` and `Action` contracts are what third-party tasks are written against, so treat them as the public surface; the rest of the internals may still move between minor versions.
 
-`onelegstudios/refit` is a dev-only Laravel package (PHP 8.3+, Laravel 13) that customises a freshly installed Livewire + Flux starter kit. A single interactive command, `php artisan refit`, picks an icon set and a list of structural tasks, shows the plan, and applies it.
+`onelegdev/refit` is a dev-only Laravel package (PHP 8.3+, Laravel 13) that customises a freshly installed Livewire + Flux starter kit. A single interactive command, `php artisan refit`, picks an icon set and a list of structural tasks, shows the plan, and applies it.
 
 It is one-time scaffolding: it rewrites files in place, the changes are one-way and not idempotent, and the command offers to uninstall itself when it finishes.
 
 ## Package Conventions
 
 - Use Laravel-native package APIs and the existing service provider shape before adding abstractions.
-- Keep package names, namespaces, Composer metadata, publish tags, documentation, and examples aligned with `onelegstudios/refit`.
+- Keep package names, namespaces, Composer metadata, publish tags, documentation, and examples aligned with `onelegdev/refit`.
 - Add only the files and dependencies needed for the package behavior being implemented.
 - Prefer explicit Laravel package code over helper abstractions unless the extension point is real.
 - Keep tests focused on observable package behavior through public APIs, service provider wiring, commands, routes, published resources, and documentation promises.

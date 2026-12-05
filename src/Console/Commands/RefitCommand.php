@@ -777,7 +777,7 @@ class RefitCommand extends Command
 
         $this->removePublishedConfig();
 
-        $this->components->info('Run: composer remove --dev onelegstudios/refit');
+        $this->components->info('Run: composer remove --dev onelegdev/refit');
     }
 
     /**

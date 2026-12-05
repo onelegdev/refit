@@ -60,7 +60,7 @@ Everything else — the version regex, the major-directory mapping, the
 concurrency group, the secrets-in-a-step-output skip pattern — applies unchanged
 to any package. This is the highest-value extraction available.
 
-Shape: move it to `onelegstudios/.github` as a `workflow_call` workflow, taking
+Shape: move it to `onelegdev/.github` as a `workflow_call` workflow, taking
 `project` as an input and deriving the site path and commit message from it.
 Each package repo then carries a stub:
 
@@ -74,7 +74,7 @@ on:
 
 jobs:
   publish:
-    uses: onelegstudios/.github/.github/workflows/publish-docs.yml@v1
+    uses: onelegdev/.github/.github/workflows/publish-docs.yml@v1
     with:
       project: refit
     secrets: inherit
@@ -102,7 +102,7 @@ reusable PHP. It should still stay in the website repo.
 
 Revisit only if a second site ever needs to host the same docs.
 
-## 3. The one genuine Composer package — `onelegstudios/docs-kit` (dev-only)
+## 3. The one genuine Composer package — `onelegdev/docs-kit` (dev-only)
 
 Not the publisher, not the host: the **local preview and the linting**.
 
