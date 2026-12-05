@@ -1,8 +1,8 @@
 {
     "repo": "lucide-icons/lucide",
-    "ref": "1.82.0",
-    "commit": "9cb3934c3628dfe3fbb34bc4c12209b2cee3a49f",
-    "downloaded_at": "2026-11-27T10:25:15+00:00",
+    "ref": "1.88.0",
+    "commit": "2f44fd7ca3943a86f73de4416ab316c8261eb232",
+    "downloaded_at": "2026-12-05T21:53:42+00:00",
     "icons": [
         "book-open-text",
         "calendar",
