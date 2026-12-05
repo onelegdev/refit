@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Libraries\Flux\Pro;
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\ProjectDetector;
-use Onelegstudios\Refit\Tasks\RemoveFluxProSource;
+use Onelegdev\Refit\Libraries\Flux\Pro;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Tasks\RemoveFluxProSource;
 
 /**
  * The Dependencies stage a Flux Pro answer contributes, as described lines.

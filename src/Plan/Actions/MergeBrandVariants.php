@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Take out the branch that chose between two brands, now that there is one.

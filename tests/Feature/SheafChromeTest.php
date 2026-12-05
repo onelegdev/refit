@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Icons\IconMap;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Icons\IconMap;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Project\ProjectDetector;
 
 it('writes the chrome stubs in Sheaf\'s vocabulary, not Flux\'s', function (): void {
     // The stubs are hand-written Sheaf markup, so they should not be leaning on

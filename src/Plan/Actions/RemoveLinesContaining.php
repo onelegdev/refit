@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Contracts\Action;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Contracts\Action;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
 
 final class RemoveLinesContaining implements Action
 {

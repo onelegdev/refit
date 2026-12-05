@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Icons\IconMap;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Actions\SwitchIconSet;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\ComponentStyle;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Icons\IconMap;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Actions\SwitchIconSet;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\ComponentStyle;
+use Onelegdev\Refit\Project\Project;
 
 function phosphorSwitch(): SwitchIconSet
 {

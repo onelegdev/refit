@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan;
+namespace Onelegdev\Refit\Plan;
 
 use Closure;
-use Onelegstudios\Refit\Contracts\Action;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Contracts\Action;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Executes a confirmed plan.

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Libraries\Flux;
+namespace Onelegdev\Refit\Libraries\Flux;
 
-use Onelegstudios\Refit\Icons\IconMap;
+use Onelegdev\Refit\Icons\IconMap;
 use RuntimeException;
 
 /**

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Appearance;
+namespace Onelegdev\Refit\Appearance;
 
-use Onelegstudios\Refit\Contracts\Library;
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Actions\RebindAppearanceToTheme;
+use Onelegdev\Refit\Contracts\Library;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Actions\RebindAppearanceToTheme;
 
 /**
  * How one library's JavaScript holds the appearance, and how to write to it.

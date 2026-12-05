@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Avatar;
+namespace Onelegdev\Refit\Avatar;
 
-use Onelegstudios\Refit\Project\ComponentStyle;
-use Onelegstudios\Refit\Tasks\MoveComponentsOutOfPages;
-use Onelegstudios\Refit\Tasks\ProfileImage;
+use Onelegdev\Refit\Project\ComponentStyle;
+use Onelegdev\Refit\Tasks\MoveComponentsOutOfPages;
+use Onelegdev\Refit\Tasks\ProfileImage;
 use RuntimeException;
 
 /**

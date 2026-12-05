@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Tasks;
+namespace Onelegdev\Refit\Tasks;
 
-use Onelegstudios\Refit\Contracts\Asks;
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Actions\OfferDeveloperLogins;
-use Onelegstudios\Refit\Plan\Actions\RunProcess;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Questions\Answers;
-use Onelegstudios\Refit\Questions\Question;
-use Onelegstudios\Refit\Support\Composer;
+use Onelegdev\Refit\Contracts\Asks;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Actions\OfferDeveloperLogins;
+use Onelegdev\Refit\Plan\Actions\RunProcess;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Questions\Answers;
+use Onelegdev\Refit\Questions\Question;
+use Onelegdev\Refit\Support\Composer;
 
 /**
  * Offer one-click developer logins under the login form.

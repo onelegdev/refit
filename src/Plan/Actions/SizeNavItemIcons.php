@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Give a nav item's icon back the size a second escape takes off it.

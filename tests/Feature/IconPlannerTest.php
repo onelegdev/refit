@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Icons\IconScanner;
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Libraries\Flux\IconPlanner;
-use Onelegstudios\Refit\Libraries\Flux\OverrideGenerator;
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Plan\Applier;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Icons\IconScanner;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Libraries\Flux\IconPlanner;
+use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Plan\Applier;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\ProjectDetector;
 
 /**
  * @return array{Plan, Report}

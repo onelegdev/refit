@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Tests;
+namespace Onelegdev\Refit\Tests;
 
-use Onelegstudios\Refit\RefitServiceProvider;
+use Onelegdev\Refit\RefitServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Applier;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Applier;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Project\ProjectDetector;
 
 /**
  * Tear one library out of a throwaway copy of a fixture.

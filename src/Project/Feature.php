@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Project;
+namespace Onelegdev\Refit\Project;
 
 /**
  * Optional starter kit features that survive into the installed application.

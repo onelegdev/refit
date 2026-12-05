@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Blade\TagParser;
-use Onelegstudios\Refit\Icons\IconMap;
-use Onelegstudios\Refit\Icons\IconScanner;
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Libraries\Flux\OwnedIcons;
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegstudios\Refit\Libraries\Sheaf\Components;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Actions\OrderThemeImport;
-use Onelegstudios\Refit\Plan\Actions\WireSheafRuntimes;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Project\ProjectDetector;
-use Onelegstudios\Refit\Tests\TestCase;
+use Onelegdev\Refit\Blade\TagParser;
+use Onelegdev\Refit\Icons\IconMap;
+use Onelegdev\Refit\Icons\IconScanner;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Libraries\Flux\OwnedIcons;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
+use Onelegdev\Refit\Libraries\Sheaf\Components;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Actions\OrderThemeImport;
+use Onelegdev\Refit\Plan\Actions\WireSheafRuntimes;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Tests\TestCase;
 
 uses(TestCase::class)->in(__DIR__);
 

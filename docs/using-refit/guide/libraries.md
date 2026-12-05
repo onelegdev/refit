@@ -685,7 +685,7 @@ falling back to a default you did not ask for.
 
 ## Adding your own
 
-A library is a class implementing `Onelegstudios\Refit\Contracts\Library`,
+A library is a class implementing `Onelegdev\Refit\Contracts\Library`,
 registered the same way tasks are — in `config/refit.php`, or from a service
 provider with `Refit::library(new YourLibrary)`. See
 [Component mapping](/docs/development/internals/component-mapping) for what the

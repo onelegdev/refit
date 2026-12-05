@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Tests\Doubles;
+namespace Onelegdev\Refit\Tests\Doubles;
 
-use Onelegstudios\Refit\Contracts\Asks;
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Plan\Actions\WriteFile;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Questions\Answers;
-use Onelegstudios\Refit\Questions\Question;
-use Onelegstudios\Refit\Tasks\TaskGroup;
+use Onelegdev\Refit\Contracts\Asks;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Plan\Actions\WriteFile;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Questions\Answers;
+use Onelegdev\Refit\Questions\Question;
+use Onelegdev\Refit\Tasks\TaskGroup;
 
 /**
  * A task with follow-up questions, standing in for one refit ships.

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Project\ComponentStyle;
-use Onelegstudios\Refit\Project\Feature;
-use Onelegstudios\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Project\ComponentStyle;
+use Onelegdev\Refit\Project\Feature;
+use Onelegdev\Refit\Project\ProjectDetector;
 
 it('detects the component style each variant ships', function (string $kit, ComponentStyle $style): void {
     expect(detectFixture($kit)->componentStyle)->toBe($style);

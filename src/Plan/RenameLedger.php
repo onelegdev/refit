@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan;
+namespace Onelegdev\Refit\Plan;
 
 /**
  * Renames discovered while the plan is running.

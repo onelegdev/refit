@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Libraries\Sheaf;
+namespace Onelegdev\Refit\Libraries\Sheaf;
 
-use Onelegstudios\Refit\Icons\IconMap;
-use Onelegstudios\Refit\Plan\Actions\ShapeBadgePills;
-use Onelegstudios\Refit\Plan\Actions\SizeOutlineButtonIcons;
-use Onelegstudios\Refit\Plan\Actions\WrapControlsInFields;
+use Onelegdev\Refit\Icons\IconMap;
+use Onelegdev\Refit\Plan\Actions\ShapeBadgePills;
+use Onelegdev\Refit\Plan\Actions\SizeOutlineButtonIcons;
+use Onelegdev\Refit\Plan\Actions\WrapControlsInFields;
 
 /**
  * Curated translations from Flux's components to Sheaf's.

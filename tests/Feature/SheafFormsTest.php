@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Actions\WireSheafRuntimes;
-use Onelegstudios\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Actions\WireSheafRuntimes;
+use Onelegdev\Refit\Project\ProjectDetector;
 
 it('lets the two-factor QR keep the colour Sheaf\'s icon would paint over', function (): void {
     $root = sheafKit('livewire');

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Project;
+namespace Onelegdev\Refit\Project;
 
 /**
  * How the starter kit lays out its Livewire components.

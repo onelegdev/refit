@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Project;
+namespace Onelegdev\Refit\Project;
 
 /**
  * A UI library that is actually installed in the project.

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Blade\Attribute;
-use Onelegstudios\Refit\Blade\Tag;
-use Onelegstudios\Refit\Blade\TagRewriter;
-use Onelegstudios\Refit\Libraries\Vocabulary;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Blade\Attribute;
+use Onelegdev\Refit\Blade\Tag;
+use Onelegdev\Refit\Blade\TagRewriter;
+use Onelegdev\Refit\Libraries\Vocabulary;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Take `variant="solid"` off the icons that are becoming Lucide.

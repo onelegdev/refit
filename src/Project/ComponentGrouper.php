@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Project;
+namespace Onelegdev\Refit\Project;
 
 /**
  * Decide which subfolder each loose anonymous component belongs in.

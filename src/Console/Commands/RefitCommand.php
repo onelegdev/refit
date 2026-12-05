@@ -2,31 +2,31 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Console\Commands;
+namespace Onelegdev\Refit\Console\Commands;
 
 use Closure;
 use Illuminate\Console\Command;
 use JsonException;
-use Onelegstudios\Refit\Contracts\Action;
-use Onelegstudios\Refit\Contracts\Asks;
-use Onelegstudios\Refit\Contracts\Library;
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Layouts\LayoutChoice;
-use Onelegstudios\Refit\Libraries\Flux\Pro;
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Plan\Actions\RunProcess;
-use Onelegstudios\Refit\Plan\Applier;
-use Onelegstudios\Refit\Plan\DependencyFailed;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Project\ProjectDetector;
-use Onelegstudios\Refit\Questions\Answers;
-use Onelegstudios\Refit\Questions\Question;
-use Onelegstudios\Refit\Refit;
-use Onelegstudios\Refit\Support\Git;
+use Onelegdev\Refit\Contracts\Action;
+use Onelegdev\Refit\Contracts\Asks;
+use Onelegdev\Refit\Contracts\Library;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Layouts\LayoutChoice;
+use Onelegdev\Refit\Libraries\Flux\Pro;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Plan\Actions\RunProcess;
+use Onelegdev\Refit\Plan\Applier;
+use Onelegdev\Refit\Plan\DependencyFailed;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Questions\Answers;
+use Onelegdev\Refit\Questions\Question;
+use Onelegdev\Refit\Refit;
+use Onelegdev\Refit\Support\Git;
 
 use function Laravel\Prompts\confirm;
 use function Laravel\Prompts\multiselect;

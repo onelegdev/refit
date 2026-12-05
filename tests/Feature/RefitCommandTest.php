@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Blade\TagParser;
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Project\ProjectDetector;
-use Onelegstudios\Refit\Refit;
+use Onelegdev\Refit\Blade\TagParser;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Refit;
 
 it('keeps every library and icon hint short enough to survive the prompt box', function (): void {
     // Both are select() prompts, whose info line is truncated to the box width.

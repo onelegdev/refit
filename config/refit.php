@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Tasks\DarkModeSwitch;
-use Onelegstudios\Refit\Tasks\FlattenLayouts;
-use Onelegstudios\Refit\Tasks\IconButtons;
-use Onelegstudios\Refit\Tasks\IconSettings;
-use Onelegstudios\Refit\Tasks\KeepOneLayout;
-use Onelegstudios\Refit\Tasks\LoginLinks;
-use Onelegstudios\Refit\Tasks\MoveAuthViewsOutOfPages;
-use Onelegstudios\Refit\Tasks\MoveComponentsOutOfPages;
-use Onelegstudios\Refit\Tasks\NamespaceComponents;
-use Onelegstudios\Refit\Tasks\OpenLayoutsToGuests;
-use Onelegstudios\Refit\Tasks\PositionToasts;
-use Onelegstudios\Refit\Tasks\ProfileImage;
-use Onelegstudios\Refit\Tasks\PromotePartialsToComponents;
-use Onelegstudios\Refit\Tasks\RemoveFluxOverrides;
-use Onelegstudios\Refit\Tasks\RemoveFluxProSource;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Tasks\DarkModeSwitch;
+use Onelegdev\Refit\Tasks\FlattenLayouts;
+use Onelegdev\Refit\Tasks\IconButtons;
+use Onelegdev\Refit\Tasks\IconSettings;
+use Onelegdev\Refit\Tasks\KeepOneLayout;
+use Onelegdev\Refit\Tasks\LoginLinks;
+use Onelegdev\Refit\Tasks\MoveAuthViewsOutOfPages;
+use Onelegdev\Refit\Tasks\MoveComponentsOutOfPages;
+use Onelegdev\Refit\Tasks\NamespaceComponents;
+use Onelegdev\Refit\Tasks\OpenLayoutsToGuests;
+use Onelegdev\Refit\Tasks\PositionToasts;
+use Onelegdev\Refit\Tasks\ProfileImage;
+use Onelegdev\Refit\Tasks\PromotePartialsToComponents;
+use Onelegdev\Refit\Tasks\RemoveFluxOverrides;
+use Onelegdev\Refit\Tasks\RemoveFluxProSource;
 
 return [
 

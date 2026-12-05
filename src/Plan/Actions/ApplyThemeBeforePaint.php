@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Libraries\Flux\Teardown;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Libraries\Flux\Teardown;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Put the theme on the document before the browser paints it, and keep it there.

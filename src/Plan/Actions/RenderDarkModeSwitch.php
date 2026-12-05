@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Appearance\SwitchVariant;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Tasks\DarkModeSwitch;
+use Onelegdev\Refit\Appearance\SwitchVariant;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Tasks\DarkModeSwitch;
 
 /**
  * Put the dark mode switch in the shell, beside the user menu.

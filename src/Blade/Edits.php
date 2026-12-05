@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Blade;
+namespace Onelegdev\Refit\Blade;
 
 use InvalidArgumentException;
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Plan\Actions\RemoveBladeDirectives;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\ComponentStyle;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Plan\Actions\RemoveBladeDirectives;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\ComponentStyle;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * The sweep's transform, on one file's worth of source.

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan;
+namespace Onelegdev\Refit\Plan;
 
-use Onelegstudios\Refit\Contracts\Action;
-use Onelegstudios\Refit\Plan\Actions\WriteFile;
+use Onelegdev\Refit\Contracts\Action;
+use Onelegdev\Refit\Plan\Actions\WriteFile;
 
 /**
  * The complete set of changes refit intends to make.

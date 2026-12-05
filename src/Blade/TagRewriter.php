@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Blade;
+namespace Onelegdev\Refit\Blade;
 
 /**
  * Targeted rewrites over Blade component tags.

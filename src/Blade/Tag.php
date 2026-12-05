@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Blade;
+namespace Onelegdev\Refit\Blade;
 
 /**
  * An opening or self-closing Blade component tag.

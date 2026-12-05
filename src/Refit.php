@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit;
+namespace Onelegdev\Refit;
 
-use Onelegstudios\Refit\Contracts\Library;
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Contracts\Library;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * The task and library registry.

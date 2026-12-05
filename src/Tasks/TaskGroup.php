@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Tasks;
+namespace Onelegdev\Refit\Tasks;
 
 /**
  * What kind of decision a task is, which is also the order it is offered in.

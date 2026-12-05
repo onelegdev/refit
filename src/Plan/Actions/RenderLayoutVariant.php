@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Blade\TagRewriter;
-use Onelegstudios\Refit\Contracts\Action;
-use Onelegstudios\Refit\Layouts\LayoutFamily;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Blade\TagRewriter;
+use Onelegdev\Refit\Contracts\Action;
+use Onelegdev\Refit\Layouts\LayoutFamily;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Point a delegating layout at a different variant.

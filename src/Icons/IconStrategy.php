@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Icons;
+namespace Onelegdev\Refit\Icons;
 
-use Onelegstudios\Refit\Contracts\Library;
+use Onelegdev\Refit\Contracts\Library;
 
 /**
  * What to do about the starter kit's mixed icon set.

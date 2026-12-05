@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Libraries;
+namespace Onelegdev\Refit\Libraries;
 
-use Onelegstudios\Refit\Contracts\Library;
-use Onelegstudios\Refit\Icons\IconScanner;
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Libraries\Flux\IconPlanner;
-use Onelegstudios\Refit\Libraries\Flux\OverrideGenerator;
-use Onelegstudios\Refit\Libraries\Flux\Teardown;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\LibraryInstall;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Support\Composer;
+use Onelegdev\Refit\Contracts\Library;
+use Onelegdev\Refit\Icons\IconScanner;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Libraries\Flux\IconPlanner;
+use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
+use Onelegdev\Refit\Libraries\Flux\Teardown;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\LibraryInstall;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Support\Composer;
 
 /**
  * Flux — what the Livewire starter kit ships, and the identity target.

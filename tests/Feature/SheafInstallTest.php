@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegstudios\Refit\Libraries\Sheaf\Components;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
+use Onelegdev\Refit\Libraries\Sheaf\Components;
+use Onelegdev\Refit\Libraries\SheafLibrary;
 
 it('installs Sheaf itself rather than refusing to run', function (): void {
     $root = copyFixture('livewire');

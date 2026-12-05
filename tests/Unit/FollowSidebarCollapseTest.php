@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Actions\FollowSidebarCollapse;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\ComponentStyle;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Actions\FollowSidebarCollapse;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\ComponentStyle;
+use Onelegdev\Refit\Project\Project;
 
 function recollapse(string $source, string $path = 'resources/views/components/⚡team-switcher.blade.php'): string
 {

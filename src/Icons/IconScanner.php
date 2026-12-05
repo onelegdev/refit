@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Icons;
+namespace Onelegdev\Refit\Icons;
 
 use FilesystemIterator;
-use Onelegstudios\Refit\Blade\TagParser;
-use Onelegstudios\Refit\Libraries\Vocabulary;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Blade\TagParser;
+use Onelegdev\Refit\Libraries\Vocabulary;
+use Onelegdev\Refit\Project\Project;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 

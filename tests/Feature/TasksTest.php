@@ -2,37 +2,37 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Avatar\Uploader;
-use Onelegstudios\Refit\Contracts\Library;
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Libraries\Flux\OverrideGenerator;
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Actions\ResolveAvatarUrl;
-use Onelegstudios\Refit\Plan\Applier;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Feature;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Project\ProjectDetector;
-use Onelegstudios\Refit\Questions\Answers;
-use Onelegstudios\Refit\Refit;
-use Onelegstudios\Refit\Tasks\DarkModeSwitch;
-use Onelegstudios\Refit\Tasks\FlattenLayouts;
-use Onelegstudios\Refit\Tasks\IconButtons;
-use Onelegstudios\Refit\Tasks\IconSettings;
-use Onelegstudios\Refit\Tasks\KeepOneLayout;
-use Onelegstudios\Refit\Tasks\LoginLinks;
-use Onelegstudios\Refit\Tasks\MoveAuthViewsOutOfPages;
-use Onelegstudios\Refit\Tasks\MoveComponentsOutOfPages;
-use Onelegstudios\Refit\Tasks\NamespaceComponents;
-use Onelegstudios\Refit\Tasks\OpenLayoutsToGuests;
-use Onelegstudios\Refit\Tasks\PositionToasts;
-use Onelegstudios\Refit\Tasks\ProfileImage;
-use Onelegstudios\Refit\Tasks\PromotePartialsToComponents;
-use Onelegstudios\Refit\Tasks\RemoveFluxOverrides;
-use Onelegstudios\Refit\Tasks\RemoveFluxProSource;
+use Onelegdev\Refit\Avatar\Uploader;
+use Onelegdev\Refit\Contracts\Library;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Actions\ResolveAvatarUrl;
+use Onelegdev\Refit\Plan\Applier;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Feature;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Questions\Answers;
+use Onelegdev\Refit\Refit;
+use Onelegdev\Refit\Tasks\DarkModeSwitch;
+use Onelegdev\Refit\Tasks\FlattenLayouts;
+use Onelegdev\Refit\Tasks\IconButtons;
+use Onelegdev\Refit\Tasks\IconSettings;
+use Onelegdev\Refit\Tasks\KeepOneLayout;
+use Onelegdev\Refit\Tasks\LoginLinks;
+use Onelegdev\Refit\Tasks\MoveAuthViewsOutOfPages;
+use Onelegdev\Refit\Tasks\MoveComponentsOutOfPages;
+use Onelegdev\Refit\Tasks\NamespaceComponents;
+use Onelegdev\Refit\Tasks\OpenLayoutsToGuests;
+use Onelegdev\Refit\Tasks\PositionToasts;
+use Onelegdev\Refit\Tasks\ProfileImage;
+use Onelegdev\Refit\Tasks\PromotePartialsToComponents;
+use Onelegdev\Refit\Tasks\RemoveFluxOverrides;
+use Onelegdev\Refit\Tasks\RemoveFluxProSource;
 
 /**
  * Run one task against a throwaway copy of a fixture.

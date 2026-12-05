@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Contracts;
+namespace Onelegdev\Refit\Contracts;
 
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * One reversible-on-paper change to the project.

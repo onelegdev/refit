@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Questions;
+namespace Onelegdev\Refit\Questions;
 
-use Onelegstudios\Refit\Contracts\Asks;
+use Onelegdev\Refit\Contracts\Asks;
 
 /**
  * What a task's own questions were answered with.

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Project;
+namespace Onelegdev\Refit\Project;
 
-use Onelegstudios\Refit\Contracts\Library;
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Layouts\LayoutChoice;
-use Onelegstudios\Refit\Layouts\LayoutFamily;
+use Onelegdev\Refit\Contracts\Library;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Layouts\LayoutChoice;
+use Onelegdev\Refit\Layouts\LayoutFamily;
 use Symfony\Component\Finder\Finder;
 
 /**

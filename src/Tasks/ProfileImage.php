@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Tasks;
+namespace Onelegdev\Refit\Tasks;
 
-use Onelegstudios\Refit\Avatar\Uploader;
-use Onelegstudios\Refit\Contracts\Asks;
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Plan\Actions\RenderAvatarUploader;
-use Onelegstudios\Refit\Plan\Actions\ResolveAvatarUrl;
-use Onelegstudios\Refit\Plan\Actions\RunProcess;
-use Onelegstudios\Refit\Plan\Actions\ShowAvatarInChrome;
-use Onelegstudios\Refit\Plan\Actions\WriteFile;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Feature;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Questions\Answers;
-use Onelegstudios\Refit\Questions\Question;
+use Onelegdev\Refit\Avatar\Uploader;
+use Onelegdev\Refit\Contracts\Asks;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Plan\Actions\RenderAvatarUploader;
+use Onelegdev\Refit\Plan\Actions\ResolveAvatarUrl;
+use Onelegdev\Refit\Plan\Actions\RunProcess;
+use Onelegdev\Refit\Plan\Actions\ShowAvatarInChrome;
+use Onelegdev\Refit\Plan\Actions\WriteFile;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Feature;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Questions\Answers;
+use Onelegdev\Refit\Questions\Question;
 
 /**
  * Let the user upload a profile image, and keep it.

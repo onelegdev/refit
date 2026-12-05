@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Support;
+namespace Onelegdev\Refit\Support;
 
 /**
  * Reads a project's Composer files.

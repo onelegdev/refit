@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Libraries;
+namespace Onelegdev\Refit\Libraries;
 
 /**
  * How one UI library spells its component tags, names its icons, and asks for a

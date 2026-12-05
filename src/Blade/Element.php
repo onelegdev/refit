@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Blade;
+namespace Onelegdev\Refit\Blade;
 
 /**
  * An element and the source it encloses: an opening tag paired with the closing

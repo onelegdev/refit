@@ -2,31 +2,31 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Tasks;
+namespace Onelegdev\Refit\Tasks;
 
-use Onelegstudios\Refit\Appearance\SwitchComponent;
-use Onelegstudios\Refit\Appearance\SwitchControls;
-use Onelegstudios\Refit\Appearance\SwitchVariant;
-use Onelegstudios\Refit\Appearance\ThemeRuntime;
-use Onelegstudios\Refit\Contracts\Asks;
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Icons\IconMap;
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Libraries\Flux\OverrideGenerator;
-use Onelegstudios\Refit\Libraries\Flux\Overrides;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Actions\DeleteFile;
-use Onelegstudios\Refit\Plan\Actions\DropAppearanceRow;
-use Onelegstudios\Refit\Plan\Actions\RemoveLinesContaining;
-use Onelegstudios\Refit\Plan\Actions\RenameRouteReferences;
-use Onelegstudios\Refit\Plan\Actions\RenderDarkModeSwitch;
-use Onelegstudios\Refit\Plan\Actions\WriteFile;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Questions\Answers;
-use Onelegstudios\Refit\Questions\Question;
+use Onelegdev\Refit\Appearance\SwitchComponent;
+use Onelegdev\Refit\Appearance\SwitchControls;
+use Onelegdev\Refit\Appearance\SwitchVariant;
+use Onelegdev\Refit\Appearance\ThemeRuntime;
+use Onelegdev\Refit\Contracts\Asks;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Icons\IconMap;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
+use Onelegdev\Refit\Libraries\Flux\Overrides;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Actions\DeleteFile;
+use Onelegdev\Refit\Plan\Actions\DropAppearanceRow;
+use Onelegdev\Refit\Plan\Actions\RemoveLinesContaining;
+use Onelegdev\Refit\Plan\Actions\RenameRouteReferences;
+use Onelegdev\Refit\Plan\Actions\RenderDarkModeSwitch;
+use Onelegdev\Refit\Plan\Actions\WriteFile;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Questions\Answers;
+use Onelegdev\Refit\Questions\Question;
 use Symfony\Component\Finder\Finder;
 
 /**

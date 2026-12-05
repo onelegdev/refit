@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Libraries\Flux;
+namespace Onelegdev\Refit\Libraries\Flux;
 
-use Onelegstudios\Refit\Plan\Actions\DeleteFile;
-use Onelegstudios\Refit\Plan\Actions\RemoveBladeDirectives;
-use Onelegstudios\Refit\Plan\Actions\RemoveDirectoryIfEmpty;
-use Onelegstudios\Refit\Plan\Actions\RemoveLinesContaining;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Plan\Actions\DeleteFile;
+use Onelegdev\Refit\Plan\Actions\RemoveBladeDirectives;
+use Onelegdev\Refit\Plan\Actions\RemoveDirectoryIfEmpty;
+use Onelegdev\Refit\Plan\Actions\RemoveLinesContaining;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Take Flux's remaining traces out of a project that has moved off it.

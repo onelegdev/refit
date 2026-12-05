@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Tasks;
+namespace Onelegdev\Refit\Tasks;
 
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Layouts\LayoutFamily;
-use Onelegstudios\Refit\Plan\Actions\ApplyLedgerRenames;
-use Onelegstudios\Refit\Plan\Actions\FlattenLayoutFamily;
-use Onelegstudios\Refit\Plan\Actions\RemoveDirectoryIfEmpty;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\RenameLedger;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Layouts\LayoutFamily;
+use Onelegdev\Refit\Plan\Actions\ApplyLedgerRenames;
+use Onelegdev\Refit\Plan\Actions\FlattenLayoutFamily;
+use Onelegdev\Refit\Plan\Actions\RemoveDirectoryIfEmpty;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\RenameLedger;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Put every layout in the layouts directory, and lose the folders.

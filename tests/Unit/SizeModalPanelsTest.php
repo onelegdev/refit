@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Plan\Actions\SizeModalPanels;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\ComponentStyle;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Plan\Actions\SizeModalPanels;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\ComponentStyle;
+use Onelegdev\Refit\Project\Project;
 
 function sizeModals(string $source, ?Report $report = null, string $path = 'resources/views/pages/settings/security.blade.php'): string
 {

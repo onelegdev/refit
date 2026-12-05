@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Blade\Attribute;
-use Onelegstudios\Refit\Blade\Tag;
-use Onelegstudios\Refit\Blade\TagRewriter;
+use Onelegdev\Refit\Blade\Attribute;
+use Onelegdev\Refit\Blade\Tag;
+use Onelegdev\Refit\Blade\TagRewriter;
 
 beforeEach(function (): void {
     $this->rewriter = new TagRewriter;

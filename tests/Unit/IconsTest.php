@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Icons\IconMap;
-use Onelegstudios\Refit\Libraries\Flux\Internals;
-use Onelegstudios\Refit\Libraries\Flux\OverrideGenerator;
-use Onelegstudios\Refit\Libraries\Flux\OwnedIcons;
-use Onelegstudios\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Icons\IconMap;
+use Onelegdev\Refit\Libraries\Flux\Internals;
+use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
+use Onelegdev\Refit\Libraries\Flux\OwnedIcons;
+use Onelegdev\Refit\Libraries\FluxLibrary;
 
 it('bundles artwork for every Lucide name it can translate to', function (): void {
     $generator = new OverrideGenerator;

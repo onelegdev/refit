@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Blade\TagParser;
+use Onelegdev\Refit\Blade\TagParser;
 
 beforeEach(function (): void {
     $this->parser = new TagParser;

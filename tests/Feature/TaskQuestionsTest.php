@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Tests\Doubles\AsksHowToGreet;
+use Onelegdev\Refit\Tests\Doubles\AsksHowToGreet;
 
 /**
  * These run against {@see AsksHowToGreet} rather than one of the asking tasks

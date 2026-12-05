@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Appearance;
+namespace Onelegdev\Refit\Appearance;
 
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegstudios\Refit\Libraries\Sheaf\Components;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Libraries\Vocabulary;
-use Onelegstudios\Refit\Plan\Actions\MuteSecondaryText;
-use Onelegstudios\Refit\Plan\Actions\ShapeSegmentedGroups;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
+use Onelegdev\Refit\Libraries\Sheaf\Components;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Libraries\Vocabulary;
+use Onelegdev\Refit\Plan\Actions\MuteSecondaryText;
+use Onelegdev\Refit\Plan\Actions\ShapeSegmentedGroups;
 
 /**
  * The components one library gives a dark mode switch its parts from.

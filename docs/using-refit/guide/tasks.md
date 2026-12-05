@@ -100,8 +100,8 @@ where the argument is the same one. That is a different pair of names, so refit
 does not assume it — register the task with them to move those too:
 
 ```php
-use Onelegstudios\Refit\Facades\Refit;
-use Onelegstudios\Refit\Tasks\MoveAuthViewsOutOfPages;
+use Onelegdev\Refit\Facades\Refit;
+use Onelegdev\Refit\Tasks\MoveAuthViewsOutOfPages;
 
 Refit::task(new MoveAuthViewsOutOfPages('resources/views/livewire/auth', 'livewire.auth.'));
 ```
@@ -601,8 +601,8 @@ To lay the tree out your own way, register the task with your own map from a
 service provider:
 
 ```php
-use Onelegstudios\Refit\Facades\Refit;
-use Onelegstudios\Refit\Tasks\NamespaceComponents;
+use Onelegdev\Refit\Facades\Refit;
+use Onelegdev\Refit\Tasks\NamespaceComponents;
 
 Refit::task(new NamespaceComponents(['app-logo' => 'marketing/logo'], fallback: 'shared'));
 ```
@@ -753,8 +753,8 @@ and write the names as Heroicons spells them — the set every translation start
 from:
 
 ```php
-use Onelegstudios\Refit\Facades\Refit;
-use Onelegstudios\Refit\Tasks\IconSettings;
+use Onelegdev\Refit\Facades\Refit;
+use Onelegdev\Refit\Tasks\IconSettings;
 
 Refit::task(new IconSettings([...IconSettings::ICONS, 'billing' => 'credit-card']));
 ```
@@ -859,8 +859,8 @@ when the variant declares `@props`, reads `$attributes`, or does not render
 As with the other layout task, pass the families you want to the constructor:
 
 ```php
-use Onelegstudios\Refit\Facades\Refit;
-use Onelegstudios\Refit\Tasks\FlattenLayouts;
+use Onelegdev\Refit\Facades\Refit;
+use Onelegdev\Refit\Tasks\FlattenLayouts;
 
 Refit::task(new FlattenLayouts(['app']));
 ```
@@ -1059,8 +1059,8 @@ own chrome, so it guards the shell in whatever shape it ended up in — folded i
 constructor if your shell is called something else:
 
 ```php
-use Onelegstudios\Refit\Facades\Refit;
-use Onelegstudios\Refit\Tasks\OpenLayoutsToGuests;
+use Onelegdev\Refit\Facades\Refit;
+use Onelegdev\Refit\Tasks\OpenLayoutsToGuests;
 
 Refit::task(new OpenLayoutsToGuests('marketing'));
 ```
@@ -1123,8 +1123,8 @@ replaces refit's rather than adding to it, so spread that one in to keep it, and
 write the names as Heroicons spells them — the set every translation starts from:
 
 ```php
-use Onelegstudios\Refit\Facades\Refit;
-use Onelegstudios\Refit\Tasks\IconButtons;
+use Onelegdev\Refit\Facades\Refit;
+use Onelegdev\Refit\Tasks\IconButtons;
 
 Refit::task(new IconButtons([...IconButtons::ICONS, 'publish' => 'cloud-arrow-up']));
 ```
@@ -1343,8 +1343,8 @@ both. The plan still lists each file it will delete, so a single answer hides
 nothing from the preview. To limit it to one family, register the task yourself:
 
 ```php
-use Onelegstudios\Refit\Facades\Refit;
-use Onelegstudios\Refit\Tasks\KeepOneLayout;
+use Onelegdev\Refit\Facades\Refit;
+use Onelegdev\Refit\Tasks\KeepOneLayout;
 
 Refit::task(new KeepOneLayout(['auth']));
 ```

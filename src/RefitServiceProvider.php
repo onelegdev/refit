@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit;
+namespace Onelegdev\Refit;
 
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
-use Onelegstudios\Refit\Console\Commands\RefitCommand;
-use Onelegstudios\Refit\Contracts\Library;
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Console\Commands\RefitCommand;
+use Onelegdev\Refit\Contracts\Library;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Project\ProjectDetector;
 
 class RefitServiceProvider extends ServiceProvider
 {

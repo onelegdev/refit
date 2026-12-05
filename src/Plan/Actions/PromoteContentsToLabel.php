@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Blade\Edits;
-use Onelegstudios\Refit\Blade\Element;
-use Onelegstudios\Refit\Blade\Nesting;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Blade\Edits;
+use Onelegdev\Refit\Blade\Element;
+use Onelegdev\Refit\Blade\Nesting;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Give Sheaf's label-only items the label Flux read out of their contents.

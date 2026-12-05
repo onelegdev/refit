@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Libraries\Flux;
+namespace Onelegdev\Refit\Libraries\Flux;
 
 use FilesystemIterator;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Project\Project;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 

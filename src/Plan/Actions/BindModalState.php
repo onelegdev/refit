@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Blade\Attribute;
-use Onelegstudios\Refit\Blade\Edits;
-use Onelegstudios\Refit\Blade\Tag;
-use Onelegstudios\Refit\Blade\TagParser;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Blade\Attribute;
+use Onelegdev\Refit\Blade\Edits;
+use Onelegdev\Refit\Blade\Tag;
+use Onelegdev\Refit\Blade\TagParser;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Reconnect the modals the kit opens from PHP rather than from a trigger.

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Contracts\Action;
-use Onelegstudios\Refit\Plan\RenameLedger;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\ComponentGrouper;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Contracts\Action;
+use Onelegdev\Refit\Plan\RenameLedger;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\ComponentGrouper;
+use Onelegdev\Refit\Project\Project;
 use RuntimeException;
 
 /**

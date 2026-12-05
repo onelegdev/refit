@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Plan\Actions\RestoreButtonRow;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\ComponentStyle;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Plan\Actions\RestoreButtonRow;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\ComponentStyle;
+use Onelegdev\Refit\Project\Project;
 
 function rowUp(string $source, string $path = 'resources/views/components/⚡team-switcher.blade.php'): string
 {

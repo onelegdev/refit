@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Libraries\Flux;
+namespace Onelegdev\Refit\Libraries\Flux;
 
-use Onelegstudios\Refit\Icons\IconMap;
-use Onelegstudios\Refit\Icons\IconScanner;
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Libraries\Vocabulary;
-use Onelegstudios\Refit\Plan\Actions\DeleteFile;
-use Onelegstudios\Refit\Plan\Actions\DropSolidIconVariant;
-use Onelegstudios\Refit\Plan\Actions\RemoveDirectoryIfEmpty;
-use Onelegstudios\Refit\Plan\Actions\RewriteIconNames;
-use Onelegstudios\Refit\Plan\Actions\WriteFile;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Icons\IconMap;
+use Onelegdev\Refit\Icons\IconScanner;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Libraries\Vocabulary;
+use Onelegdev\Refit\Plan\Actions\DeleteFile;
+use Onelegdev\Refit\Plan\Actions\DropSolidIconVariant;
+use Onelegdev\Refit\Plan\Actions\RemoveDirectoryIfEmpty;
+use Onelegdev\Refit\Plan\Actions\RewriteIconNames;
+use Onelegdev\Refit\Plan\Actions\WriteFile;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Turns an icon strategy into plan actions, for a project staying on Flux.

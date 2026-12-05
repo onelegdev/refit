@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Contracts;
+namespace Onelegdev\Refit\Contracts;
 
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Questions\Answers;
-use Onelegstudios\Refit\Questions\Question;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Questions\Answers;
+use Onelegdev\Refit\Questions\Question;
 
 /**
  * A task with follow-up questions of its own.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Plan\BladeGuard;
+use Onelegdev\Refit\Plan\BladeGuard;
 
 beforeEach(function (): void {
     $this->guard = new BladeGuard;

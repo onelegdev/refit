@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Contracts;
+namespace Onelegdev\Refit\Contracts;
 
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Refit;
-use Onelegstudios\Refit\Tasks\TaskGroup;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Refit;
+use Onelegdev\Refit\Tasks\TaskGroup;
 
 /**
  * An optional task the user can choose to run.

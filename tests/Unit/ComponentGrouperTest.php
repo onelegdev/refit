@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Project\ComponentGrouper;
+use Onelegdev\Refit\Project\ComponentGrouper;
 
 beforeEach(function (): void {
     $this->grouper = new ComponentGrouper;

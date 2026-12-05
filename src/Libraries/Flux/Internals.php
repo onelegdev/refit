@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Libraries\Flux;
+namespace Onelegdev\Refit\Libraries\Flux;
 
 /**
  * The recorded list of icons Flux renders from inside its own components.

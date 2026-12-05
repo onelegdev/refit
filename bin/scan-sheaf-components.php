@@ -55,8 +55,8 @@ declare(strict_types=1);
 |
 */
 
-use Onelegstudios\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegstudios\Refit\Libraries\Sheaf\Components;
+use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
+use Onelegdev\Refit\Libraries\Sheaf\Components;
 
 require __DIR__.'/../vendor/autoload.php';
 

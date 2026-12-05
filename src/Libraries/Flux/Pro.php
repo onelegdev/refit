@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Libraries\Flux;
+namespace Onelegdev\Refit\Libraries\Flux;
 
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Plan\Actions\RunProcess;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Support\Composer;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Plan\Actions\RunProcess;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Support\Composer;
 
 /**
  * Flux's paid tier, as something a run can add.

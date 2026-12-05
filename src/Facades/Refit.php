@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Facades;
+namespace Onelegdev\Refit\Facades;
 
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @see \Onelegstudios\Refit\Refit
+ * @see \Onelegdev\Refit\Refit
  */
 class Refit extends Facade
 {
     protected static function getFacadeAccessor(): string
     {
-        return \Onelegstudios\Refit\Refit::class;
+        return \Onelegdev\Refit\Refit::class;
     }
 }

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Tasks;
+namespace Onelegdev\Refit\Tasks;
 
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Libraries\Flux\Overrides;
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Plan\Actions\DeleteFile;
-use Onelegstudios\Refit\Plan\Actions\RemoveDirectoryIfEmpty;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Plan\Stage;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Libraries\Flux\Overrides;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Plan\Actions\DeleteFile;
+use Onelegdev\Refit\Plan\Actions\RemoveDirectoryIfEmpty;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Plan\Stage;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Go back to Flux's own components where the kit has replaced them.

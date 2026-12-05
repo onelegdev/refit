@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Tasks\LoginLinks;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Tasks\LoginLinks;
 
 /**
  * Put a block of developer login links under the login form.

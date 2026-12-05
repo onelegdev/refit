@@ -99,7 +99,7 @@ from any service provider, which is how a package ships a task — or a whole
 library — of its own:
 
 ```php
-use Onelegstudios\Refit\Facades\Refit;
+use Onelegdev\Refit\Facades\Refit;
 
 public function boot(): void
 {
@@ -122,7 +122,7 @@ once. Registering an *instance* is also how you reconfigure a shipped task —
 `NamespaceComponents` takes a component map and a fallback folder:
 
 ```php
-use Onelegstudios\Refit\Tasks\NamespaceComponents;
+use Onelegdev\Refit\Tasks\NamespaceComponents;
 
 Refit::task(new NamespaceComponents(
     groups: [

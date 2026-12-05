@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegstudios\Refit\Libraries\Sheaf\Components;
-use Onelegstudios\Refit\Plan\Actions\MapComponentTags;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\ComponentStyle;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
+use Onelegdev\Refit\Libraries\Sheaf\Components;
+use Onelegdev\Refit\Plan\Actions\MapComponentTags;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\ComponentStyle;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * Run the sweep over a snippet, without a filesystem.

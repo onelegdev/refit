@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan\Actions;
+namespace Onelegdev\Refit\Plan\Actions;
 
-use Onelegstudios\Refit\Blade\Attribute;
-use Onelegstudios\Refit\Blade\TagParser;
-use Onelegstudios\Refit\Contracts\Action;
-use Onelegstudios\Refit\Plan\BladeGuard;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Blade\Attribute;
+use Onelegdev\Refit\Blade\TagParser;
+use Onelegdev\Refit\Contracts\Action;
+use Onelegdev\Refit\Plan\BladeGuard;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
 
 /**
  * An action that rewrites every Blade file in the project.

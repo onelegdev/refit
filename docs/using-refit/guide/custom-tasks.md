@@ -6,16 +6,16 @@ order: 6
 
 # Writing your own task
 
-A task is a class implementing `Onelegstudios\Refit\Contracts\Task`. It says when
+A task is a class implementing `Onelegdev\Refit\Contracts\Task`. It says when
 it applies and contributes actions to the plan; refit handles the ordering, the
 preview, and the apply.
 
 ```php
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Plan\{Plan, Report, Stage};
-use Onelegstudios\Refit\Plan\Actions\DeleteFile;
-use Onelegstudios\Refit\Project\{Feature, Project};
-use Onelegstudios\Refit\Tasks\TaskGroup;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Plan\{Plan, Report, Stage};
+use Onelegdev\Refit\Plan\Actions\DeleteFile;
+use Onelegdev\Refit\Project\{Feature, Project};
+use Onelegdev\Refit\Tasks\TaskGroup;
 
 final class DropTheWelcomePage implements Task
 {
@@ -39,7 +39,7 @@ final class DropTheWelcomePage implements Task
 Register it in `config/refit.php`, or from a service provider:
 
 ```php
-use Onelegstudios\Refit\Facades\Refit;
+use Onelegdev\Refit\Facades\Refit;
 
 Refit::task(new DropTheWelcomePage);
 ```
@@ -110,9 +110,9 @@ Implement `Contracts\Asks` alongside `Task`, and refit puts your questions to th
 user once they have picked the task:
 
 ```php
-use Onelegstudios\Refit\Contracts\{Asks, Task};
-use Onelegstudios\Refit\Plan\Actions\AddAttribute;
-use Onelegstudios\Refit\Questions\{Answers, Question};
+use Onelegdev\Refit\Contracts\{Asks, Task};
+use Onelegdev\Refit\Plan\Actions\AddAttribute;
+use Onelegdev\Refit\Questions\{Answers, Question};
 
 final class PositionToasts implements Asks, Task
 {

@@ -12,7 +12,7 @@ declare(strict_types=1);
 | refit bundles can be brought up to date as a reviewable commit rather than
 | drifting silently or being pulled from a runtime dependency.
 |
-| The set is derived from Onelegstudios\Refit\Icons\IconMap: refit only ever
+| The set is derived from Onelegdev\Refit\Icons\IconMap: refit only ever
 | generates the names it can translate, so the map is the single source of
 | truth for what needs to be on disk. Adding a mapping and re-running this is
 | the whole workflow for supporting a new icon.
@@ -40,8 +40,8 @@ declare(strict_types=1);
 |
 */
 
-use Onelegstudios\Refit\Icons\IconMap;
-use Onelegstudios\Refit\Libraries\Flux\OwnedIcons;
+use Onelegdev\Refit\Icons\IconMap;
+use Onelegdev\Refit\Libraries\Flux\OwnedIcons;
 
 require __DIR__.'/../vendor/autoload.php';
 

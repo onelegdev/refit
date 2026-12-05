@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Contracts\Task;
-use Onelegstudios\Refit\Layouts\LayoutChoice;
-use Onelegstudios\Refit\Layouts\LayoutFamily;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Plan\Applier;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Project\ProjectDetector;
-use Onelegstudios\Refit\Questions\Answers;
-use Onelegstudios\Refit\Questions\Question;
-use Onelegstudios\Refit\Tasks\FlattenLayouts;
-use Onelegstudios\Refit\Tasks\KeepOneLayout;
+use Onelegdev\Refit\Contracts\Task;
+use Onelegdev\Refit\Layouts\LayoutChoice;
+use Onelegdev\Refit\Layouts\LayoutFamily;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Plan\Applier;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Questions\Answers;
+use Onelegdev\Refit\Questions\Question;
+use Onelegdev\Refit\Tasks\FlattenLayouts;
+use Onelegdev\Refit\Tasks\KeepOneLayout;
 
 /**
  * The layout answers attached to a throwaway copy of a fixture.

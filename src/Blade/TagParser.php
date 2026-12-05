@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Blade;
+namespace Onelegdev\Refit\Blade;
 
 /**
  * Finds Blade component tags in a template.

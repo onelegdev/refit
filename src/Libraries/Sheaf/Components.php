@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Libraries\Sheaf;
+namespace Onelegdev\Refit\Libraries\Sheaf;
 
-use Onelegstudios\Refit\Libraries\Flux\Internals;
+use Onelegdev\Refit\Libraries\Flux\Internals;
 
 /**
  * The recorded inventory of the components Sheaf ships.

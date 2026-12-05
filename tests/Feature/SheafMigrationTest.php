@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Blade\TagParser;
-use Onelegstudios\Refit\Icons\IconMap;
-use Onelegstudios\Refit\Plan\Actions\OrderThemeImport;
-use Onelegstudios\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Blade\TagParser;
+use Onelegdev\Refit\Icons\IconMap;
+use Onelegdev\Refit\Plan\Actions\OrderThemeImport;
+use Onelegdev\Refit\Project\ProjectDetector;
 
 it('leaves no Flux tag behind anywhere in the tree', function (string $kit): void {
     $root = migratedSheafKit($kit);

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Plan\Actions\ShadeSubtleSeparators;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\ComponentStyle;
-use Onelegstudios\Refit\Project\Project;
+use Onelegdev\Refit\Plan\Actions\ShadeSubtleSeparators;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\ComponentStyle;
+use Onelegdev\Refit\Project\Project;
 
 const SUBTLE_SHADE = '[&:empty]:bg-zinc-800/5 dark:[&:empty]:bg-white/10 [&>div:empty]:bg-zinc-800/5 dark:[&>div:empty]:bg-white/10';
 

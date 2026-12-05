@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Blade\TagParser;
-use Onelegstudios\Refit\Project\ProjectDetector;
+use Onelegdev\Refit\Blade\TagParser;
+use Onelegdev\Refit\Project\ProjectDetector;
 
 it('sizes every modal panel through the width Sheaf reads', function (string $kit): void {
     $root = migratedSheafKit($kit);

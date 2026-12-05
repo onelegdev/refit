@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Icons;
+namespace Onelegdev\Refit\Icons;
 
-use Onelegstudios\Refit\Libraries\Flux\OwnedIcons;
-use Onelegstudios\Refit\Libraries\Vocabulary;
+use Onelegdev\Refit\Libraries\Flux\OwnedIcons;
+use Onelegdev\Refit\Libraries\Vocabulary;
 
 /**
  * Curated translations between the icon sets the starter kit uses.

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Contracts;
+namespace Onelegdev\Refit\Contracts;
 
-use Onelegstudios\Refit\Icons\IconStrategy;
-use Onelegstudios\Refit\Libraries\Vocabulary;
-use Onelegstudios\Refit\Plan\Plan;
-use Onelegstudios\Refit\Plan\Report;
-use Onelegstudios\Refit\Project\LibraryInstall;
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Refit;
+use Onelegdev\Refit\Icons\IconStrategy;
+use Onelegdev\Refit\Libraries\Vocabulary;
+use Onelegdev\Refit\Plan\Plan;
+use Onelegdev\Refit\Plan\Report;
+use Onelegdev\Refit\Project\LibraryInstall;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Refit;
 
 /**
  * A UI component library refit can leave a project on.

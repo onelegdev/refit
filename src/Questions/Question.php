@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Questions;
+namespace Onelegdev\Refit\Questions;
 
-use Onelegstudios\Refit\Contracts\Asks;
+use Onelegdev\Refit\Contracts\Asks;
 
 /**
  * A follow-up question a task needs answered before it can plan.

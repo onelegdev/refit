@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Layouts;
+namespace Onelegdev\Refit\Layouts;
 
-use Onelegstudios\Refit\Project\Project;
-use Onelegstudios\Refit\Tasks\FlattenLayouts;
-use Onelegstudios\Refit\Tasks\KeepOneLayout;
+use Onelegdev\Refit\Project\Project;
+use Onelegdev\Refit\Tasks\FlattenLayouts;
+use Onelegdev\Refit\Tasks\KeepOneLayout;
 
 /**
  * One of the kit's layout families, and where its files are.

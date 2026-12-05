@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Appearance\SwitchComponent;
-use Onelegstudios\Refit\Appearance\SwitchControls;
-use Onelegstudios\Refit\Appearance\SwitchVariant;
-use Onelegstudios\Refit\Appearance\ThemeRuntime;
-use Onelegstudios\Refit\Contracts\Library;
-use Onelegstudios\Refit\Libraries\FluxLibrary;
-use Onelegstudios\Refit\Libraries\SheafLibrary;
-use Onelegstudios\Refit\Tasks\DarkModeSwitch;
+use Onelegdev\Refit\Appearance\SwitchComponent;
+use Onelegdev\Refit\Appearance\SwitchControls;
+use Onelegdev\Refit\Appearance\SwitchVariant;
+use Onelegdev\Refit\Appearance\ThemeRuntime;
+use Onelegdev\Refit\Contracts\Library;
+use Onelegdev\Refit\Libraries\FluxLibrary;
+use Onelegdev\Refit\Libraries\SheafLibrary;
+use Onelegdev\Refit\Tasks\DarkModeSwitch;
 
 /**
  * The component written out, bound to a library's runtime and wearing a set of

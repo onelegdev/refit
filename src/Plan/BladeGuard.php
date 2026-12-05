@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Plan;
+namespace Onelegdev\Refit\Plan;
 
-use Onelegstudios\Refit\Blade\TagParser;
+use Onelegdev\Refit\Blade\TagParser;
 
 /**
  * Checks that a rewrite left the Blade structurally intact.

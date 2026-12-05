@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Refit\Questions\Answers;
-use Onelegstudios\Refit\Questions\Question;
+use Onelegdev\Refit\Questions\Answers;
+use Onelegdev\Refit\Questions\Question;
 
 function toneQuestion(?string $default = null): Question
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Appearance;
+namespace Onelegdev\Refit\Appearance;
 
-use Onelegstudios\Refit\Plan\Actions\RenderDarkModeSwitch;
-use Onelegstudios\Refit\Tasks\DarkModeSwitch;
+use Onelegdev\Refit\Plan\Actions\RenderDarkModeSwitch;
+use Onelegdev\Refit\Tasks\DarkModeSwitch;
 
 /**
  * The shape a dark mode switch is drawn in.

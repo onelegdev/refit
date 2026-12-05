@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Refit\Appearance;
+namespace Onelegdev\Refit\Appearance;
 
-use Onelegstudios\Refit\Tasks\DarkModeSwitch;
+use Onelegdev\Refit\Tasks\DarkModeSwitch;
 use RuntimeException;
 
 /**
