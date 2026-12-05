@@ -6,10 +6,10 @@ order: 3
 
 # Releasing
 
-Refit follows [SemVer](https://semver.org). It has not reached v0.1.0 yet, so
-changes to the core logic are still fair game — but the shipped `Task` and
-`Action` contracts are what third-party tasks are written against, so treat them
-as the public surface once tagged.
+Refit follows [SemVer](https://semver.org). It is in `0.x`, so the internals may
+still move between minor versions — but the shipped `Task` and `Action`
+contracts are what third-party tasks are written against, so treat them as the
+public surface.
 
 ## Before tagging
 

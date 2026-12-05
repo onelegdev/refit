@@ -77,13 +77,17 @@ and no versioning — which is *not* the shape the site will serve.
 
 ## 4. Get the repo release-ready
 
-- [ ] `CHANGELOG.md` still has placeholders — `202x-xx-xx` and a `v0.1.0`
-      compare link with an empty base. Fix both before the first tag
-- [ ] `composer starter-kits` then `composer test` — the feature suite is
-      hollow without fixtures on disk
-- [ ] `composer icons:check` and `composer flux:check` — both report
-      drift without writing
-- [ ] Review `git diff` on `resources/` if either check wrote anything
+- [x] `CHANGELOG.md` still has placeholders — `202x-xx-xx` and a `v0.1.0`
+      compare link with an empty base. Fix both before the first tag —
+      the placeholder section is gone and `Unreleased` now compares
+      `v0.1.0...HEAD`, which is the form the changelog action keeps current
+- [x] `composer starter-kits` then `composer test` — the feature suite is
+      hollow without fixtures on disk — all five fixtures present, 965 tests
+- [x] `composer icons:check` and `composer flux:check` — both report
+      drift without writing — run as `composer refit:check`; Lucide had
+      drifted and was refreshed to 1.88.0
+- [x] Review `git diff` on `resources/` if either check wrote anything —
+      four icons, all of it path-data normalising, no shape changed
 - [ ] Tag and publish `v0.1.0` from GitHub (the publish workflow fires on
       `released`, so a draft or pre-release does nothing)
 

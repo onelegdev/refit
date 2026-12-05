@@ -2,7 +2,7 @@
 
 This repository is a Laravel package. Keep the package focused, idiomatic, and easy for Laravel developers to install, test, and maintain.
 
-The package hasn't been released yet. We don't even have v0.1.0, so changes to the core logic are okay.
+Refit is in `0.x`. The shipped `Task` and `Action` contracts are what third-party tasks are written against, so treat them as the public surface; the rest of the internals may still move between minor versions.
 
 `onelegstudios/refit` is a dev-only Laravel package (PHP 8.3+, Laravel 13) that customises a freshly installed Livewire + Flux starter kit. A single interactive command, `php artisan refit`, picks an icon set and a list of structural tasks, shows the plan, and applies it.
 
