@@ -34,7 +34,7 @@ jobs:
       fail-fast: true
       matrix:
         os: [ubuntu-latest]
-        php: [8.3, 8.4, 8.5]
+        php: [8.3, 8.4, 8.5, 8.6]
         laravel: [13.*]
         stability: [prefer-lowest, prefer-stable]
         include:
@@ -75,7 +75,7 @@ jobs:
       # versions (what prefer-lowest resolves to) let the forks interleave
       # writes and corrupt the cache into a PHP parse error.
       - name: Type Coverage
-        if: runner.os != 'Windows' && matrix.php == '8.5' && matrix.stability == 'prefer-stable'
+        if: runner.os != 'Windows' && matrix.php == '8.6' && matrix.stability == 'prefer-stable'
         run: composer test:types
 
       - name: Test Suite

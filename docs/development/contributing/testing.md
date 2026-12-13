@@ -184,8 +184,8 @@ situation: nothing was verified, and you asked for it to be verified.
 
 ## CI
 
-The matrix is PHP 8.3 / 8.4 / 8.5 against Laravel 13 and Testbench 11, each on
-`prefer-lowest` and `prefer-stable`.
+The matrix is PHP 8.3 / 8.4 / 8.5 / 8.6 against Laravel 13 and Testbench 11,
+each on `prefer-lowest` and `prefer-stable`.
 
 Three jobs sit outside the matrix, one per vendored resource. `flux-pro`
 re-records the icons Flux renders internally, and needs a licence. `icons` checks
@@ -195,7 +195,7 @@ run on every push and every fork's pull request. All three also run on the weekl
 schedule, which is the only thing that catches an upstream release landing
 between pull requests.
 
-Type coverage runs once, on PHP 8.5 / `prefer-stable`. It is a property of `src`
+Type coverage runs once, on PHP 8.6 / `prefer-stable`. It is a property of `src`
 rather than of the resolved dependency versions, and it *must* run on
 `prefer-stable`: `pest-plugin-type-coverage` analyses files in forked processes,
 and its shared file cache is only lock-protected from v5.0.2 onwards. Older
