@@ -6,7 +6,6 @@ namespace Onelegdev\Refit\Tasks;
 
 use Onelegdev\Refit\Contracts\Task;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\Vocabulary;
 use Onelegdev\Refit\Plan\Actions\IconSettingsSections;
 use Onelegdev\Refit\Plan\Plan;
 use Onelegdev\Refit\Plan\Report;
@@ -105,7 +104,7 @@ final class IconSettings implements Task
 
     public function appliesTo(Project $project): bool
     {
-        $action = $this->action((new FluxLibrary)->vocabulary());
+        $action = $this->action();
 
         foreach ($project->blades() as $path) {
             if ($action->names($project->get($path)) !== []) {
@@ -119,31 +118,16 @@ final class IconSettings implements Task
     public function contribute(Plan $plan, Project $project, Report $report): void
     {
         // In the reconcile stage, because the settings pages are not settled
-        // before it: a target renames every tag in the tree from its own map and
-        // moves the label on a nav row into an attribute, and refit's own
-        // structure tasks move the layout out of the pages folder.
-        $plan->add(Stage::Reconcile, $this->action($this->vocabulary($project)));
+        // before it: refit's own structure tasks move the layout out of the
+        // pages folder.
+        $plan->add(Stage::Reconcile, $this->action());
     }
 
     /**
-     * The sweep, aimed at one library's spelling of the components it rewrites.
-     *
-     * Two spellings are in play across a run: Flux's, which is what is on disk
-     * when the task is asked whether it applies, and the one the project ends
-     * on, which is what the plan rewrites.
+     * The sweep, in Flux's spelling of the components it rewrites.
      */
-    private function action(Vocabulary $vocabulary): IconSettingsSections
+    private function action(): IconSettingsSections
     {
-        return new IconSettingsSections($vocabulary, $this->icons);
-    }
-
-    /**
-     * How the library this project is ending on spells its components.
-     *
-     * Flux when nothing has been chosen yet, because Flux is what the kit ships.
-     */
-    private function vocabulary(Project $project): Vocabulary
-    {
-        return $project->target?->vocabulary() ?? (new FluxLibrary)->vocabulary();
+        return new IconSettingsSections((new FluxLibrary)->vocabulary(), $this->icons);
     }
 }

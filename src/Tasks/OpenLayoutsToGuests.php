@@ -7,7 +7,6 @@ namespace Onelegdev\Refit\Tasks;
 use Onelegdev\Refit\Contracts\Asks;
 use Onelegdev\Refit\Contracts\Task;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\Vocabulary;
 use Onelegdev\Refit\Plan\Actions\GuardSignedInChrome;
 use Onelegdev\Refit\Plan\Plan;
 use Onelegdev\Refit\Plan\Report;
@@ -185,9 +184,8 @@ final class OpenLayoutsToGuests implements Asks, Task
 
     public function contribute(Plan $plan, Project $project, Report $report): void
     {
-        // In the reconcile stage, because the shell is not settled before it: a
-        // target may have rewritten the chrome from its own stubs, and refit's
-        // own layout tasks may have deleted or flattened half the family.
+        // In the reconcile stage, because the shell is not settled before it:
+        // refit's own layout tasks may have deleted or flattened half the family.
         $plan->add(Stage::Reconcile, $this->action($project));
     }
 
@@ -195,21 +193,10 @@ final class OpenLayoutsToGuests implements Asks, Task
     {
         return new GuardSignedInChrome(
             $this->family,
-            $this->vocabulary($project),
+            (new FluxLibrary)->vocabulary(),
             $project->has(Feature::Registration),
             $this->show === 'icon' ? self::ICONS : [],
             $this->show !== 'icon',
         );
-    }
-
-    /**
-     * How the library this project is ending on spells its tags, which is what
-     * the guest's way in is written in.
-     *
-     * Flux when nothing has been chosen yet, because Flux is what the kit ships.
-     */
-    private function vocabulary(Project $project): Vocabulary
-    {
-        return $project->target?->vocabulary() ?? (new FluxLibrary)->vocabulary();
     }
 }

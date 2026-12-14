@@ -65,7 +65,7 @@ final class SwitchControls
     /**
      * The controls, spelled in the given vocabulary or Flux's own.
      */
-    public static function for(?Vocabulary $vocabulary): self
+    public static function for(?Vocabulary $vocabulary = null): self
     {
         return new self($vocabulary ?? (new FluxLibrary)->vocabulary());
     }

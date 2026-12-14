@@ -72,9 +72,6 @@ class RefitCommand extends Command
 
         $this->summarise($project);
 
-        $target = new FluxLibrary;
-        $project = $project->targeting($target);
-
         $pro = $this->askPro($project, $answers);
 
         if ($pro instanceof Pro) {

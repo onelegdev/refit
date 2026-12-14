@@ -56,7 +56,7 @@ it('says nothing to a project that already has Flux Pro', function (): void {
 
     file_put_contents($root.'/composer.json', (string) json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
-    expect(Pro::offered((new ProjectDetector)->detect($root)->targeting(new FluxLibrary)))->toBeFalse();
+    expect(Pro::offered((new ProjectDetector)->detect($root)))->toBeFalse();
 });
 
 it('stores the licence, adds the repository and requires the package, in that order', function (): void {
@@ -132,7 +132,7 @@ it('finds a licence Composer already holds, wherever it is kept', function (): v
 });
 
 it('stops offering to remove the @source line once Flux Pro is on the way in', function (): void {
-    $project = detectFixture('livewire')->targeting(new FluxLibrary);
+    $project = detectFixture('livewire');
     $task = new RemoveFluxProSource;
 
     // The line points at the licensed stubs, so it is dead weight on the free

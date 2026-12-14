@@ -6,25 +6,6 @@ use Onelegdev\Refit\Blade\TagParser;
 use Onelegdev\Refit\Project\ProjectDetector;
 use Onelegdev\Refit\Refit;
 
-it('keeps every library hint short enough to survive the prompt box', function (): void {
-    // A select() prompt's info line is truncated to the box width. The box is
-    // as wide as the longest label or the prompt's own title, so the floor is
-    // Prompts' minimum width of 60 and the budget is 59 characters.
-    $hints = app(Refit::class)->libraryHints();
-
-    expect(array_keys(array_filter($hints, fn (string $hint): bool => mb_strlen($hint) > 59)))->toBe([])
-        ->and(array_keys(array_filter($hints, fn (string $hint): bool => $hint === '')))->toBe([]);
-});
-
-it('offers each library by label alone, with the hint kept aside', function (): void {
-    $refit = app(Refit::class);
-
-    // The label is the row; the hint reaches the user through the info line.
-    expect($refit->libraryOptions())->toBe([
-        'flux' => 'Flux — keep the library the kit ships',
-    ])->and(array_keys($refit->libraryHints()))->toBe(['flux']);
-});
-
 it('refuses to run before install:features has settled the tree', function (): void {
     $root = copyFixture('livewire');
 

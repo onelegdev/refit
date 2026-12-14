@@ -4,39 +4,18 @@ declare(strict_types=1);
 
 namespace Onelegdev\Refit\Libraries;
 
-use Onelegdev\Refit\Contracts\Library;
-use Onelegdev\Refit\Project\LibraryInstall;
-use Onelegdev\Refit\Support\Composer;
-
 /**
- * Flux — what the Livewire starter kit ships, and the library refit leaves it on.
+ * Flux — what the Livewire starter kit ships, and the only library refit works on.
  *
- * The icon work is where Flux earns a class of its own. It resolves an icon by
- * bare name and lets a Blade file at `resources/views/flux/icon/{name}.blade.php`
- * take precedence.
+ * Its Composer packages, and how it spells its tags and icons.
  */
-final class FluxLibrary implements Library
+final class FluxLibrary
 {
     public const string KEY = 'flux';
 
     public const string PACKAGE = 'livewire/flux';
 
     public const string PRO_PACKAGE = 'livewire/flux-pro';
-
-    public function key(): string
-    {
-        return self::KEY;
-    }
-
-    public function label(): string
-    {
-        return 'Flux — keep the library the kit ships';
-    }
-
-    public function hint(): string
-    {
-        return 'Changes no components.';
-    }
 
     public function vocabulary(): Vocabulary
     {
@@ -57,24 +36,6 @@ final class FluxLibrary implements Library
             dottedIconTag: 'flux:icon.',
             variantAttribute: 'variant',
             iconVariantAttribute: 'icon:variant',
-        );
-    }
-
-    /**
-     * Flux Pro is never in composer.json — it is a private repository the user
-     * adds themselves — so the lock file is the honest signal.
-     */
-    public function detect(string $root): ?LibraryInstall
-    {
-        $composer = new Composer($root);
-
-        if (! $composer->has(self::PACKAGE)) {
-            return null;
-        }
-
-        return new LibraryInstall(
-            key: self::KEY,
-            pro: $composer->has(self::PRO_PACKAGE),
         );
     }
 }

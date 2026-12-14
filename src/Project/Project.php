@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Onelegdev\Refit\Project;
 
-use Onelegdev\Refit\Contracts\Library;
 use Onelegdev\Refit\Layouts\LayoutChoice;
 use Onelegdev\Refit\Layouts\LayoutFamily;
 use Symfony\Component\Finder\Finder;
@@ -16,10 +15,9 @@ use Symfony\Component\Finder\Finder;
  * are resolved against the project root so the whole package can be pointed at a
  * fixture directory during tests.
  *
- * `target` and `layouts` are the fields disk cannot answer — the library the
- * run ends on, and which of the layouts it ships the application is to render —
- * attached by {@see targeting()} and {@see rendering()} once
- * those questions have been asked. Carrying them here rather than threading them
+ * `layouts` is the field disk cannot answer — which of the layouts the kit
+ * ships the application is to render — attached by {@see rendering()} once that
+ * question has been asked. Carrying it here rather than threading them
  * through every signature keeps the `Task` contract to the two arguments it has
  * always had.
  */
@@ -35,7 +33,6 @@ final class Project
         public readonly array $features,
         public readonly array $libraries,
         public readonly bool $chiselPending,
-        public readonly ?Library $target = null,
         public readonly ?LayoutChoice $layouts = null,
     ) {}
 
@@ -56,30 +53,6 @@ final class Project
         }
 
         return null;
-    }
-
-    /**
-     * Is the user leaving this project on the named library?
-     */
-    public function targets(string $key): bool
-    {
-        return $this->target?->key() === $key;
-    }
-
-    /**
-     * The same project, with the chosen target attached.
-     */
-    public function targeting(Library $library): self
-    {
-        return new self(
-            root: $this->root,
-            componentStyle: $this->componentStyle,
-            features: $this->features,
-            libraries: $this->libraries,
-            chiselPending: $this->chiselPending,
-            target: $library,
-            layouts: $this->layouts,
-        );
     }
 
     /**
@@ -104,7 +77,6 @@ final class Project
                 $this->libraries,
             ),
             chiselPending: $this->chiselPending,
-            target: $this->target,
             layouts: $this->layouts,
         );
     }
@@ -123,7 +95,6 @@ final class Project
             features: $this->features,
             libraries: $this->libraries,
             chiselPending: $this->chiselPending,
-            target: $this->target,
             layouts: $layouts,
         );
     }

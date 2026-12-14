@@ -175,17 +175,7 @@ final class IconButtons implements Task
             self::TAG,
             self::ATTRIBUTE,
             $this->icons,
-            $this->vocabulary($project)->nameAttributes,
+            (new FluxLibrary)->vocabulary()->nameAttributes,
         );
-    }
-
-    /**
-     * How the library this project is ending on names an icon.
-     *
-     * Flux when nothing has been chosen yet, because Flux is what the kit ships.
-     */
-    private function vocabulary(Project $project): Vocabulary
-    {
-        return $project->target?->vocabulary() ?? (new FluxLibrary)->vocabulary();
     }
 }

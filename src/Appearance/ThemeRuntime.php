@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Onelegdev\Refit\Appearance;
 
-use Onelegdev\Refit\Contracts\Library;
-use Onelegdev\Refit\Libraries\FluxLibrary;
-
 /**
  * How one library's JavaScript holds the appearance, and how to write to it.
  *
@@ -22,16 +19,6 @@ use Onelegdev\Refit\Libraries\FluxLibrary;
  */
 final class ThemeRuntime
 {
-    /**
-     * Each library's runtime: the stored preference, the resolved boolean, and
-     * the function a write goes through — null where a write is an assignment.
-     *
-     * @var array<string, array{string, string, string|null}>
-     */
-    private const array RUNTIMES = [
-        FluxLibrary::KEY => ['$flux.appearance', '$flux.dark', null],
-    ];
-
     private function __construct(
         private readonly string $stored,
         private readonly string $resolved,
@@ -39,17 +26,12 @@ final class ThemeRuntime
     ) {}
 
     /**
-     * The runtime of the library this project is ending on, or null for one refit
-     * does not know.
-     *
-     * No target means nobody has asked the library question yet — a test, or a
-     * task driven by hand. The kit ships Flux, so Flux is the honest assumption.
+     * Flux's runtime: `$flux.appearance` holds the preference, `$flux.dark` what
+     * it resolves to, and a write is a plain assignment.
      */
-    public static function for(?Library $target): ?self
+    public static function for(): self
     {
-        $runtime = self::RUNTIMES[$target?->key() ?? FluxLibrary::KEY] ?? null;
-
-        return $runtime === null ? null : new self(...$runtime);
+        return new self('$flux.appearance', '$flux.dark', null);
     }
 
     /**

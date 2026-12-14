@@ -203,7 +203,7 @@ final class DarkModeSwitch implements Asks, Task
 
     public function appliesTo(Project $project): bool
     {
-        if ($project->exists(self::WHERE) || ! $this->writable($project)) {
+        if ($project->exists(self::WHERE)) {
             return false;
         }
 
@@ -223,7 +223,7 @@ final class DarkModeSwitch implements Asks, Task
      */
     public function questions(Project $project): array
     {
-        if (! $this->writable($project) || $this->page($project) === null) {
+        if ($this->page($project) === null) {
             // Nothing to ask about: a kit whose appearance page has already gone
             // is a kit with one control rather than two.
             return [];
@@ -248,30 +248,14 @@ final class DarkModeSwitch implements Asks, Task
 
     public function contribute(Plan $plan, Project $project, Report $report): void
     {
-        $runtime = ThemeRuntime::for($project->target);
-
-        // Neither branch is reachable through a prompt: the task is not offered
-        // where it cannot be written. This is --answers, which resolves a task by
-        // key without asking whether it applies, or a run driving the task by
-        // hand. Worth a line rather than a silent no-op.
-        if ($runtime === null) {
-            $report->warn(sprintf(
-                'Left the dark mode switch out — refit does not know how %s holds the appearance.',
-                $project->target?->label() ?? 'this library',
-            ));
-
-            return;
-        }
-
         $plan->add(Stage::Write, new WriteFile(
             self::WHERE,
-            (new SwitchComponent(self::DEFAULT, $runtime, $this->controls($project), self::ICONS))->render(),
+            (new SwitchComponent(self::DEFAULT, ThemeRuntime::for(), SwitchControls::for(), self::ICONS))->render(),
             sprintf('write  %s (every shape, %s by default)', self::WHERE, self::DEFAULT->shape()),
         ));
 
-        // In the reconcile stage, because the shell is not settled before it: a
-        // target may have rewritten the chrome from its own stubs, and refit's
-        // own layout tasks may have deleted or flattened half the family.
+        // In the reconcile stage, because the shell is not settled before it:
+        // refit's own layout tasks may have deleted or flattened half the family.
         $plan->add(Stage::Reconcile, $this->action());
 
         if ($this->settings === self::REMOVE) {
@@ -509,27 +493,5 @@ final class DarkModeSwitch implements Asks, Task
         }
 
         return implode(', ', $said);
-    }
-
-    /**
-     * Can a switch be written for this project at all?
-     *
-     * Refit has to know where the library keeps the appearance; the shape has
-     * nothing to do with it.
-     */
-    private function writable(Project $project): bool
-    {
-        return ThemeRuntime::for($project->target) !== null;
-    }
-
-    /**
-     * The components the switch is built out of, as the library this project is
-     * ending on ships them.
-     *
-     * Flux when nothing has been chosen yet, because Flux is what the kit ships.
-     */
-    private function controls(Project $project): SwitchControls
-    {
-        return SwitchControls::for($project->target?->vocabulary());
     }
 }

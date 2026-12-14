@@ -4,17 +4,15 @@ declare(strict_types=1);
 
 namespace Onelegdev\Refit;
 
-use Onelegdev\Refit\Contracts\Library;
 use Onelegdev\Refit\Contracts\Task;
 use Onelegdev\Refit\Project\Project;
 
 /**
- * The task and library registry.
+ * The task registry.
  *
  * Packages register their own from a service provider:
  *
  *     Refit::task(new MyCustomTask);
- *     Refit::library(new MyDesignSystem);
  */
 class Refit
 {
@@ -22,11 +20,6 @@ class Refit
      * @var list<Task>
      */
     private array $tasks = [];
-
-    /**
-     * @var list<Library>
-     */
-    private array $libraries = [];
 
     public function task(Task ...$tasks): static
     {
@@ -110,73 +103,6 @@ class Refit
 
         foreach ($this->tasksFor($project) as $task) {
             $hints[$task->key()] = $task->hint();
-        }
-
-        return $hints;
-    }
-
-    public function library(Library ...$libraries): static
-    {
-        foreach ($libraries as $library) {
-            $this->libraries[] = $library;
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return list<Library>
-     */
-    public function libraries(): array
-    {
-        return $this->libraries;
-    }
-
-    public function resolveLibrary(string $key): ?Library
-    {
-        foreach ($this->libraries as $library) {
-            if ($library->key() === $key) {
-                return $library;
-            }
-        }
-
-        return null;
-    }
-
-    /**
-     * Registered libraries as prompt options, keyed by library key.
-     *
-     * Every library is offered, including ones the project is not set up for.
-     * A target the project cannot take yet fails its own preflight with the
-     * commands to fix it, which is more use than the option quietly missing.
-     *
-     * The label stands alone; the hint arrives through {@see libraryHints()}
-     * as the user moves, which is the only way it is read in full.
-     *
-     * @return array<string, string>
-     */
-    public function libraryOptions(): array
-    {
-        $options = [];
-
-        foreach ($this->libraries as $library) {
-            $options[$library->key()] = $library->label();
-        }
-
-        return $options;
-    }
-
-    /**
-     * The registered libraries' hints, keyed by library key.
-     *
-     * @return array<string, string>
-     */
-    public function libraryHints(): array
-    {
-        $hints = [];
-
-        foreach ($this->libraries as $library) {
-            $hints[$library->key()] = $library->hint();
         }
 
         return $hints;

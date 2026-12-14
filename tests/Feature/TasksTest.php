@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Onelegdev\Refit\Avatar\Uploader;
-use Onelegdev\Refit\Contracts\Library;
 use Onelegdev\Refit\Contracts\Task;
 use Onelegdev\Refit\Libraries\FluxLibrary;
 use Onelegdev\Refit\Plan\Actions\ResolveAvatarUrl;
@@ -89,7 +88,7 @@ it('keeps every hint short enough to survive the prompt box', function (): void 
 
 it('offers a hint for every task it offers', function (): void {
     $refit = app(Refit::class);
-    $project = detectFixture('livewire')->targeting(new FluxLibrary);
+    $project = detectFixture('livewire');
 
     expect($refit->hints($project))->toHaveCount(count($refit->tasksFor($project)))
         ->and(array_filter($refit->hints($project), fn (string $hint): bool => $hint === ''))->toBe([]);
@@ -97,7 +96,7 @@ it('offers a hint for every task it offers', function (): void {
 
 it('only offers tasks that fit the detected kit', function (): void {
     $refit = app(Refit::class);
-    $project = detectFixture('livewire')->targeting(new FluxLibrary);
+    $project = detectFixture('livewire');
     $keys = array_map(fn (Task $task): string => $task->key(), $refit->tasksFor($project));
 
     expect($keys)->toContain('partials-to-components')
@@ -545,7 +544,7 @@ it('puts every toast group in the top right when nothing was answered', function
 })->with(starterKits());
 
 it('offers every corner but the one the project already has', function (): void {
-    $questions = (new PositionToasts)->questions(detectFixture('livewire')->targeting(new FluxLibrary));
+    $questions = (new PositionToasts)->questions(detectFixture('livewire'));
 
     expect($questions)->toHaveCount(1)
         ->and($questions[0]->key)->toBe('corner')
@@ -582,13 +581,13 @@ it('spells the answered corner the way Flux reads it', function (string $corner,
 it('has nothing left to do once the toasts have a position', function (): void {
     [$project] = runTask(new PositionToasts, 'livewire');
 
-    expect((new PositionToasts)->appliesTo($project->targeting(new FluxLibrary)))->toBeFalse();
+    expect((new PositionToasts)->appliesTo($project))->toBeFalse();
 });
 
 it('is offered to a project staying on Flux', function (): void {
     $offered = array_map(
         fn (Task $task): string => $task->key(),
-        app(Refit::class)->tasksFor(detectFixture('livewire')->targeting(new FluxLibrary)),
+        app(Refit::class)->tasksFor(detectFixture('livewire')),
     );
 
     expect($offered)->toContain('position-toasts');
@@ -617,14 +616,13 @@ it('keeps a toast group that already chose a position', function (): void {
 });
 
 /**
- * Run the button task against a throwaway kit, with the library already
- * settled — which is the state it is contributed in.
+ * Run the button task against a throwaway kit.
  *
  * @return array{Project, Report}
  */
-function runButtonIcons(string $kit, Library $target): array
+function runButtonIcons(string $kit): array
 {
-    $project = (new ProjectDetector)->detect(copyFixture($kit))->targeting($target);
+    $project = (new ProjectDetector)->detect(copyFixture($kit));
     $plan = new Plan;
     $report = new Report;
 
@@ -649,7 +647,7 @@ function viewsWith(Project $project, string $needle): array
 }
 
 it('gives the buttons the kit left bare the icon their label asks for', function (string $kit): void {
-    [$project] = runButtonIcons($kit, new FluxLibrary);
+    [$project] = runButtonIcons($kit);
 
     // The save button is written the same way in all five variations, and the
     // account deletion is the one every kit puts behind a danger button.
@@ -658,7 +656,7 @@ it('gives the buttons the kit left bare the icon their label asks for', function
 })->with(starterKits());
 
 it('reads a label the kit wrote on a line of its own', function (): void {
-    [$project] = runButtonIcons('livewire', new FluxLibrary);
+    [$project] = runButtonIcons('livewire');
 
     expect($project->get('resources/views/pages/auth/reset-password.blade.php'))
         ->toContain('<flux:button icon="key" type="submit" variant="primary"')
@@ -668,7 +666,7 @@ it('reads a label the kit wrote on a line of its own', function (): void {
 });
 
 it('leaves the buttons the kit had already chosen an icon for alone', function (): void {
-    [$project] = runButtonIcons('livewire-teams', new FluxLibrary);
+    [$project] = runButtonIcons('livewire-teams');
     $edit = $project->get('resources/views/pages/teams/⚡edit.blade.php');
 
     expect($edit)->toContain('<flux:button variant="primary" icon="user-plus" data-test="invite-member-button">')
@@ -678,14 +676,14 @@ it('leaves the buttons the kit had already chosen an icon for alone', function (
 it('says which labels it had no icon for', function (): void {
     // "Keep invitation" is the button for declining to cancel an invitation, and
     // there is no icon for that which is not the one for cancelling it.
-    [, $report] = runButtonIcons('livewire-teams', new FluxLibrary);
+    [, $report] = runButtonIcons('livewire-teams');
 
     expect($report->notes())->toHaveCount(1)
         ->and($report->notes()[0])->toContain('"Keep invitation"');
 });
 
 it('has nothing left to do once the buttons have icons', function (): void {
-    [$project] = runButtonIcons('livewire', new FluxLibrary);
+    [$project] = runButtonIcons('livewire');
 
     expect((new IconButtons)->appliesTo($project))->toBeFalse();
 });
@@ -705,14 +703,13 @@ it('takes a table of its own, spelled however the caller spells it', function ()
 });
 
 /**
- * Run the settings task against a throwaway kit, with the library already
- * settled — which is the state it is contributed in.
+ * Run the settings task against a throwaway kit.
  *
  * @return array{Project, Report}
  */
-function runSettingsIcons(string $kit, Library $target): array
+function runSettingsIcons(string $kit): array
 {
-    $project = (new ProjectDetector)->detect(copyFixture($kit))->targeting($target);
+    $project = (new ProjectDetector)->detect(copyFixture($kit));
     $plan = new Plan;
     $report = new Report;
 
@@ -738,7 +735,7 @@ function settingsLayout(Project $project): string
 }
 
 it('puts an icon on every row of the settings menu', function (string $kit): void {
-    [$project] = runSettingsIcons($kit, new FluxLibrary);
+    [$project] = runSettingsIcons($kit);
 
     expect(settingsLayout($project))
         ->toContain('<flux:navlist.item icon="user" :href="route(\'profile.edit\')"')
@@ -746,7 +743,7 @@ it('puts an icon on every row of the settings menu', function (string $kit): voi
 })->with(starterKits());
 
 it('puts the team and security rows behind their own icons where the kit has them', function (): void {
-    [$project] = runSettingsIcons('livewire-teams', new FluxLibrary);
+    [$project] = runSettingsIcons('livewire-teams');
 
     expect(settingsLayout($project))
         ->toContain('<flux:navlist.item icon="shield-check" :href="route(\'security.edit\')"')
@@ -754,7 +751,7 @@ it('puts the team and security rows behind their own icons where the kit has the
 });
 
 it('opens the settings layout\'s heading to an icon the page names', function (): void {
-    [$project] = runSettingsIcons('livewire', new FluxLibrary);
+    [$project] = runSettingsIcons('livewire');
 
     expect(settingsLayout($project))
         ->toContain('<flux:heading class="flex items-center gap-2">')
@@ -767,7 +764,7 @@ it('opens the settings layout\'s heading to an icon the page names', function ()
 });
 
 it('names the icon at every page that calls the layout', function (string $kit): void {
-    [$project] = runSettingsIcons($kit, new FluxLibrary);
+    [$project] = runSettingsIcons($kit);
 
     // The password form's own heading, rather than the word on its menu row.
     expect(viewsWith($project, 'settings.layout icon="key" :heading="__(\'Update password\')"'))->not->toBeEmpty()
@@ -775,7 +772,7 @@ it('names the icon at every page that calls the layout', function (string $kit):
 })->with(['livewire', 'livewire-class-components', 'livewire-teams']);
 
 it('puts an icon on the sections further down the security page', function (string $kit): void {
-    [$project] = runSettingsIcons($kit, new FluxLibrary);
+    [$project] = runSettingsIcons($kit);
 
     expect(viewsWith($project, '<flux:icon name="lock-closed" class="size-4" />'))->not->toBeEmpty()
         ->and(viewsWith($project, '<flux:icon name="finger-print" class="size-4" />'))->not->toBeEmpty()
@@ -784,7 +781,7 @@ it('puts an icon on the sections further down the security page', function (stri
 })->with(['livewire', 'livewire-class-components', 'livewire-teams']);
 
 it('leaves the headings a settings page writes outside the layout alone', function (): void {
-    [$project] = runSettingsIcons('livewire-teams', new FluxLibrary);
+    [$project] = runSettingsIcons('livewire-teams');
 
     // The screen-reader heading above the slot says the same word as the menu
     // row, and the modal titles below it say the same words as the sections.
@@ -802,7 +799,7 @@ it('leaves a row that already chose an icon alone', function (): void {
         (string) file_get_contents($layout),
     ));
 
-    $project = (new ProjectDetector)->detect($root)->targeting(new FluxLibrary);
+    $project = (new ProjectDetector)->detect($root);
     $plan = new Plan;
     $report = new Report;
 
@@ -824,7 +821,7 @@ it('says which settings sections it had no icon for', function (): void {
         (string) file_get_contents($layout),
     ));
 
-    $project = (new ProjectDetector)->detect($root)->targeting(new FluxLibrary);
+    $project = (new ProjectDetector)->detect($root);
     $plan = new Plan;
     $report = new Report;
 
@@ -856,7 +853,7 @@ it('lands on the settings layout wherever the rest of the run has moved it', fun
 });
 
 it('has nothing left to do once the settings sections have icons', function (): void {
-    [$project] = runSettingsIcons('livewire', new FluxLibrary);
+    [$project] = runSettingsIcons('livewire');
 
     expect((new IconSettings)->appliesTo($project))->toBeFalse();
 });
@@ -1050,15 +1047,13 @@ it('has nothing left to guard once the shell renders for a guest', function (): 
 });
 
 /**
- * Open the layouts of a project with its library settled, which is the project
- * the command hands a task.
+ * Open the layouts of a throwaway kit to guests.
  */
 function runGuests(
     string $kit,
-    Library $target,
     string $show = 'text',
 ): Project {
-    $project = (new ProjectDetector)->detect(copyFixture($kit))->targeting($target);
+    $project = (new ProjectDetector)->detect(copyFixture($kit));
     $plan = new Plan;
     $report = new Report;
     $task = new OpenLayoutsToGuests('app', 'text');
@@ -1086,7 +1081,7 @@ it('asks whether the way in is words or a drawing, and nothing else', function (
     // Whether the words get an icon beside them is every button's question
     // rather than these two's, so it is the button sweep that answers it.
     $questions = (new OpenLayoutsToGuests)->questions(
-        detectFixture('livewire')->targeting(new FluxLibrary),
+        detectFixture('livewire'),
     );
 
     expect($questions)->toHaveCount(1)
@@ -1100,7 +1095,7 @@ it('names the buttons the prompt is about, and only the ones the kit has', funct
     // The prompt names the buttons rather than the task asking about them, and
     // the WorkOS kits hand registration to AuthKit — so there is one to name.
     $questions = (new OpenLayoutsToGuests)->questions(
-        detectFixture('livewire-workos')->targeting(new FluxLibrary),
+        detectFixture('livewire-workos'),
     );
 
     expect($questions[0]->label)->toBe('What should the log in button a guest gets show?');
@@ -1109,7 +1104,7 @@ it('names the buttons the prompt is about, and only the ones the kit has', funct
 it('writes the way in with nothing but words when that is the answer', function (): void {
     // Which is the answer nobody has to give: the icon on it, if it gets one, is
     // the button sweep's to write.
-    $project = runGuests('livewire', new FluxLibrary, 'text');
+    $project = runGuests('livewire', 'text');
 
     expect($project->get('resources/views/layouts/app/sidebar.blade.php'))
         ->toContain('<flux:button :href="route(\'login\')" variant="subtle" class="flex-1">{{ __(\'Log in\') }}</flux:button>')
@@ -1137,7 +1132,7 @@ it('leaves the icon on a way in made of words to the button sweep', function ():
 it('leaves an icon on its own saying what it stands for', function (): void {
     // A button with nothing in it reads as its own route to a screen reader, so
     // the label the icon replaced becomes the aria-label.
-    $project = runGuests('livewire', new FluxLibrary, 'icon');
+    $project = runGuests('livewire', 'icon');
 
     expect($project->get('resources/views/layouts/app/sidebar.blade.php'))
         ->toContain('<flux:button :href="route(\'login\')" icon="arrow-right-end-on-rectangle" :aria-label="__(\'Log in\')" variant="subtle" class="flex-1" />')
@@ -1158,7 +1153,7 @@ it('does not offer the Flux Pro cleanup when Flux Pro is installed', function ()
 
     file_put_contents($root.'/composer.lock', '{"packages":[{"name":"livewire/flux-pro"}]}');
 
-    $project = (new ProjectDetector)->detect($root)->targeting(new FluxLibrary);
+    $project = (new ProjectDetector)->detect($root);
 
     expect($project->library(FluxLibrary::KEY)?->pro)->toBeTrue()
         ->and((new RemoveFluxProSource)->appliesTo($project))->toBeFalse();
@@ -1175,7 +1170,7 @@ it('deletes the non-icon Flux overrides and keeps the icons', function (string $
 it('does not offer the override cleanup once only icons are left', function (): void {
     [$project] = runTask(new RemoveFluxOverrides, 'livewire');
 
-    expect((new RemoveFluxOverrides)->appliesTo($project->targeting(new FluxLibrary)))->toBeFalse();
+    expect((new RemoveFluxOverrides)->appliesTo($project))->toBeFalse();
 });
 
 /**
@@ -1257,7 +1252,7 @@ it('writes a working link for every account it offers', function (): void {
 
 it('wraps the logins in Flux\'s own card on a project staying on Flux', function (): void {
     $root = loginLinkKit('livewire');
-    $project = (new ProjectDetector)->detect($root)->targeting(new FluxLibrary);
+    $project = (new ProjectDetector)->detect($root);
     $plan = new Plan;
     $report = new Report;
 
@@ -1392,19 +1387,16 @@ it('falls back to the one account the kit seeds when --answers names none it kno
 });
 
 /**
- * Run the dark mode switch over a copied fixture, as a project heading for one
- * library.
+ * Run the dark mode switch over a copied fixture.
  *
  * @return array{Project, Plan, Report}
  */
 function runSwitch(
     string $kit = 'livewire',
-    ?Library $target = null,
     ?Report $report = null,
     string $settings = DarkModeSwitch::KEEP,
 ): array {
-    $project = (new ProjectDetector)->detect(copyFixture($kit))
-        ->targeting($target ?? new FluxLibrary);
+    $project = (new ProjectDetector)->detect(copyFixture($kit));
 
     $plan = new Plan;
     $report ??= new Report;
@@ -1419,7 +1411,7 @@ function runSwitch(
 }
 
 it('offers a dark mode switch to every kit', function (string $kit): void {
-    expect((new DarkModeSwitch)->appliesTo(detectFixture($kit)->targeting(new FluxLibrary)))->toBeTrue();
+    expect((new DarkModeSwitch)->appliesTo(detectFixture($kit)))->toBeTrue();
 })->with(starterKits());
 
 it('stops offering one to a project that already has it', function (): void {
@@ -1478,21 +1470,6 @@ it('binds the switch to Flux\'s appearance runtime', function (): void {
     expect($flux->get(DarkModeSwitch::WHERE))
         ->toContain('x-model="$flux.appearance"')
         ->toContain('<flux:radio value="system" icon="computer-desktop"');
-});
-
-it('says so rather than writing a switch for a runtime it does not know', function (): void {
-    $library = Mockery::mock(Library::class);
-    $library->shouldReceive('key')->andReturn('nobody');
-    $library->shouldReceive('label')->andReturn('Nobody');
-
-    $project = detectFixture('livewire')->targeting($library);
-    $plan = new Plan;
-    $report = new Report;
-
-    (new DarkModeSwitch)->contribute($plan, $project, $report);
-
-    expect($plan->isEmpty())->toBeTrue()
-        ->and(implode("\n", $report->warnings()))->toContain('how Nobody holds the appearance');
 });
 
 it('says in the report which shape each shell is wearing', function (): void {
@@ -1575,7 +1552,7 @@ it('names application code pointing at the page rather than repointing it', func
 
     file_put_contents($root.'/app/Providers/AppearanceRedirect.php', "<?php\n\nreturn route('".DarkModeSwitch::ROUTE."');\n");
 
-    $project = (new ProjectDetector)->detect($root)->targeting(new FluxLibrary);
+    $project = (new ProjectDetector)->detect($root);
     $plan = new Plan;
     $report = new Report;
 

@@ -6,12 +6,10 @@ use Onelegdev\Refit\Appearance\SwitchComponent;
 use Onelegdev\Refit\Appearance\SwitchControls;
 use Onelegdev\Refit\Appearance\SwitchVariant;
 use Onelegdev\Refit\Appearance\ThemeRuntime;
-use Onelegdev\Refit\Contracts\Library;
-use Onelegdev\Refit\Libraries\FluxLibrary;
 use Onelegdev\Refit\Tasks\DarkModeSwitch;
 
 /**
- * The component written out, bound to a library's runtime and wearing a set of
+ * The component written out, bound to Flux's runtime and wearing a set of
  * icon names — which is everything the stubs are filled in with.
  *
  * Every shape is in the file whichever is passed; the variant is the one the
@@ -21,17 +19,9 @@ use Onelegdev\Refit\Tasks\DarkModeSwitch;
  */
 function switchComponent(
     SwitchVariant $variant = SwitchVariant::Toggle,
-    ?object $library = null,
     array $icons = DarkModeSwitch::ICONS,
 ): string {
-    $library = $library ?? new FluxLibrary;
-    $runtime = ThemeRuntime::for($library);
-
-    expect($runtime)->not->toBeNull();
-
-    $controls = SwitchControls::for($library->vocabulary());
-
-    return (new SwitchComponent($variant, $runtime, $controls, $icons))->render();
+    return (new SwitchComponent($variant, ThemeRuntime::for(), SwitchControls::for(), $icons))->render();
 }
 
 it('writes every shape into the one component, with no token left in it', function (SwitchVariant $variant): void {
@@ -119,16 +109,9 @@ it('carries the appearance a two-state shape cannot reach, in the shapes that ca
 it('refuses to write the component without an icon for every appearance', function (): void {
     // Even for a two-state default: the shapes that reach `system` are in the
     // file whichever shape the shell wears.
-    switchComponent(SwitchVariant::Toggle, new FluxLibrary, ['light' => 'sun', 'dark' => 'moon']);
+    switchComponent(SwitchVariant::Toggle, ['light' => 'sun', 'dark' => 'moon']);
 })->throws(RuntimeException::class, 'no icon for [system]');
 
-it('knows no runtime for a library it has never seen', function (): void {
-    $library = Mockery::mock(Library::class);
-    $library->shouldReceive('key')->andReturn('nobody');
-
-    expect(ThemeRuntime::for($library))->toBeNull();
-});
-
-it('takes Flux as given where no library has been chosen', function (): void {
-    expect(ThemeRuntime::for(null)?->stored())->toBe('$flux.appearance');
+it('binds the switch to Flux\'s appearance', function (): void {
+    expect(ThemeRuntime::for()->stored())->toBe('$flux.appearance');
 });
