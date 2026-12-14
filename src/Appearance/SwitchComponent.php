@@ -19,9 +19,9 @@ use RuntimeException;
  * undo.
  *
  * The shapes themselves live in `stubs/dark-mode-switch` rather than in PHP
- * strings, because they are markup and markup is better read as markup — the
- * same reason Sheaf's chrome is written from stubs. One stub per shape, and a
- * wrapper stub holding the prop and the `@switch` they are composed into.
+ * strings, because they are markup and markup is better read as markup. One
+ * stub per shape, and a wrapper stub holding the prop and the `@switch` they
+ * are composed into.
  *
  * What a stub does not know is the handful of things the run around it decides,
  * so each is left as a token:
@@ -40,8 +40,7 @@ use RuntimeException;
  *     {name:dark}         the same icon as a bare name, for a prop that takes one
  *
  * {@see ThemeRuntime} answers the bindings, so a stub is written once and comes
- * out bound to Flux's `$flux` or Sheaf's `$theme`. {@see SwitchControls} answers
- * the components, so the same stub is written in Flux's tags or Sheaf's. The
+ * out bound to Flux's `$flux`. {@see SwitchControls} answers the components. The
  * icons are named by the task, which has already translated them into whichever
  * set the run is heading for — so a stub names an *appearance* and never an
  * icon, and a Lucide run gets `monitor` where a Heroicons one gets
@@ -217,21 +216,10 @@ final class SwitchComponent
     }
 
     /**
-     * One shape's stub: the library's own copy where it has one.
-     *
-     * Most shapes are the same markup in a different set of tag names, which is
-     * what {@see SwitchControls} is for. A few are not — a Sheaf dropdown takes
-     * its trigger and its panel as named slots, which no renaming produces — and
-     * those get a stub per library beside the shared one.
+     * One shape's stub.
      */
     private function shapeStub(SwitchVariant $variant): string
     {
-        $library = $this->controls->library();
-
-        if ($library !== null && is_file($this->stubDirectory.'/'.$variant->stub($library))) {
-            return $this->stub($variant->stub($library));
-        }
-
         return $this->stub($variant->stub());
     }
 

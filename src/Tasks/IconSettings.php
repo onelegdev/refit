@@ -10,7 +10,6 @@ use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
 use Onelegdev\Refit\Libraries\Flux\Overrides;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Libraries\Vocabulary;
 use Onelegdev\Refit\Plan\Actions\IconSettingsSections;
 use Onelegdev\Refit\Plan\Actions\WriteFile;
@@ -63,7 +62,7 @@ final class IconSettings implements Task
      *
      * Heroicons because that is the set the kit speaks and the one every
      * translation in {@see IconMap} starts from. Every name here is one that map
-     * can carry into Lucide and into Phosphor, so the table reads the same
+     * can carry into Lucide, so the table reads the same
      * whichever set the run is heading for.
      *
      * The labels are the kit's own, lower-cased, across all five variations —
@@ -190,7 +189,6 @@ final class IconSettings implements Task
             $name = match ($project->icons ?? IconStrategy::Keep) {
                 IconStrategy::Keep, IconStrategy::Heroicons => $heroicon,
                 IconStrategy::Lucide => $this->lucide($heroicon),
-                IconStrategy::Phosphor => $this->phosphor($heroicon),
             };
 
             if ($name !== null) {
@@ -217,18 +215,6 @@ final class IconSettings implements Task
     }
 
     /**
-     * The Phosphor name, carrying the mark Sheaf's icon component reads a set
-     * that is not its default by — the same prefix the Phosphor sweep puts on
-     * every other name in the tree.
-     */
-    private function phosphor(string $heroicon): ?string
-    {
-        $phosphor = IconMap::toPhosphor($heroicon);
-
-        return $phosphor === null ? null : SheafLibrary::PHOSPHOR_PREFIX.$phosphor;
-    }
-
-    /**
      * Bring the artwork for the Lucide icons this task is the first to name.
      *
      * Flux draws Lucide through override files, and the icon pass generates one
@@ -242,9 +228,8 @@ final class IconSettings implements Task
      * nobody needs. An override somebody else is already writing is left to
      * them, for the same reason.
      *
-     * Nothing to do on any other run. Heroicons needs no file at all — both
-     * libraries resolve a bare name out of the set themselves — and Phosphor
-     * arrives as a Composer package with Sheaf.
+     * Nothing to do on any other run. Heroicons needs no file at all — Flux
+     * resolves a bare name out of the set itself.
      */
     private function bundleArtwork(Plan $plan, Project $project): void
     {

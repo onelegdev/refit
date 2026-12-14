@@ -38,7 +38,7 @@ final class RunProcess implements Action
     ) {}
 
     /**
-     * What the command is for, in words — `Installing Sheaf's CLI`.
+     * What the command is for, in words — `Installing livewire/flux-pro`.
      */
     public function description(): string
     {

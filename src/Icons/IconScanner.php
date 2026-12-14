@@ -19,7 +19,7 @@ use RecursiveIteratorIterator;
  * report can point at a specific view when a name has no translation.
  *
  * Which tags and attributes those are comes from the library's
- * {@see Vocabulary}, so the same scanner reads a Flux tree or a Sheaf one.
+ * {@see Vocabulary}.
  */
 final class IconScanner
 {

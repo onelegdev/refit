@@ -30,16 +30,12 @@ enum IconStrategy: string
     /** Move everything to Lucide, including the icons Flux renders internally. */
     case Lucide = 'lucide';
 
-    /** Move everything to Phosphor, which Sheaf can install alongside itself. */
-    case Phosphor = 'phosphor';
-
     public function label(): string
     {
         return match ($this) {
             self::Keep => 'Keep the current mix of Heroicons and Lucide',
             self::Heroicons => 'Heroicons only',
             self::Lucide => 'Lucide only',
-            self::Phosphor => 'Phosphor only',
         };
     }
 
@@ -55,7 +51,6 @@ enum IconStrategy: string
             self::Keep => 'Changes nothing — what a fresh starter kit gives you',
             self::Heroicons => 'Drops the kit\'s vendored Lucide overrides',
             self::Lucide => 'Flux overrides too, so even its internals match',
-            self::Phosphor => 'Installs Phosphor with Sheaf and renames every icon',
         };
     }
 }

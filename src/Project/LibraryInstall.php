@@ -8,9 +8,7 @@ namespace Onelegdev\Refit\Project;
  * A UI library that is actually installed in the project.
  *
  * Only present libraries are recorded, so holding one of these at all means the
- * library was found. `pro` is the paid tier both libraries refit knows about
- * happen to have — Flux through a licensed Composer package, Sheaf through an
- * account the CLI logs in to.
+ * library was found. `pro` is Flux's paid tier, a licensed Composer package.
  *
  * `pro` is the one field a run can set ahead of disk: a user who answers yes to
  * Flux Pro is on the paid tier from that moment as far as the rest of the run is

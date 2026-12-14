@@ -83,12 +83,6 @@
     "flux:check": [
       "@php bin/scan-flux-internals.php --check"
     ],
-    "sheaf:run": [
-      "@php bin/scan-sheaf-components.php"
-    ],
-    "sheaf:check": [
-      "@php bin/scan-sheaf-components.php --check"
-    ],
     "refit:check": [
       "@php bin/check-resources.php"
     ],

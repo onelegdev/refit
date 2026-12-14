@@ -13,8 +13,8 @@ declare(strict_types=1);
 |
 | Each is a command of its own; this exists because they only answer a useful
 | question as a set. A Composer script list aborts at the first non-zero exit,
-| so a Lucide bundle that has drifted would hide whatever Flux and Sheaf had to
-| say — the one time you most want to hear it. Here every check runs and the
+| so a Lucide bundle that has drifted would hide whatever Flux had to say — the
+| one time you most want to hear it. Here every check runs and the
 | exit code is the worst of them.
 |
 | The Flux scan is passed --optional, which turns "no Flux installed anywhere"
@@ -32,7 +32,6 @@ declare(strict_types=1);
 const CHECKS = [
     'Lucide bundle' => ['download-icons.php', '--check'],
     'Flux internals' => ['scan-flux-internals.php', '--check', '--optional'],
-    'Sheaf components' => ['scan-sheaf-components.php', '--check'],
 ];
 
 /**

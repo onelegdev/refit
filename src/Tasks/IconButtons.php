@@ -10,8 +10,6 @@ use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
 use Onelegdev\Refit\Libraries\Flux\Overrides;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Libraries\Vocabulary;
 use Onelegdev\Refit\Plan\Actions\GuardSignedInChrome;
 use Onelegdev\Refit\Plan\Actions\IconLabelledButtons;
@@ -75,11 +73,9 @@ final class IconButtons implements Task
     private const string TAG = 'flux:button';
 
     /**
-     * The attribute a leading icon goes on, which both libraries spell alike.
+     * The attribute a leading icon goes on.
      *
-     * Flux's trailing icon is `icon-trailing` and Sheaf's is `iconAfter`, so the
-     * two disagree there; the one in front of the label is `icon` in both, and
-     * there is nothing to ask the vocabulary for. What the vocabulary does
+     * There is nothing to ask the vocabulary for here. What the vocabulary does
      * answer is the wider question of which attributes mean a button has already
      * named an icon — {@see Vocabulary::$nameAttributes}.
      */
@@ -90,7 +86,7 @@ final class IconButtons implements Task
      *
      * Heroicons because that is the set the kit speaks and the one every
      * translation in {@see IconMap} starts from. Every name here is one that map
-     * can carry into Lucide and into Phosphor, so the table reads the same
+     * can carry into Lucide, so the table reads the same
      * whichever set the run is heading for.
      *
      * The labels are the kit's own, lower-cased, across all five variations. A
@@ -171,7 +167,7 @@ final class IconButtons implements Task
 
     public function appliesTo(Project $project): bool
     {
-        $action = $this->action($project, self::TAG);
+        $action = $this->action($project);
 
         foreach ($project->blades() as $path) {
             if ($action->names($project->get($path)) !== []) {
@@ -187,42 +183,21 @@ final class IconButtons implements Task
         $this->bundleArtwork($plan, $project);
 
         // In the reconcile stage, because the buttons are not settled before it:
-        // a target renames every tag in the tree from its own map, and refit's
-        // own structure tasks move the files they are written in.
-        $plan->add(Stage::Reconcile, $this->action($project, $this->tag($project)));
+        // refit's own structure tasks move the files they are written in.
+        $plan->add(Stage::Reconcile, $this->action($project));
     }
 
     /**
-     * The sweep, aimed at one spelling of the button.
-     *
-     * Two spellings are in play across a run: the tag on disk, which is what
-     * decides whether the task applies and which artwork it has to bring, and
-     * the tag the project ends on, which is what the plan rewrites.
+     * The sweep over the kit's buttons.
      */
-    private function action(Project $project, string $tag): IconLabelledButtons
+    private function action(Project $project): IconLabelledButtons
     {
         return new IconLabelledButtons(
-            $tag,
+            self::TAG,
             self::ATTRIBUTE,
             $this->named($project),
             $this->vocabulary($project)->nameAttributes,
         );
-    }
-
-    /**
-     * The button component by the time the plan runs.
-     *
-     * Flux's own while the project is staying; whatever the migration renames it
-     * to when it is not, read from {@see ComponentMap} rather than written out a
-     * second time.
-     */
-    private function tag(Project $project): string
-    {
-        if ($project->targets(SheafLibrary::KEY)) {
-            return ComponentMap::tag(self::TAG) ?? self::TAG;
-        }
-
-        return self::TAG;
     }
 
     /**
@@ -259,7 +234,6 @@ final class IconButtons implements Task
             $name = match ($project->icons ?? IconStrategy::Keep) {
                 IconStrategy::Keep, IconStrategy::Heroicons => $heroicon,
                 IconStrategy::Lucide => $this->lucide($heroicon),
-                IconStrategy::Phosphor => $this->phosphor($heroicon),
             };
 
             if ($name !== null) {
@@ -286,18 +260,6 @@ final class IconButtons implements Task
     }
 
     /**
-     * The Phosphor name, carrying the mark Sheaf's icon component reads a set
-     * that is not its default by — the same prefix the Phosphor sweep puts on
-     * every other name in the tree.
-     */
-    private function phosphor(string $heroicon): ?string
-    {
-        $phosphor = IconMap::toPhosphor($heroicon);
-
-        return $phosphor === null ? null : SheafLibrary::PHOSPHOR_PREFIX.$phosphor;
-    }
-
-    /**
      * Bring the artwork for the Lucide icons this task is the first to name.
      *
      * Flux draws Lucide through override files, and the icon pass generates one
@@ -315,9 +277,8 @@ final class IconButtons implements Task
      * going to write is not in it — so the labels those tasks announce are read
      * alongside it. {@see announced()}
      *
-     * Nothing to do on any other run. Heroicons needs no file at all — both
-     * libraries resolve a bare name out of the set themselves — and Phosphor
-     * arrives as a Composer package with Sheaf.
+     * Nothing to do on any other run. Heroicons needs no file at all — Flux
+     * resolves a bare name out of the set itself.
      */
     private function bundleArtwork(Plan $plan, Project $project): void
     {
@@ -325,7 +286,7 @@ final class IconButtons implements Task
             return;
         }
 
-        $action = $this->action($project, self::TAG);
+        $action = $this->action($project);
         $names = [];
 
         foreach ($project->blades() as $path) {

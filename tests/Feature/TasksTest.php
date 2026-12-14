@@ -8,7 +8,6 @@ use Onelegdev\Refit\Contracts\Task;
 use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Plan\Actions\ResolveAvatarUrl;
 use Onelegdev\Refit\Plan\Applier;
 use Onelegdev\Refit\Plan\Plan;
@@ -105,19 +104,6 @@ it('only offers tasks that fit the detected kit', function (): void {
 
     expect($keys)->toContain('partials-to-components')
         ->and($keys)->toContain('remove-flux-pro-source');
-});
-
-it('stops offering the Flux Pro cleanup once the project is leaving Flux', function (): void {
-    $refit = app(Refit::class);
-    $sheaf = array_map(
-        fn (Task $task): string => $task->key(),
-        $refit->tasksFor(detectFixture('livewire')->targeting(new SheafLibrary)),
-    );
-
-    // The whole stylesheet reference goes in Flux's teardown, and trimming one
-    // @source line off a file that is losing both would only be confusing.
-    expect($sheaf)->not->toContain('remove-flux-pro-source')
-        ->and($sheaf)->not->toContain('remove-flux-overrides');
 });
 
 it('turns partials into components and rewrites the includes', function (): void {
@@ -575,15 +561,6 @@ it('offers every corner but the one the project already has', function (): void 
         ->and($questions[0]->default())->toBe('top-right');
 });
 
-it('offers a project leaving Flux only the corners its target can reach', function (): void {
-    // Sheaf's toast reads four literal corners and falls back to its own default
-    // for anything else, so the two midpoints are not answers on a Sheaf run.
-    $questions = (new PositionToasts)->questions(detectFixture('livewire')->targeting(new SheafLibrary));
-
-    expect(array_keys($questions[0]->options))->toBe(['top-right', 'top-left', 'bottom-left'])
-        ->and($questions[0]->default())->toBe('top-right');
-});
-
 it('spells the answered corner the way Flux reads it', function (string $corner, string $position): void {
     [$project] = runTask((new PositionToasts)->answered(new Answers(['corner' => $corner])), 'livewire');
 
@@ -604,47 +581,19 @@ it('spells the answered corner the way Flux reads it', function (string $corner,
     ['bottom-left', 'bottom start'],
 ]);
 
-it('spells the answered corner the way Sheaf reads it, on the tag Sheaf uses', function (): void {
-    $root = sheafKit('livewire');
-
-    $this->artisan('refit', [
-        '--force' => true,
-        '--answers' => json_encode([
-            'library' => 'sheaf',
-            'icons' => 'heroicons',
-            'tasks' => ['position-toasts'],
-            'position-toasts' => ['corner' => 'top-left'],
-        ]),
-    ])->assertSuccessful();
-
-    $project = (new ProjectDetector)->detect($root);
-
-    $containers = array_values(array_filter(
-        $project->blades(),
-        fn (string $path): bool => str_contains($project->get($path), '<x-ui.toast'),
-    ));
-
-    expect($containers)->not->toBeEmpty();
-
-    foreach ($containers as $path) {
-        expect($project->get($path))->toContain('<x-ui.toast position="top-left"');
-    }
-});
-
 it('has nothing left to do once the toasts have a position', function (): void {
     [$project] = runTask(new PositionToasts, 'livewire');
 
     expect((new PositionToasts)->appliesTo($project->targeting(new FluxLibrary)))->toBeFalse();
 });
 
-it('is offered whichever library the project is heading for', function (): void {
-    $offered = fn (object $library): array => array_map(
+it('is offered to a project staying on Flux', function (): void {
+    $offered = array_map(
         fn (Task $task): string => $task->key(),
-        app(Refit::class)->tasksFor(detectFixture('livewire')->targeting($library)),
+        app(Refit::class)->tasksFor(detectFixture('livewire')->targeting(new FluxLibrary)),
     );
 
-    expect($offered(new FluxLibrary))->toContain('position-toasts')
-        ->and($offered(new SheafLibrary))->toContain('position-toasts');
+    expect($offered)->toContain('position-toasts');
 });
 
 it('keeps a toast group that already chose a position', function (): void {
@@ -771,23 +720,6 @@ it('brings no artwork where the icon set needs none', function (): void {
     (new IconButtons)->contribute($plan, $project, new Report);
 
     expect(array_keys($plan->grouped()))->toBe(['Reconcile']);
-});
-
-it('writes the icons on the tag the project ends on, in that library\'s set', function (): void {
-    $root = sheafKit('livewire');
-
-    $this->artisan('refit', [
-        '--force' => true,
-        '--answers' => json_encode([
-            'library' => 'sheaf',
-            'icons' => 'phosphor',
-            'tasks' => ['icon-buttons'],
-        ]),
-    ])->assertSuccessful();
-
-    $project = (new ProjectDetector)->detect($root);
-
-    expect(viewsWith($project, '<x-ui.button icon="ps:check"'))->not->toBeEmpty();
 });
 
 it('has nothing left to do once the buttons have icons', function (): void {
@@ -974,36 +906,12 @@ it('brings the artwork for the Lucide icons the settings sections are the first 
         ->toHaveCount(1);
 });
 
-it('writes the settings icons on the components the project ends on', function (): void {
-    $root = sheafKit('livewire-teams');
-
-    $this->artisan('refit', [
-        '--force' => true,
-        '--answers' => json_encode([
-            'library' => 'sheaf',
-            'icons' => 'phosphor',
-            'tasks' => ['icon-settings'],
-        ]),
-    ])->assertSuccessful();
-
-    $project = (new ProjectDetector)->detect($root);
-
-    // Sheaf moves a nav row's label into an attribute, so the sweep reads it
-    // from there and the icon still lands.
-    expect(settingsLayout($project))
-        ->toContain('<x-ui.navlist.item icon="ps:user"')
-        ->toContain('<x-ui.navlist.item icon="ps:users"')
-        ->toContain('<x-ui.icon :name="$icon"')
-        ->and(viewsWith($project, 'settings.layout icon="ps:key"'))->not->toBeEmpty();
-});
-
 it('lands on the settings layout wherever the rest of the run has moved it', function (): void {
     $root = useKit('livewire-teams');
 
     $this->artisan('refit', [
         '--force' => true,
         '--answers' => json_encode([
-            'library' => 'flux',
             'icons' => 'lucide',
             'tasks' => ['components-out-of-pages', 'icon-settings'],
         ]),
@@ -1211,30 +1119,6 @@ it('guards the shell whatever shape the other layout tasks left it in', function
         ->and($project->get('resources/views/layouts/app.blade.php'))->toContain('@auth');
 });
 
-it('guards the chrome a target wrote from its own stubs, in that target\'s tags', function (): void {
-    // Sheaf cannot be reached by renaming Flux's tags, so it writes the app
-    // layouts again from its own stubs — and the guard has to land on what it
-    // wrote rather than on what the kit shipped.
-    $root = sheafKit('livewire');
-
-    $this->artisan('refit', [
-        '--force' => true,
-        '--answers' => json_encode([
-            'library' => 'sheaf',
-            'icons' => 'heroicons',
-            'tasks' => ['guests-in-app-layouts'],
-        ]),
-    ])->assertSuccessful();
-
-    $sidebar = (new ProjectDetector)->detect($root)->get('resources/views/layouts/app/sidebar.blade.php');
-
-    expect(unguardedLines($sidebar))->toBe([])
-        ->and($sidebar)->toContain('<x-ui.button :href="route(\'login\')" variant="ghost" class="flex-1">{{ __(\'Log in\') }}</x-ui.button>')
-        ->and($sidebar)->toContain('<x-ui.button :href="route(\'register\')" variant="primary" class="flex-1">{{ __(\'Register\') }}</x-ui.button>')
-        ->and($sidebar)->toContain('items-center gap-2">')
-        ->not->toContain('<flux:button');
-});
-
 it('has nothing left to guard once the shell renders for a guest', function (): void {
     [$project] = runTask(new OpenLayoutsToGuests, 'livewire');
 
@@ -1358,16 +1242,6 @@ it('leaves an override the icon pass is already writing to the icon pass', funct
         ->toHaveCount(1)
         ->and($lines)
         ->toContain('  write  resources/views/flux/icon/log-in.blade.php (Lucide "log-in", for the way in a guest gets)');
-});
-
-it('spells the icon in the set the run is heading for', function (): void {
-    // Phosphor is Sheaf's other answer, and Sheaf's icon component reads the set
-    // off the name: a bare one is a Heroicon, `ps:` is Phosphor.
-    $project = runGuests('livewire', new SheafLibrary, IconStrategy::Phosphor, 'icon');
-
-    expect($project->get('resources/views/layouts/app/sidebar.blade.php'))
-        ->toContain('<x-ui.button :href="route(\'login\')" icon="ps:sign-in" :aria-label="__(\'Log in\')" variant="ghost" class="flex-1" />')
-        ->toContain('<x-ui.button :href="route(\'register\')" icon="ps:user-plus" :aria-label="__(\'Register\')" variant="primary" class="flex-1" />');
 });
 
 it('writes the way in with nothing but words when that is the answer', function (): void {
@@ -1559,52 +1433,7 @@ it('wraps the logins in Flux\'s own card on a project staying on Flux', function
     // there is nothing for the plan to install.
     expect(loginPage($root))->toContain('<flux:card variant="outline" class="rounded-lg p-4 text-sm text-center">')
         ->toContain('<flux:heading size="base" class="mb-2">Log in as</flux:heading>')
-        ->toContain('</flux:card>')
-        ->and(implode("\n", $plan->describe()))->not->toContain('sheaf:install');
-});
-
-it('wraps them in Sheaf\'s card on a project heading for Sheaf', function (): void {
-    $root = loginLinkKit('livewire');
-
-    // Stand in for the install below, so this test is about the spelling.
-    @mkdir($root.'/'.SheafLibrary::COMPONENT_DIRECTORY.'/card', 0755, true);
-    touch($root.'/'.SheafLibrary::COMPONENT_DIRECTORY.'/card/index.blade.php');
-
-    $project = (new ProjectDetector)->detect($root)->targeting(new SheafLibrary);
-    $plan = new Plan;
-    $report = new Report;
-
-    (new LoginLinks)->contribute($plan, $project, $report);
-    (new Applier)->apply($plan, $project, $report);
-
-    // Written as Sheaf's rather than left to the migration: that runs in this
-    // same pass, and ahead of this, so a flux: tag written here would survive it.
-    expect(loginPage($root))->toContain('<x-ui.card class="rounded-lg p-4 text-sm text-center">')
-        ->toContain('</x-ui.card>')
-        // Including the heading: Sheaf puts the same word one step further up its
-        // own scale, so `lg` there is the size Flux calls `xl`.
-        ->toContain('<x-ui.heading size="xs" class="mb-2">Log in as</x-ui.heading>')
-        // The rest of the view is still full of flux: tags — the migration that
-        // renames those is not part of this plan. Only the two refit writes here
-        // have to arrive in Sheaf's spelling.
-        ->not->toContain('flux:card')
-        ->not->toContain('flux:heading');
-});
-
-it('brings Sheaf the card the kit never gave it a reason to install', function (): void {
-    $plan = new Plan;
-
-    // The fixture has neither the package nor the component, so both installs are
-    // planned — and both in the stage that runs before anything is written.
-    (new LoginLinks)->contribute($plan, detectFixture('livewire')->targeting(new SheafLibrary), new Report);
-
-    expect($plan->describe())
-        ->toContain('  run    php artisan sheaf:install card --no-interaction (Installing Sheaf\'s "card")')
-        ->toContain('  run    composer require spatie/laravel-login-link --dev --no-interaction (Installing spatie/laravel-login-link)');
-
-    $stages = array_keys($plan->grouped());
-
-    expect(array_slice($stages, 0, 1))->toBe(['Dependencies']);
+        ->toContain('</flux:card>');
 });
 
 it('offers an unverified login where something holds a user to their address', function (): void {
@@ -1681,7 +1510,6 @@ it('asks which developer logins to offer, and writes the ones picked', function 
     $root = loginLinkKit('livewire');
 
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
@@ -1813,26 +1641,16 @@ it('gives each shell of each kit the shape that suits it', function (string $kit
         ->toContain('<x-dark-mode-switch variant="cycle" />');
 })->with(starterKits());
 
-it('binds the switch to the runtime of the library the run ends on', function (): void {
+it('binds the switch to Flux\'s appearance runtime', function (): void {
     [$flux] = runSwitch();
-    [$sheaf] = runSwitch(target: new SheafLibrary);
 
     expect($flux->get(DarkModeSwitch::WHERE))
         ->toContain('x-model="$flux.appearance"')
         ->toContain('<flux:radio value="system" icon="computer-desktop"');
-
-    // Sheaf has no `$flux` at all, and writing its stored theme is a call rather
-    // than an assignment — so the switch is written against `$theme` rather than
-    // written in Flux and left for the migration's rebind to translate.
-    expect($sheaf->get(DarkModeSwitch::WHERE))
-        ->toContain('x-model="$theme.storedTheme" x-on:change="$theme.setTheme($event.target.value)"')
-        ->toContain('<x-ui.radio.item value="system" icon="computer-desktop"')
-        ->not->toContain('$flux');
 });
 
 it('spells the switch icons in the set the run is heading for', function (): void {
     [$lucide] = runSwitch(icons: IconStrategy::Lucide);
-    [$phosphor] = runSwitch(target: new SheafLibrary, icons: IconStrategy::Phosphor);
 
     expect($lucide->get(DarkModeSwitch::WHERE))
         ->toContain('<flux:icon.monitor class="size-5" />')
@@ -1840,8 +1658,6 @@ it('spells the switch icons in the set the run is heading for', function (): voi
         // And the artwork to draw them with, which is what a Flux project reads
         // a Lucide name out of.
         ->and($lucide->get('resources/views/flux/icon/monitor.blade.php'))->toContain('Credit: Lucide');
-
-    expect($phosphor->get(DarkModeSwitch::WHERE))->toContain('<x-ui.icon name="ps:desktop" class="size-5" />');
 });
 
 it('leaves the switch\'s overrides to the icon pass where it is already writing them', function (): void {
@@ -1904,7 +1720,6 @@ it('asks nothing about the shape, and one thing about the settings', function ()
     // The prompt queue below holds no answer for a question about the shape, so
     // the run only gets this far if no such question was ever put.
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
@@ -2274,38 +2089,4 @@ it('says the migration is still to run', function (): void {
 
     expect(implode("\n", $report->notes()))
         ->toContain('Run `php artisan migrate` to add the avatar column');
-});
-
-it('writes the uploader in Sheaf\'s components on a run heading there', function (): void {
-    $root = sheafKit('livewire');
-
-    @mkdir($root.'/public/storage', 0755, true);
-
-    $this->artisan('refit', [
-        '--force' => true,
-        '--answers' => json_encode([
-            'library' => 'sheaf',
-            'icons' => 'heroicons',
-            'tasks' => ['profile-image'],
-        ]),
-    ])->assertSuccessful();
-
-    // Written in Flux's components and translated by the migration, unlike the
-    // developer logins: this lands in the write stage, and the rename runs after
-    // it.
-    expect(file_get_contents($root.'/resources/views/components/settings/⚡profile-image.blade.php'))
-        ->toContain('<x-ui.avatar')
-        ->toContain('<x-ui.button')
-        ->toContain('<x-ui.error name="avatar" />')
-        // Flux's quiet button is Sheaf's ghost, which the same table translates.
-        ->toContain('variant="ghost"')
-        ->not->toContain('flux:')
-        // And the toast, which is PHP rather than markup: Sheaf's toast listens
-        // for a browser event Flux's facade never dispatches.
-        ->toContain("\$this->dispatch('notify'");
-
-    // The chrome Sheaf rewrote from refit's own stubs shows the image too, which
-    // is what one table of tag names in both spellings buys.
-    expect(file_get_contents($root.'/resources/views/components/desktop-user-menu.blade.php'))
-        ->toContain(':src="auth()->user()->avatarUrl()"');
 });

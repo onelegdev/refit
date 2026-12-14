@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Libraries\Vocabulary;
 use Onelegdev\Refit\Plan\Actions\IconSettingsSections;
 use Onelegdev\Refit\Plan\Report;
@@ -47,15 +46,6 @@ function iconSettings(string $source, ?IconSettingsSections $action = null, ?Rep
 it('gives a menu row the icon its label asks for', function (): void {
     expect(iconSettings('<flux:navlist.item :href="route(\'profile.edit\')" wire:navigate>{{ __(\'Profile\') }}</flux:navlist.item>'))
         ->toBe('<flux:navlist.item icon="user" :href="route(\'profile.edit\')" wire:navigate>{{ __(\'Profile\') }}</flux:navlist.item>');
-});
-
-it('reads a row\'s label from the attribute the Sheaf migration moves it to', function (): void {
-    $sheaf = settingsSweep(vocabulary: (new SheafLibrary)->vocabulary());
-
-    expect(iconSettings('<x-ui.navlist.item :href="route(\'profile.edit\')" :label="__(\'Profile\')" />', $sheaf))
-        ->toBe('<x-ui.navlist.item icon="user" :href="route(\'profile.edit\')" :label="__(\'Profile\')" />')
-        ->and(iconSettings('<x-ui.navlist.item label="Appearance" />', $sheaf))
-        ->toContain('icon="swatch"');
 });
 
 it('matches a label whatever its case and however the tag wraps it', function (): void {

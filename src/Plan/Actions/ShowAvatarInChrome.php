@@ -30,10 +30,10 @@ use Onelegdev\Refit\Tasks\ProfileImage;
  * names `$member['initials']`, so neither is touched. Reading the attribute
  * rather than the file is also what survives everything that moves this markup:
  * `install:features` deletes one of the two shells, refit's own layout tasks
- * flatten and delete them, and a Sheaf run rewrites both from stubs.
+ * flatten and delete them.
  *
  * The image is added beside the initials rather than in place of them, because
- * both libraries' avatars fall back to the initials when the source is null —
+ * Flux's avatar falls back to the initials when the source is null —
  * which is every user who has not uploaded one, and every user on the day the
  * column is added. One attribute covers both states, so there is no condition to
  * write and nothing to get wrong on a half-filled users table.
@@ -42,11 +42,7 @@ use Onelegdev\Refit\Tasks\ProfileImage;
  * avatar takes the image as `src`. Flux's profile components take it as `avatar`
  * and hand it to the avatar they render inside themselves as `src`, which is why
  * the table is keyed by tag rather than being one attribute name.
- *
- * Both libraries' spellings are in it, because this runs after the migration
- * that renames Flux's tags — the task order puts a task's actions behind the
- * library's in the same stage — so on a Sheaf run these tags are already Sheaf's
- * by the time this reads them.
+
  *
  * A tag that already names its image attribute is left alone: the value sitting
  * there is a decision the application has already made.
@@ -62,7 +58,6 @@ final class ShowAvatarInChrome extends BladeSweep
      */
     public const array IMAGE = [
         'flux:avatar' => 'src',
-        'x-ui.avatar' => 'src',
         'flux:profile' => 'avatar',
         'flux:sidebar.profile' => 'avatar',
     ];
@@ -159,7 +154,7 @@ final class ShowAvatarInChrome extends BladeSweep
     {
         $targets = [];
 
-        foreach (['flux:', 'x-ui.'] as $prefix) {
+        foreach (['flux:'] as $prefix) {
             foreach ($this->parser->parse($source, $prefix) as $tag) {
                 $image = self::IMAGE[$tag->name] ?? null;
 

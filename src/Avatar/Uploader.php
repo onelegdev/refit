@@ -38,10 +38,7 @@ use RuntimeException;
  * `components/⚡team-switcher.blade.php` is the precedent, and it is where that
  * task would move this one anyway.
  *
- * The markup is written in Flux's components in both cases, because this lands
- * in the write stage and the migration that renames them runs later — so a
- * Sheaf run gets `<x-ui.avatar>` and `<x-ui.button>` out of the same stub,
- * through the same table that translates the rest of the kit.
+ * The markup is written in Flux's components in both cases.
  *
  * What a stub does not know is left as a token:
  *

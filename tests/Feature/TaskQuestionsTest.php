@@ -17,7 +17,6 @@ it('asks a chosen task its own questions, and plans with the answer', function (
     $root = useKit('livewire');
 
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
@@ -39,7 +38,6 @@ it('names the task whose questions it is putting', function (): void {
     // own questions — "How should the greeting read?" says nothing about which
     // of the ticked tasks wants to know.
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
@@ -66,7 +64,6 @@ it('asks nothing about a task the user did not pick', function (): void {
     useKit('livewire');
 
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
@@ -82,7 +79,6 @@ it('takes a question with a single option as answered', function (): void {
     // The prompt queue below holds no answer for "Where should the greeting go?",
     // so the run only gets this far if that question was never put.
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')

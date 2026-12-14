@@ -6,7 +6,6 @@ namespace Onelegdev\Refit\Project;
 
 use Onelegdev\Refit\Contracts\Library;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Support\Composer;
 
 /**
@@ -32,7 +31,7 @@ final class ProjectDetector
      */
     public function __construct(?array $libraries = null)
     {
-        $this->libraries = $libraries ?? [new FluxLibrary, new SheafLibrary];
+        $this->libraries = $libraries ?? [new FluxLibrary];
     }
 
     public function detect(string $root): Project

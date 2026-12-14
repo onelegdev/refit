@@ -14,7 +14,6 @@ use Onelegdev\Refit\Icons\IconMap;
 use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
 use Onelegdev\Refit\Libraries\Flux\Overrides;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Plan\Actions\DeleteFile;
 use Onelegdev\Refit\Plan\Actions\DropAppearanceRow;
 use Onelegdev\Refit\Plan\Actions\RemoveLinesContaining;
@@ -55,12 +54,12 @@ use Symfony\Component\Finder\Finder;
  *
  * What the switch is *made* of is not asked, because the project has already
  * answered it: every shape is built out of the library's own components, so a
- * switch is `flux:switch` or `x-ui.switch`, a button is that library's button in
+ * switch is `flux:switch`, a button is that library's button in
  * its quiet variant, and three segments are its segmented radio group — the same
  * component the kit's own appearance page is written in. The control picks up
  * the accent colour, the focus ring and the sizing the rest of the application
  * has, and restyling the library's button restyles this one too.
- * {@see SwitchControls} is where the two spellings are kept.
+ * {@see SwitchControls} is where the names are kept.
  *
  * What is left hand-written is the markup no library ships: the row a switch
  * sits in between its icons, and the spans that swap one icon for another. The
@@ -557,10 +556,7 @@ final class DarkModeSwitch implements Asks, Task
      */
     private function controls(Project $project): SwitchControls
     {
-        return SwitchControls::for(
-            $project->target?->vocabulary(),
-            $project->targets(SheafLibrary::KEY),
-        );
+        return SwitchControls::for($project->target?->vocabulary());
     }
 
     /**
@@ -585,7 +581,6 @@ final class DarkModeSwitch implements Asks, Task
             $name = match ($project->icons ?? IconStrategy::Keep) {
                 IconStrategy::Keep, IconStrategy::Heroicons => $heroicon,
                 IconStrategy::Lucide => $this->lucide($heroicon),
-                IconStrategy::Phosphor => $this->phosphor($heroicon),
             };
 
             if ($name === null) {
@@ -615,18 +610,6 @@ final class DarkModeSwitch implements Asks, Task
     }
 
     /**
-     * The Phosphor name, carrying the mark Sheaf's icon component reads a set
-     * that is not its default by — the same prefix the Phosphor sweep puts on
-     * every other name in the tree.
-     */
-    private function phosphor(string $heroicon): ?string
-    {
-        $phosphor = IconMap::toPhosphor($heroicon);
-
-        return $phosphor === null ? null : SheafLibrary::PHOSPHOR_PREFIX.$phosphor;
-    }
-
-    /**
      * Bring the artwork for the icons this switch draws itself with.
      *
      * Flux draws Lucide through override files, and the icon pass generates one
@@ -637,9 +620,8 @@ final class DarkModeSwitch implements Asks, Task
      * this covers is the kit that has had its appearance page taken out, where
      * refit is the only thing naming them.
      *
-     * Nothing to do on any other run. Heroicons needs no file at all — both
-     * libraries resolve a bare name out of the set themselves — and Phosphor
-     * arrives as a Composer package with Sheaf.
+     * Nothing to do on any other run. Heroicons needs no file at all — Flux
+     * resolves a bare name out of the set itself.
      *
      * @param  array<string, string>  $icons
      */

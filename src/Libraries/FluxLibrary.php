@@ -9,7 +9,6 @@ use Onelegdev\Refit\Icons\IconScanner;
 use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Libraries\Flux\IconPlanner;
 use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
-use Onelegdev\Refit\Libraries\Flux\Teardown;
 use Onelegdev\Refit\Plan\Plan;
 use Onelegdev\Refit\Plan\Report;
 use Onelegdev\Refit\Project\LibraryInstall;
@@ -17,16 +16,11 @@ use Onelegdev\Refit\Project\Project;
 use Onelegdev\Refit\Support\Composer;
 
 /**
- * Flux — what the Livewire starter kit ships, and the identity target.
- *
- * Choosing Flux means keeping the library the kit already installed, so
- * {@see planMigration()} does nothing. That is not a placeholder: a project that
- * is already on Flux has nothing to migrate, and saying so in one empty method is
- * more honest than pretending the answer is symmetric with the others.
+ * Flux — what the Livewire starter kit ships, and the library refit leaves it on.
  *
  * The icon work is where Flux earns a class of its own. It resolves an icon by
  * bare name and lets a Blade file at `resources/views/flux/icon/{name}.blade.php`
- * take precedence, which is a mechanism no other library refit knows about has.
+ * take precedence.
  */
 final class FluxLibrary implements Library
 {
@@ -91,15 +85,6 @@ final class FluxLibrary implements Library
         );
     }
 
-    /**
-     * Nothing to check. Staying on Flux asks nothing of the project that running
-     * refit at all has not already asked.
-     */
-    public function preflight(Project $project): array
-    {
-        return [];
-    }
-
     public function iconStrategies(): array
     {
         return [IconStrategy::Keep, IconStrategy::Heroicons, IconStrategy::Lucide];
@@ -111,24 +96,5 @@ final class FluxLibrary implements Library
 
         (new IconPlanner($vocabulary, new IconScanner($vocabulary), new OverrideGenerator))
             ->contribute($plan, $project, $strategy, $report);
-    }
-
-    /**
-     * A Flux kit is already on Flux.
-     */
-    public function planMigration(Plan $plan, Project $project, IconStrategy $strategy, Report $report): void
-    {
-        //
-    }
-
-    /**
-     * The one direction that is not the identity case.
-     *
-     * Flux is what the kit ships, so it is the library every migration leaves,
-     * and this runs whenever the target is something else.
-     */
-    public function planTeardown(Plan $plan, Project $project, Report $report): void
-    {
-        (new Teardown)->contribute($plan, $project, $report);
     }
 }

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Tasks\DarkModeSwitch;
 use Onelegdev\Refit\Tasks\FlattenLayouts;
 use Onelegdev\Refit\Tasks\IconButtons;
@@ -40,7 +39,6 @@ return [
 
     'libraries' => [
         FluxLibrary::class,
-        SheafLibrary::class,
     ],
 
     /*

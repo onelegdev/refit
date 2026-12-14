@@ -40,11 +40,6 @@ it('gives a profile component the image as an avatar', function (): void {
         ->toBe('<flux:profile :avatar="auth()->user()->avatarUrl()" :initials="auth()->user()->initials()" />');
 });
 
-it('speaks Sheaf\'s spelling too, since the rename runs ahead of it', function (): void {
-    expect(showAvatar('<x-ui.avatar :initials="auth()->user()->initials()" />'))
-        ->toBe('<x-ui.avatar :src="auth()->user()->avatarUrl()" :initials="auth()->user()->initials()" />');
-});
-
 it('keeps the shape of a tag written across lines', function (): void {
     $source = implode("\n", [
         '            <flux:avatar',

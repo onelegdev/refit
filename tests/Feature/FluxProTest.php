@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Onelegdev\Refit\Libraries\Flux\Pro;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Plan\Plan;
 use Onelegdev\Refit\Plan\Stage;
 use Onelegdev\Refit\Project\ProjectDetector;
@@ -46,15 +45,8 @@ function withComposerHome(string $path): Closure
     };
 }
 
-it('offers the paid tier only to a project staying on Flux without it', function (): void {
-    $project = detectFixture('livewire');
-
-    // Before the library question has been answered there is no target, so
-    // there is nothing to offer an upgrade to yet.
-    expect(Pro::offered($project))->toBeFalse()
-        ->and(Pro::offered($project->targeting(new FluxLibrary)))->toBeTrue()
-        // Buying a licence for the library the run is about to remove.
-        ->and(Pro::offered($project->targeting(new SheafLibrary)))->toBeFalse();
+it('offers the paid tier to a project without it', function (): void {
+    expect(Pro::offered(detectFixture('livewire')))->toBeTrue();
 });
 
 it('says nothing to a project that already has Flux Pro', function (): void {
@@ -159,7 +151,6 @@ it('asks whether to add Flux Pro, and asks for a licence when Composer holds non
 
     try {
         $this->artisan('refit', ['--force' => true, '--dry-run' => true])
-            ->expectsQuestion('Which component library should this project end up on?', 'flux')
             ->expectsQuestion('Add Flux Pro to this project?', true)
             ->expectsQuestion('Which email address is your Flux licence under?', 'dev@example.com')
             ->expectsQuestion('Your Flux Pro licence key', 'flux-licence-key')
@@ -179,7 +170,6 @@ it('leaves a project alone when the answer is no', function (): void {
     useKit('livewire');
 
     $this->artisan('refit', ['--force' => true, '--dry-run' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')

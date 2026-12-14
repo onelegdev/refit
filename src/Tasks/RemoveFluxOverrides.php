@@ -6,7 +6,6 @@ namespace Onelegdev\Refit\Tasks;
 
 use Onelegdev\Refit\Contracts\Task;
 use Onelegdev\Refit\Libraries\Flux\Overrides;
-use Onelegdev\Refit\Libraries\FluxLibrary;
 use Onelegdev\Refit\Plan\Actions\DeleteFile;
 use Onelegdev\Refit\Plan\Actions\RemoveDirectoryIfEmpty;
 use Onelegdev\Refit\Plan\Plan;
@@ -54,8 +53,7 @@ final class RemoveFluxOverrides implements Task
 
     public function appliesTo(Project $project): bool
     {
-        // A project leaving Flux loses the whole directory in Flux's teardown.
-        return $project->targets(FluxLibrary::KEY) && $this->overrides($project) !== [];
+        return $this->overrides($project) !== [];
     }
 
     public function contribute(Plan $plan, Project $project, Report $report): void

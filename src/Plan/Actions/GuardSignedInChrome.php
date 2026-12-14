@@ -9,7 +9,6 @@ use Onelegdev\Refit\Blade\Edits;
 use Onelegdev\Refit\Blade\Element;
 use Onelegdev\Refit\Blade\Nesting;
 use Onelegdev\Refit\Blade\TagParser;
-use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
 use Onelegdev\Refit\Libraries\Vocabulary;
 use Onelegdev\Refit\Plan\Report;
 use Onelegdev\Refit\Project\Project;
@@ -151,21 +150,16 @@ final class GuardSignedInChrome extends BladeSweep
     /**
      * The button variant for the one of the two ways in to press.
      *
-     * The one variant name Flux and Sheaf share outright, so it survives a
-     * target's rename pass untouched — {@see ComponentMap::VALUES} says why the
-     * others do not. The quiet one beside it is not shared and so is asked of
-     * the library instead: {@see Vocabulary::$quietVariant}.
+     * The quiet one beside it is asked of the library instead:
+     * {@see Vocabulary::$quietVariant}.
      */
     private const string PROMINENT = 'primary';
 
     /**
      * The attribute a leading icon goes in.
      *
-     * The one icon attribute Flux and Sheaf spell the same way, which is why it
-     * is written here rather than asked of the library. They disagree about the
-     * trailing one — `icon-trailing` against `iconAfter` — and nothing here
-     * writes one: a way in reads icon first, the way the kit's own menu items
-     * and sidebar items do.
+     * Only the leading one: a way in reads icon first, the way the kit's own
+     * menu items and sidebar items do.
      */
     private const string ICON = 'icon';
 
@@ -425,8 +419,7 @@ final class GuardSignedInChrome extends BladeSweep
 
     /**
      * The tag families to parse, including the target's own where it is not one
-     * of them already — Sheaf's `x-ui.` is covered by `x-`, and parsing both
-     * would find every tag twice.
+     * of them already — parsing a prefix twice would find every tag twice.
      *
      * @return list<string>
      */
@@ -698,8 +691,8 @@ final class GuardSignedInChrome extends BladeSweep
 
         // Register is the one to press, the way the kit's own welcome page has it,
         // and log in is the quieter half of the pair. Both are said outright:
-        // writing no variant on one of them means an outline button in Flux and
-        // the prominent one in Sheaf, which would make the two read alike there.
+        // writing no variant on one of them means an outline button in Flux,
+        // which would leave the pair saying less than the kit's own page does.
         return [
             sprintf('<div%s>', $this->attribute(array_merge(
                 // A box is a plain element and has to be told how to lay out,
@@ -807,8 +800,8 @@ final class GuardSignedInChrome extends BladeSweep
      * so where the kit wrote `hidden lg:block` the box says nothing and lets
      * `hidden lg:flex` stand alone.
      *
-     * One behind a variant settles nothing. Sheaf's rail hides its menu with
-     * `max-md:hidden` and leaves the rest of the sizes to the element's own
+     * One behind a variant settles nothing. A rail that hides its menu with
+     * `max-md:hidden` leaves the rest of the sizes to the element's own
      * display, so a box reading that as settled comes out with no display at
      * all — and then its `gap-2` has no axis to space and the links inside it
      * no line to share. A variant beside a bare `flex` is the case Tailwind is

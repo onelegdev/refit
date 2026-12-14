@@ -2,20 +2,10 @@
 
 declare(strict_types=1);
 
-use Onelegdev\Refit\Blade\TagParser;
 use Onelegdev\Refit\Icons\IconMap;
 use Onelegdev\Refit\Icons\IconScanner;
-use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Libraries\Flux\OwnedIcons;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegdev\Refit\Libraries\Sheaf\Components;
-use Onelegdev\Refit\Libraries\SheafLibrary;
-use Onelegdev\Refit\Plan\Actions\OrderThemeImport;
-use Onelegdev\Refit\Plan\Actions\WireSheafRuntimes;
-use Onelegdev\Refit\Plan\Plan;
-use Onelegdev\Refit\Plan\Report;
-use Onelegdev\Refit\Plan\Stage;
 use Onelegdev\Refit\Project\Project;
 use Onelegdev\Refit\Project\ProjectDetector;
 use Onelegdev\Refit\Tests\TestCase;
@@ -30,11 +20,6 @@ function fluxScanner(): IconScanner
     return new IconScanner((new FluxLibrary)->vocabulary());
 }
 
-function sheafScanner(): IconScanner
-{
-    return new IconScanner((new SheafLibrary)->vocabulary());
-}
-
 /**
  * The Lucide artwork a name ends up drawn by, from either source.
  *
@@ -44,19 +29,6 @@ function sheafScanner(): IconScanner
 function artworkFor(string $name): ?string
 {
     return IconMap::toLucide($name) ?? OwnedIcons::artwork($name);
-}
-
-/**
- * Every tag a Sheaf install answers to, without the `x-ui.` prefix.
- *
- * Recorded from Sheaf's public registry by `composer sheaf:run`, so a
- * test asserting against it is asserting against what Sheaf really ships.
- *
- * @return list<string>
- */
-function sheafComponents(): array
-{
-    return Components::tags();
 }
 
 /**
@@ -184,147 +156,4 @@ function deleteDirectory(string $path): void
     }
 
     rmdir($path);
-}
-
-/**
- * A copied fixture that looks like `composer require sheaf/cli` and
- * `php artisan sheaf:init` have both been run.
- *
- * Fixtures are raw checkouts with no vendor directory, so this is the only way
- * to exercise a Sheaf target at all — and it is honest, because those two
- * commands are exactly what refit's preflight insists on.
- */
-function sheafKit(string $kit, bool $withComponents = true): string
-{
-    $root = copyFixture($kit);
-
-    @unlink($root.'/chisel.php');
-
-    $manifest = json_decode((string) file_get_contents($root.'/composer.json'), true);
-    $manifest['require-dev'][SheafLibrary::PACKAGE] = '^1.0';
-    file_put_contents($root.'/composer.json', (string) json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-
-    // And the npm primitive the select's runtime is built on, so the plan has no
-    // `npm install` to run either.
-    $package = json_decode((string) file_get_contents($root.'/package.json'), true);
-    $package['dependencies'][WireSheafRuntimes::PRIMITIVE] = '^1.0.4';
-    file_put_contents($root.'/package.json', (string) json_encode($package, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-
-    file_put_contents($root.'/'.SheafLibrary::THEME_STYLESHEET, ":root { --color-accent: #000; }\n");
-
-    // And `sheaf:init` does not only write that file — it prepends the import for
-    // it to the top of the stylesheet, above Tailwind's own.
-    file_put_contents(
-        $root.'/'.OrderThemeImport::STYLESHEET,
-        "@import './theme.css'; /* By Sheaf.dev */\n".file_get_contents($root.'/'.OrderThemeImport::STYLESHEET),
-    );
-
-    if ($withComponents) {
-        // Stand in for what `sheaf:install` would have written, so the plan has
-        // no work to do at the dependency stage and the test is about rewriting.
-        foreach (Components::closure(ComponentMap::components()) as $component) {
-            $base = $root.'/'.SheafLibrary::COMPONENT_DIRECTORY.'/'.$component;
-
-            @mkdir($base, 0755, true);
-
-            foreach (Components::components()[$component] ?? [''] as $part) {
-                touch($base.'/'.($part === '' ? 'index' : $part).'.blade.php');
-            }
-        }
-
-        // Including the halves it writes into resources/js and imports nowhere:
-        // a magic in `globals`, an `Alpine.data()` in `components`.
-        @mkdir($root.'/'.WireSheafRuntimes::GLOBALS, 0755, true);
-        file_put_contents($root.'/'.WireSheafRuntimes::GLOBALS.'/modals.js', "document.addEventListener('alpine:init', () => {});\n");
-
-        @mkdir($root.'/'.WireSheafRuntimes::RUNTIMES, 0755, true);
-        file_put_contents($root.'/'.WireSheafRuntimes::RUNTIMES.'/select.js', "this.\$rover.options\nAlpine.data('selectComponent', () => ({}));\n");
-    }
-
-    app()->setBasePath($root);
-
-    return $root;
-}
-
-/**
- * A Sheaf kit refit has already migrated, shared by the tests that only read it.
- *
- * Copying a kit and running the whole migration is most of this file's runtime,
- * and most tests here only inspect the result — so each kit and icon answer is
- * migrated once per process. A test that writes to the tree, or runs refit with
- * other answers, takes its own copy from sheafKit() instead.
- */
-function migratedSheafKit(string $kit, string $icons = 'heroicons'): string
-{
-    /** @var array<string, string> $migrated */
-    static $migrated = [];
-
-    $key = $kit.'|'.$icons;
-
-    if (! isset($migrated[$key])) {
-        $root = sheafKit($kit);
-
-        test()->artisan('refit', [
-            '--force' => true,
-            '--answers' => json_encode(['library' => 'sheaf', 'icons' => $icons]),
-        ])->assertSuccessful();
-
-        $migrated[$key] = $root;
-    }
-
-    app()->setBasePath($migrated[$key]);
-
-    return $migrated[$key];
-}
-
-/**
- * @return list<string>
- */
-function fluxTagsUnder(string $root): array
-{
-    $project = (new ProjectDetector)->detect($root);
-    $parser = new TagParser;
-    $found = [];
-
-    foreach ($project->blades() as $path) {
-        foreach ($parser->parse($project->get($path), 'flux:') as $tag) {
-            $found[$path.': '.$tag->name] = true;
-        }
-    }
-
-    return array_keys($found);
-}
-
-/**
- * The Reconcile stage of a Sheaf plan, as described lines.
- *
- * @return list<string>
- */
-function reconcileSteps(string $root, IconStrategy $strategy = IconStrategy::Heroicons): array
-{
-    $plan = new Plan;
-
-    (new SheafLibrary)->planMigration($plan, (new ProjectDetector)->detect($root), $strategy, new Report);
-
-    return array_map(
-        fn ($action): string => $action->describe(),
-        $plan->grouped()[Stage::Reconcile->name] ?? [],
-    );
-}
-
-/**
- * The Dependencies stage of a Sheaf plan, as described lines.
- *
- * @return list<string>
- */
-function installSteps(string $root, IconStrategy $strategy = IconStrategy::Heroicons): array
-{
-    $plan = new Plan;
-
-    (new SheafLibrary)->planMigration($plan, (new ProjectDetector)->detect($root), $strategy, new Report);
-
-    return array_map(
-        fn ($action): string => $action->describe(),
-        $plan->grouped()[Stage::Dependencies->name] ?? [],
-    );
 }

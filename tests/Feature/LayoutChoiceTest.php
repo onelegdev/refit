@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Onelegdev\Refit\Contracts\Task;
 use Onelegdev\Refit\Layouts\LayoutChoice;
 use Onelegdev\Refit\Layouts\LayoutFamily;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Plan\Applier;
 use Onelegdev\Refit\Plan\Plan;
 use Onelegdev\Refit\Plan\Report;
@@ -153,17 +152,6 @@ it('uncaps it again when the sidebar layout comes back', function (): void {
         ->not->toContain('container');
 });
 
-it('leaves the main alone on a project heading for Sheaf, which renders its own', function (): void {
-    $project = withLayouts(['app' => 'header'])->targeting(new SheafLibrary);
-
-    [$project] = applyLayouts([], project: $project);
-
-    expect($project->get('resources/views/layouts/app.blade.php'))
-        ->toContain('<x-layouts::app.header ')
-        ->toContain('<flux:main>')
-        ->not->toContain('container');
-});
-
 it('refuses to render a layout that is not there', function (): void {
     [$project, $report] = applyLayouts(['app' => 'nothing-like-it']);
 
@@ -283,7 +271,6 @@ it('asks which layouts to use before it asks about the tasks', function (): void
     $root = useKit('livewire');
 
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'header')

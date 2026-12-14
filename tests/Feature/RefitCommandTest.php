@@ -31,8 +31,7 @@ it('offers each library by label alone, with the hint kept aside', function (): 
     // The label is the row; the hint reaches the user through the info line.
     expect($refit->libraryOptions())->toBe([
         'flux' => 'Flux — keep the library the kit ships',
-        'sheaf' => 'Sheaf UI — replace Flux entirely',
-    ])->and(array_keys($refit->libraryHints()))->toBe(['flux', 'sheaf']);
+    ])->and(array_keys($refit->libraryHints()))->toBe(['flux']);
 });
 
 it('refuses to run before install:features has settled the tree', function (): void {
@@ -87,7 +86,6 @@ it('asks a chosen task its own question before planning', function (): void {
     $root = useKit('livewire');
 
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
@@ -106,7 +104,6 @@ it('asks what a guest\'s way in should show, and plans with the answer', functio
     $root = useKit('livewire');
 
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
@@ -199,7 +196,6 @@ it('deletes the published config when it is asked to remove itself', function ()
     copy(dirname(__DIR__, 2).'/config/refit.php', $root.'/config/refit.php');
 
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
@@ -219,7 +215,6 @@ it('leaves the published config alone when refit is staying', function (): void 
     copy(dirname(__DIR__, 2).'/config/refit.php', $root.'/config/refit.php');
 
     $this->artisan('refit', ['--force' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
         ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')

@@ -49,11 +49,6 @@ use Onelegdev\Refit\Project\Project;
  * — this reads markup and nothing else. A label refit has never seen is reported
  * rather than matched on a guess, and a row that already names an icon has made
  * the decision itself and keeps it.
- *
- * The label is read wherever the library of the moment keeps it: Flux's nav item
- * carries it as contents, and Sheaf's carries it as a `label` attribute by the
- * time this runs, the migration having moved it there. Both spellings are the
- * same words, so both are read the same way.
  */
 final class IconSettingsSections extends BladeSweep
 {

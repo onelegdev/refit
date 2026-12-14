@@ -11,7 +11,6 @@ use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
 use Onelegdev\Refit\Libraries\Flux\Overrides;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Libraries\Vocabulary;
 use Onelegdev\Refit\Plan\Actions\GuardSignedInChrome;
 use Onelegdev\Refit\Plan\Actions\WriteFile;
@@ -257,7 +256,6 @@ final class OpenLayoutsToGuests implements Asks, Task
             $name = match ($project->icons ?? IconStrategy::Keep) {
                 IconStrategy::Keep, IconStrategy::Heroicons => $heroicon,
                 IconStrategy::Lucide => $this->lucide($heroicon),
-                IconStrategy::Phosphor => $this->phosphor($heroicon),
             };
 
             if ($name === null) {
@@ -286,18 +284,6 @@ final class OpenLayoutsToGuests implements Asks, Task
     }
 
     /**
-     * The Phosphor name, carrying the mark Sheaf's icon component reads a set
-     * that is not its default by — the same prefix the Phosphor sweep puts on
-     * every other name in the tree.
-     */
-    private function phosphor(string $heroicon): ?string
-    {
-        $phosphor = IconMap::toPhosphor($heroicon);
-
-        return $phosphor === null ? null : SheafLibrary::PHOSPHOR_PREFIX.$phosphor;
-    }
-
-    /**
      * Bring the artwork for an icon this task is the only one naming.
      *
      * Flux draws Lucide through override files, and the icon pass generates one
@@ -315,9 +301,8 @@ final class OpenLayoutsToGuests implements Asks, Task
      * they may end up with is {@see IconButtons}' to name, and so its artwork is
      * {@see IconButtons}' to bring.
      *
-     * Nothing to do on any other run. Heroicons needs no file at all — both
-     * libraries resolve a bare name out of the set themselves — and Phosphor
-     * arrives as a Composer package with Sheaf.
+     * Nothing to do on any other run. Heroicons needs no file at all — Flux
+     * resolves a bare name out of the set itself.
      */
     private function bundleArtwork(Plan $plan, Project $project): void
     {
