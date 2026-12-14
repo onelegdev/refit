@@ -1,13 +1,13 @@
 ---
 title: Configuration
-description: Publishing config/refit.php, choosing which libraries and tasks are offered, and where notes are written.
+description: Publishing config/refit.php, choosing which tasks are offered, and where notes are written.
 order: 1
 ---
 
 # Configuration
 
 Refit works with no configuration at all. Publish the file when you want to
-change which libraries or tasks are offered, or how one of them behaves:
+change which tasks are offered, or how one of them behaves:
 
 ```bash
 php artisan vendor:publish --tag="refit-config"
@@ -21,11 +21,6 @@ Both `refit` and `refit-config` are registered as publish tags.
 // config/refit.php
 
 return [
-
-    'libraries' => [
-        FluxLibrary::class,
-        SheafLibrary::class,
-    ],
 
     'tasks' => [
         PromotePartialsToComponents::class,
@@ -50,25 +45,9 @@ return [
 ];
 ```
 
-### `libraries`
-
-The component libraries `php artisan refit` offers as a target. The starter kit
-ships Flux, so Flux is always the source — a library here is somewhere a project
-can end up, and listing Flux is what makes "keep what I have" an answer rather
-than a special case.
-
-Resolved from the container, like tasks. Drop `SheafLibrary` to stop offering it;
-with only one entry left refit stops asking the question at all. See
-[Libraries](/docs/using-refit/guide/libraries).
-
-A library is also what knows how to take itself back out, so a project leaving
-Flux cleans up after it whether or not any task is chosen. Removing an entry here
-removes both halves — a library refit no longer knows about is one it can no
-longer tear down either.
-
 ### `tasks`
 
-The optional tasks `php artisan refit` offers once the icon set is chosen. Each is
+The optional tasks `php artisan refit` offers once the layouts are chosen. Each is
 resolved from the container, so a task may type-hint its own dependencies.
 
 Only tasks whose `appliesTo()` returns true for the detected starter kit are
@@ -85,8 +64,8 @@ component reference into its new folder has to see it there.
 
 ### `notes`
 
-Where refit writes the run report when it has anything to flag — icons it could
-not translate, files it declined to touch. Set it to `null` to keep the report on
+Where refit writes the run report when it has anything to flag — labels it had
+no icon for, files it declined to touch. Set it to `null` to keep the report on
 screen only.
 
 The file is written only when there is a warning to record, so a clean run leaves
@@ -95,8 +74,7 @@ no notes behind. See [Troubleshooting](/docs/using-refit/reference/troubleshooti
 ## Registering from a service provider
 
 Config is not the only way in. The `Refit` facade is a registry you can add to
-from any service provider, which is how a package ships a task — or a whole
-library — of its own:
+from any service provider, which is how a package ships a task of its own:
 
 ```php
 use Onelegdev\Refit\Facades\Refit;
@@ -106,16 +84,6 @@ public function boot(): void
     Refit::task(new DropTheWelcomePage);
 }
 ```
-
-`Refit::library()` works the same way, and a library registered this way is
-detected and offered like any other:
-
-```php
-Refit::library(new YourDesignSystem);
-```
-
-See [Component mapping](/docs/development/internals/component-mapping) for what
-the `Library` contract asks of you.
 
 `Refit::task()` is variadic and returns the registry, so several can go in at
 once. Registering an *instance* is also how you reconfigure a shipped task —
@@ -148,6 +116,6 @@ autoloadable any more — and prints the command that finishes the job:
 composer remove --dev onelegdev/refit
 ```
 
-Nothing else refit wrote depends on the package staying installed. The generated
-icon overrides are plain Blade files, and the moved components are your
+Nothing else refit wrote depends on the package staying installed. The
+components it writes are plain Blade files, and the moved ones are your
 application's own.

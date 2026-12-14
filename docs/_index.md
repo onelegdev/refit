@@ -7,9 +7,9 @@ order: 1
 # Refit
 
 Refit is a dev-only Laravel package that customises a freshly installed Livewire
-starter kit. One interactive command — `php artisan refit` — picks an icon
-set and a list of structural tasks, shows you exactly what it intends to change,
-and applies it.
+starter kit. One interactive command — `php artisan refit` — picks the layouts
+and a list of structural tasks, shows you exactly what it intends to change, and
+applies it.
 
 ```bash
 composer require --dev onelegdev/refit
@@ -22,16 +22,16 @@ php artisan refit
 
 ## What it does
 
-- **Settles the icon question.** A fresh kit speaks Heroicons _and_ Lucide at
-  once. Refit takes you to one or the other — including the icons Flux renders
-  from inside its own components. See [Icons](/docs/using-refit/guide/icons).
+- **Settles the layouts.** The kit ships two app shells and three auth layouts
+  and renders one of each. Refit asks which you want, and can delete the rest.
+  See [Layouts](/docs/using-refit/guide/layouts).
 - **Runs structural tasks.** Partials become components, loose components get
   sorted into folders, the layouts nothing renders go. Only tasks that fit the
   kit it detected are offered. See [Tasks](/docs/using-refit/guide/tasks).
 - **Shows you the plan first.** Nothing touches disk until you have read the
   list of changes and agreed to it. See
   [The refit command](/docs/using-refit/guide/the-refit-command).
-- **Reports what it could not do.** An icon with no translation or an `@include`
+- **Reports what it could not do.** A label it has no icon for or an `@include`
   that passes data is named, with the file it is in, never silently guessed at.
   See [Troubleshooting](/docs/using-refit/reference/troubleshooting).
 
@@ -42,8 +42,8 @@ php artisan refit
   [Configuration](/docs/using-refit/reference/configuration) and
   [Writing your own task](/docs/using-refit/guide/custom-tasks).
 - Working _on_ refit rather than with it? The
-  [Development](/docs/development) section covers the architecture, the icon
-  pipeline, and the test suite.
+  [Development](/docs/development) section covers the architecture, the Blade
+  rewriting, and the test suite.
 
 ## Requirements
 

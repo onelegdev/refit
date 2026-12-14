@@ -56,9 +56,9 @@ for a yes:
   Views ............... 63 Blade files
   Flux ................ free tier
 
- ┌ The kit ships Heroicons with a few Lucide icons vendored in. What would you like? ┐
- │ › Lucide only                                                                     │
- └───────────────────────────────────────────────────────────────────────────────────┘
+ ┌ Add Flux Pro to this project? ┐
+ │ ○ Yes / ● No                  │
+ └───────────────────────────────┘
 
  ┌ Which layout should the signed-in pages use? ┐
  │ › Sidebar — navigation down the left         │
@@ -67,12 +67,11 @@ for a yes:
 Refit will make 34 change(s):
 
   Write
-    write  resources/views/flux/icon/check.blade.php
+    write  resources/views/components/dark-mode-switch.blade.php
     …
   Move
     move   resources/views/partials/head.blade.php -> resources/views/components/head.blade.php
-  Reconcile
-    icons  Heroicons to Lucide (18 names)
+    …
 
  ┌ Apply these changes? ┐
  │ ● Yes / ○ No         │
@@ -100,7 +99,8 @@ php artisan refit --dry-run
 
 ## Next steps
 
-- [Icons](/docs/using-refit/guide/icons) — what each of the three answers does.
+- [The refit command](/docs/using-refit/guide/the-refit-command) — the questions,
+  the plan, and running without prompts.
 - [Layouts](/docs/using-refit/guide/layouts) — the two app shells and three auth
   layouts the kit ships.
 - [Tasks](/docs/using-refit/guide/tasks) — the structural changes on offer.

@@ -39,7 +39,7 @@ question refit asks.
 
 ## The question
 
-It comes after [icons](/docs/using-refit/guide/icons) and before the
+It comes after [Flux Pro](/docs/using-refit/guide/the-refit-command#flux-pro) and before the
 [task list](/docs/using-refit/guide/tasks), one question per family:
 
 > **Which layout should the signed-in pages use?**
@@ -59,7 +59,7 @@ not asked about — there is nothing to choose between — and neither is one wh
 wrapper renders something refit cannot read as one of the family's variants.
 
 Asked up front rather than offered as a task, for the same reason
-[Flux Pro](/docs/using-refit/guide/libraries#flux-pro) is: it decides what the
+[Flux Pro](/docs/using-refit/guide/the-refit-command#flux-pro) is: it decides what the
 project *is* before anything is planned, and the plan after it reads the answer.
 
 ## What changes
@@ -85,11 +85,6 @@ wrapper puts the slot in has to agree with whichever bar is above it, or the pag
 runs out to the window edges under a bar that stops well short of them. Choosing
 the sidebar layout on a project that had been containing its main takes the
 attribute off again.
-
-That line is skipped on a project [moving to Sheaf](/docs/using-refit/guide/libraries).
-Sheaf's main is a grid area of its own layout component rather than a wrapper
-around the slot, so the migration takes the element out of the wrapper
-altogether and the layout it writes handles its own width.
 
 ## What does not change
 

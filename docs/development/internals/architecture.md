@@ -13,10 +13,10 @@ ProjectDetector ──▶ Project ──▶ prompts ──▶ Plan ──▶ pre
      detect                       ask       plan     confirm      apply
 ```
 
-The first thing `ask` asks is which library the project should end up on, because
-that answer decides what the rest of them mean. See
-[Component mapping](/docs/development/internals/component-mapping) for the
-contract behind it.
+Refit works on Flux, the library the kit ships, and only on Flux. It changes
+where files live and how they are put together, never which component library or
+icon set they are drawn with, so there is no library abstraction to go through:
+the tasks speak Flux's tags directly.
 
 Everything up to `Applier::apply()` is pure. A `Plan` is a function of the
 detected project plus the user's answers and nothing else, which is what makes
@@ -35,15 +35,13 @@ not.
 which is what lets the entire package be pointed at a fixture directory during
 tests.
 
-`target`, `icons` and `layouts` are the fields disk cannot answer: the library the
-user chose, what they want done about the kit's mixed icon set, and which of the
-layouts the kit ships the application is to render — attached by
-`Project::targeting()`, `Project::withIcons()` and `Project::rendering()` once
-those questions have been asked, in that order. `Project::upgrading()` is a
-fourth of the same kind and the one that overrides disk: a yes to Flux Pro marks
-that library's `LibraryInstall` as paid before the install it schedules has run,
-so every task asked afterwards is looking at the project the run will leave
-behind. Carrying them on the project rather than threading them
+`layouts` is the field disk cannot answer: which of the layouts the kit ships the
+application is to render — attached by `Project::rendering()` once that question
+has been asked. `Project::upgrading()` is of the same kind and the one that
+overrides disk: a yes to Flux Pro marks Flux's `LibraryInstall` as paid before
+the install it schedules has run, so every task asked afterwards is looking at
+the project the run will leave behind. Carrying them on the project rather than
+threading them
 through every signature is what keeps the `Task` contract at the two arguments it
 has always had — and it is what lets a task's own follow-up question be narrowed
 to the run it is part of.
@@ -62,15 +60,10 @@ the settled tree.
 
 ## The registry
 
-`Refit` is a small registry of `Task` and `Library` instances, bound as a
-singleton by the service provider and populated from `config('refit.tasks')` and
-`config('refit.libraries')`. Each class is resolved from the container, so either
-can type-hint its own dependencies, and `Refit::task()` / `Refit::library()` let a
-service provider add more.
-
-The registry is also where detection gets its list: the service provider hands
-`Refit::libraries()` to `ProjectDetector`, so a third-party library is probed for
-like any other.
+`Refit` is a small registry of `Task` instances, bound as a singleton by the
+service provider and populated from `config('refit.tasks')`. Each class is
+resolved from the container, so a task can type-hint its own dependencies, and
+`Refit::task()` lets a service provider add more.
 
 `tasksFor()` filters to the tasks whose `appliesTo()` is true for this project
 and sorts them by group then label; `options()` renders that as the prompt
@@ -81,7 +74,7 @@ tool: a package can register a task refit knows nothing about.
 
 A task that also implements `Contracts\Asks` gets questions of its own.
 `RefitCommand::followUp()` puts them — only for the tasks the user picked, and
-only once the target and the icon set are settled — resolves each one against
+only once Flux Pro and the layouts are settled — resolves each one against
 `--answers` or a prompt, and hands the task the `Answers` through `answered()`.
 A `Question` is a select unless it says `multiple`, which makes it a multiselect
 that insists on an answer; either way the command resolves it to a value the task
@@ -94,11 +87,10 @@ plus the answers.
 
 `RefitCommand::build()` asks four things, in this order:
 
-1. the target's `planMigration()`, then its `planIcons()` — the icon sweeps rewrite
-   tags, so they have to run against the ones the migration produced rather than
-   the Flux ones it replaced;
-2. `planTeardown()` on every installed library the run is *not* ending on, which
-   is how Flux comes out without any target having to know how to remove it;
+1. `Libraries\Flux\Pro`, when the user said yes to Flux Pro, so the licensed
+   package is in place before anything reads `vendor/`;
+2. the `LayoutChoice`, which points the delegating layouts at the shells the user
+   picked;
 3. each chosen `Task`;
 4. `pint --dirty` and then `php artisan view:clear`, unless the plan is empty —
    the one so the diff comes out formatted, the other because Blade keys a
@@ -116,7 +108,7 @@ not have to know about each other:
 
 | Stage | For |
 |---|---|
-| `Dependencies` (10) | Installing what the plan is about to rewrite onto, before anything reads it. The only stage that can abort the run rather than note a failure, for the steps that are `required` — it is first, so nothing has changed yet |
+| `Dependencies` (10) | Installing packages, before anything reads `vendor/`. The only stage that can abort the run rather than note a failure, for the steps that are `required` — it is first, so nothing has changed yet. Refit's own Flux Pro steps are not |
 | `Write` (20) | Creating or overwriting files |
 | `Move` (30) | Moving, renaming and deleting files |
 | `Reconcile` (40) | Whole-tree reference rewriting, once every file has stopped moving |

@@ -26,11 +26,6 @@ full suite passes without either installed.
 | `composer test:types` | Type coverage, 100% required |
 | `composer starter-kits` | Download every `laravel new` Livewire variation to `tests/fixtures/starter-kits` |
 | `composer starter-kits:install` | Install every variation as a real application next to this checkout |
-| `composer icons:run` / `composer icons:check` | Refresh the committed Lucide bundle, or report drift |
-| `composer flux:run` / `composer flux:check` | Re-record the icons Flux renders internally, or report drift |
-| `composer sheaf:run` / `composer sheaf:check` | Re-record the components Sheaf ships, or report drift |
-| `composer refit:check` | All three drift checks in one go; the Flux one skips without a licence |
-| `composer refit:refresh` | `icons:run` then `starter-kits` |
 | `composer build` / `composer serve` | Build or serve the workbench application |
 
 Run `composer starter-kits` early. Tests that exercise a real starter kit skip
@@ -108,45 +103,36 @@ a dev dependency, and the workbench provider points it at this repository's
 
 ## Contributing without a Flux Pro licence
 
-You do not need one. Anything that needs the licensed `livewire/flux-pro` stubs
-skips itself the same way the fixture tests do.
-
-The one thing a licence unlocks is refreshing the record of which icons Flux
-renders internally. That reads a sidecar install, set up once:
-
-```bash
-composer install --working-dir=.flux-pro
-```
-
-`.flux-pro/composer.json` is committed; what it installs is gitignored.
+You do not need one. The suite tests the Flux Pro question by the commands it
+plans, never by installing the package, so nothing in it reaches Flux's
+repository.
 
 > [!WARNING]
 > Never name `composer.fluxui.dev` in the root `composer.json` — not as a
 > `require`, not even as a bare `repositories` entry. Composer loads every
 > composer-type repository's `packages.json` before resolving anything, so a
 > single unauthenticated 401 there fails the whole install, and a contributor
-> without a licence loses Pest and PHPStan too. The separate manifest exists
-> precisely so the root install never reads it.
-
-See [The icon pipeline](/docs/development/internals/icon-pipeline) for what to do with the
-sidecar once it is installed.
+> without a licence loses Pest and PHPStan too.
 
 ## Repository layout
 
 ```
 src/
+├── Appearance/   The dark mode switch and the theme runtime it binds to
+├── Avatar/       The profile image uploader
 ├── Blade/        Tag parser, rewriter, offset-based edits
 ├── Console/      The refit command
-├── Contracts/    Task and Action
-├── Icons/        Strategy, map, scanner, planner, override generator
+├── Contracts/    Task, Action and Asks
+├── Layouts/      The layout question and the families it chooses between
+├── Libraries/    Flux: its vocabulary, its overrides, and adding Flux Pro
 ├── Plan/         Plan, stages, actions, applier, report, guard
 ├── Project/      Detection, features, component grouping
-├── Support/      Git
+├── Questions/    Question and Answers, for the follow-ups a task asks
+├── Support/      Git and Composer
 ├── Tasks/        The tasks refit ships
 ├── Facades/      The Refit facade
 └── Refit.php     The task registry
-bin/              Maintenance scripts (fixtures, playgrounds, icons, Flux internals)
-resources/        Bundled Lucide artwork, recorded Flux internals
-stubs/            The Flux icon override template
+bin/              Maintenance scripts (fixtures, playgrounds)
+stubs/            The components the dark mode switch and profile image tasks write
 docs/             This documentation
 ```

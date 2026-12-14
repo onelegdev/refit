@@ -12,7 +12,7 @@
 
 Refit the starter. One-time scaffolding for Laravel's Livewire starter kit.
 
-One interactive command picks an icon set and a list of structural tasks, shows
+One interactive command picks the layouts and a list of structural tasks, shows
 you exactly what it intends to change, and applies it.
 
 It rewrites files in place, the changes are one-way, and it offers to remove
@@ -38,16 +38,15 @@ unless `install:features` has already run and your git working tree is clean.
 
 It asks about:
 
-- **Icons.** A fresh kit speaks Heroicons *and* Lucide at once. Refit takes you
-  to one or the other, including the icons Flux renders from inside its own
-  components.
+- **Flux Pro.** Whether to add Flux's paid tier, asked only when the project
+  does not have it already.
 - **Layouts.** The kit ships two app shells and three auth layouts and renders
   one of each. Refit asks which you want and points the layouts at it.
 - **Tasks.** Partials become components, loose components get sorted into folders,
   the layouts nothing renders go. Only tasks that fit the kit it detected are
   offered.
 
-Anything it cannot do — an icon with no translation, an `@include` that passes
+Anything it cannot do — a label it has no icon for, an `@include` that passes
 data — is reported with the file it is in, never silently guessed at.
 
 ## Documentation
@@ -59,7 +58,6 @@ Full documentation lives in [`docs/`](docs), and is served by
 
 - [Getting started](docs/getting-started.md)
 - [The refit command](docs/using-refit/guide/the-refit-command.md) — stages, options, and the checks that stop a run
-- [Icons](docs/using-refit/guide/icons.md)
 - [Layouts](docs/using-refit/guide/layouts.md)
 - [Tasks](docs/using-refit/guide/tasks.md)
 - [Configuration](docs/using-refit/reference/configuration.md)
@@ -72,7 +70,6 @@ Full documentation lives in [`docs/`](docs), and is served by
 - [Setup](docs/development/contributing/setup.md)
 - [Architecture](docs/development/internals/architecture.md)
 - [Blade rewriting](docs/development/internals/blade-rewriting.md)
-- [The icon pipeline](docs/development/internals/icon-pipeline.md)
 - [Testing](docs/development/contributing/testing.md)
 - [Releasing](docs/development/contributing/releasing.md)
 
@@ -102,7 +99,6 @@ Please review [our security policy](.github/SECURITY.md) on how to report securi
 
 - [Oneleggedswede](https://github.com/onelegdev)
 - [All Contributors](../../contributors)
-- Icon artwork from [Lucide](https://lucide.dev), ISC licensed — see [`resources/icons/lucide/LICENSE`](resources/icons/lucide/LICENSE)
 
 ## License
 

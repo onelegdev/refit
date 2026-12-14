@@ -2,6 +2,24 @@
 
 ## [Unreleased](https://github.com/onelegdev/refit/compare/v0.1.0...HEAD)
 
+Refit now only reshapes the structure of the starter kit. It stays on Flux and
+keeps the icons the kit ships, so a run asks three things: Flux Pro, layouts,
+tasks.
+
+### Removed
+
+- The library question and Sheaf UI. A run no longer moves a project off Flux.
+- The icon question. Refit no longer translates Heroicons to Lucide or Phosphor,
+  and no longer bundles Lucide artwork or generates icon overrides. The tasks
+  that write icons use Heroicons names, and the Lucide icons the kit vendors in
+  `resources/views/flux/icon` are left as they are.
+- `--answers` no longer reads `library` or `icons`. A payload that still has them
+  runs as before, with the keys ignored.
+- `Project::$target`, `Project::$icons`, `targeting()`, `withIcons()` and
+  `targets()`, the `Library` contract, `Refit::library()` and the `libraries`
+  key in `config/refit.php`. A published config that still lists `libraries`
+  is harmless; the key is no longer read.
+
 ## [v0.1.0](https://github.com/onelegdev/refit/compare/v0.1.0...v0.1.0) - 2026-12-05
 
 The first tagged release. Refit is a dev-only package that reshapes a freshly
