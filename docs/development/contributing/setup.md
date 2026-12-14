@@ -85,7 +85,11 @@ composer starter-kits:install -- --only=livewire
 | `--force` | Hand `--force` to the installer, which installs over an existing directory |
 | `--no-link` | Leave the application alone instead of requiring refit into it |
 | `--no-node` | Skip installing and building NPM dependencies |
-| `--phpunit`, `--git`, `--database=name` | Passed straight through to the installer |
+| `--phpunit`, `--database=name` | Passed straight through to the installer |
+| `--git` | Initialise a Git repository and commit the application, refit included, so `php artisan refit` starts from a clean tree |
+
+Either installer works: the Laravel CLI (`laravel` 0.3 and later, which
+asks PHP or Rust first) or the older `laravel/installer`.
 
 The WorkOS variations install without credentials. Their pages render, but
 signing in needs `WORKOS_*` values in the application's `.env`.
