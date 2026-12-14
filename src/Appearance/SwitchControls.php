@@ -63,11 +63,11 @@ final class SwitchControls
     public function __construct(private readonly Vocabulary $vocabulary) {}
 
     /**
-     * The controls, spelled in the given vocabulary or Flux's own.
+     * The controls, spelled in Flux's vocabulary.
      */
-    public static function for(?Vocabulary $vocabulary = null): self
+    public static function for(): self
     {
-        return new self($vocabulary ?? (new FluxLibrary)->vocabulary());
+        return new self((new FluxLibrary)->vocabulary());
     }
 
     public function switch(): string
