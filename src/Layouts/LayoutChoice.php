@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Onelegdev\Refit\Layouts;
 
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Plan\Actions\RenderLayoutVariant;
 use Onelegdev\Refit\Plan\Actions\ReplaceInFile;
 use Onelegdev\Refit\Plan\Plan;
@@ -24,9 +23,9 @@ use Onelegdev\Refit\Tasks\KeepOneLayout;
  * cannot answer which one you want: every variant is equally installed, and the
  * one being rendered is the kit's choice rather than yours.
  *
- * Asked up front beside the library and the icon set rather than offered as a
- * task, for the reason the Flux Pro question is: it decides what the project *is*
- * before anything is planned, and the plan after it reads the answer.
+ * Asked up front rather than offered as a task, for the reason the Flux Pro
+ * question is: it decides what the project *is* before anything is planned,
+ * and the plan after it reads the answer.
  * {@see KeepOneLayout} keeps the variant that is going to be rendered rather than
  * the one that was, so picking a new shell and the cleanup together deletes the
  * layouts you did not choose — not the one you just did.
@@ -176,17 +175,13 @@ final class LayoutChoice
      * whichever one is above it, or the page runs out to the window edges under a
      * bar that stops well short of them.
      *
-     * Only for a family that wraps the slot at all, and only on a project
-     * staying on Flux. Sheaf's main is a grid area of its own layout component
-     * rather than a wrapper around the slot, so the Sheaf migration takes this
-     * element out of the delegating layout altogether and the stub it writes
-     * handles its own width.
+     * Only for a family that wraps the slot at all.
      */
     private function contain(Plan $plan, Project $project, LayoutFamily $family, string $chosen): void
     {
         $contained = self::CONTAINED[$family->name] ?? null;
 
-        if ($contained === null || $project->targets(SheafLibrary::KEY)) {
+        if ($contained === null) {
             return;
         }
 

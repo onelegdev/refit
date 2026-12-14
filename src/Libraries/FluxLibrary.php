@@ -4,52 +4,18 @@ declare(strict_types=1);
 
 namespace Onelegdev\Refit\Libraries;
 
-use Onelegdev\Refit\Contracts\Library;
-use Onelegdev\Refit\Icons\IconScanner;
-use Onelegdev\Refit\Icons\IconStrategy;
-use Onelegdev\Refit\Libraries\Flux\IconPlanner;
-use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
-use Onelegdev\Refit\Libraries\Flux\Teardown;
-use Onelegdev\Refit\Plan\Plan;
-use Onelegdev\Refit\Plan\Report;
-use Onelegdev\Refit\Project\LibraryInstall;
-use Onelegdev\Refit\Project\Project;
-use Onelegdev\Refit\Support\Composer;
-
 /**
- * Flux — what the Livewire starter kit ships, and the identity target.
+ * Flux — what the Livewire starter kit ships, and the only library refit works on.
  *
- * Choosing Flux means keeping the library the kit already installed, so
- * {@see planMigration()} does nothing. That is not a placeholder: a project that
- * is already on Flux has nothing to migrate, and saying so in one empty method is
- * more honest than pretending the answer is symmetric with the others.
- *
- * The icon work is where Flux earns a class of its own. It resolves an icon by
- * bare name and lets a Blade file at `resources/views/flux/icon/{name}.blade.php`
- * take precedence, which is a mechanism no other library refit knows about has.
+ * Its Composer packages, and how it spells its tags and icons.
  */
-final class FluxLibrary implements Library
+final class FluxLibrary
 {
     public const string KEY = 'flux';
 
     public const string PACKAGE = 'livewire/flux';
 
     public const string PRO_PACKAGE = 'livewire/flux-pro';
-
-    public function key(): string
-    {
-        return self::KEY;
-    }
-
-    public function label(): string
-    {
-        return 'Flux — keep the library the kit ships';
-    }
-
-    public function hint(): string
-    {
-        return 'Changes no components. The icon question still applies.';
-    }
 
     public function vocabulary(): Vocabulary
     {
@@ -71,64 +37,5 @@ final class FluxLibrary implements Library
             variantAttribute: 'variant',
             iconVariantAttribute: 'icon:variant',
         );
-    }
-
-    /**
-     * Flux Pro is never in composer.json — it is a private repository the user
-     * adds themselves — so the lock file is the honest signal.
-     */
-    public function detect(string $root): ?LibraryInstall
-    {
-        $composer = new Composer($root);
-
-        if (! $composer->has(self::PACKAGE)) {
-            return null;
-        }
-
-        return new LibraryInstall(
-            key: self::KEY,
-            pro: $composer->has(self::PRO_PACKAGE),
-        );
-    }
-
-    /**
-     * Nothing to check. Staying on Flux asks nothing of the project that running
-     * refit at all has not already asked.
-     */
-    public function preflight(Project $project): array
-    {
-        return [];
-    }
-
-    public function iconStrategies(): array
-    {
-        return [IconStrategy::Keep, IconStrategy::Heroicons, IconStrategy::Lucide];
-    }
-
-    public function planIcons(Plan $plan, Project $project, IconStrategy $strategy, Report $report): void
-    {
-        $vocabulary = $this->vocabulary();
-
-        (new IconPlanner($vocabulary, new IconScanner($vocabulary), new OverrideGenerator))
-            ->contribute($plan, $project, $strategy, $report);
-    }
-
-    /**
-     * A Flux kit is already on Flux.
-     */
-    public function planMigration(Plan $plan, Project $project, IconStrategy $strategy, Report $report): void
-    {
-        //
-    }
-
-    /**
-     * The one direction that is not the identity case.
-     *
-     * Flux is what the kit ships, so it is the library every migration leaves,
-     * and this runs whenever the target is something else.
-     */
-    public function planTeardown(Plan $plan, Project $project, Report $report): void
-    {
-        (new Teardown)->contribute($plan, $project, $report);
     }
 }

@@ -7,9 +7,7 @@ namespace Onelegdev\Refit;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Onelegdev\Refit\Console\Commands\RefitCommand;
-use Onelegdev\Refit\Contracts\Library;
 use Onelegdev\Refit\Contracts\Task;
-use Onelegdev\Refit\Project\ProjectDetector;
 
 class RefitServiceProvider extends ServiceProvider
 {
@@ -30,21 +28,8 @@ class RefitServiceProvider extends ServiceProvider
                 $refit->task($app->make($task));
             }
 
-            /** @var list<class-string<Library>> $libraries */
-            $libraries = $app->make('config')->get('refit.libraries', []);
-
-            foreach ($libraries as $library) {
-                $refit->library($app->make($library));
-            }
-
             return $refit;
         });
-
-        // Detection has to know which libraries to probe for, and the registry is
-        // where that list lives — including any a third party added.
-        $this->app->bind(ProjectDetector::class, static fn (Application $app): ProjectDetector => new ProjectDetector(
-            $app->make(Refit::class)->libraries(),
-        ));
     }
 
     /**

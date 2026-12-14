@@ -79,8 +79,7 @@ it('gives each shell the shape that suits it', function (): void {
 });
 
 it('reads the shell off the container rather than off the tag it is spelled with', function (): void {
-    // The Sheaf stubs write the same two shells in Sheaf's components, and a
-    // third library would write a third thing.
+    // Another library would spell the same two shells in its own components.
     expect(placeSwitch(headerSource('x-ui.header')))->toContain('<x-dark-mode-switch variant="cycle" />');
 });
 

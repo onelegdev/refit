@@ -25,7 +25,7 @@ final class Nesting
      * Every element whose name starts with one of the prefixes, in source order.
      *
      * A prefix is whatever {@see TagParser::parse()} takes: an exact name such as
-     * `div`, or the leading portion of a family such as `x-ui.`.
+     * `div`, or the leading portion of a family such as `flux:`.
      *
      * @param  list<string>  $prefixes
      * @return list<Element>

@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Tasks\DarkModeSwitch;
 use Onelegdev\Refit\Tasks\FlattenLayouts;
 use Onelegdev\Refit\Tasks\IconButtons;
@@ -24,31 +22,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Libraries
-    |--------------------------------------------------------------------------
-    |
-    | The UI component libraries `php artisan refit` offers as a target. The
-    | starter kit ships Flux, so Flux is always the source — a library here is
-    | somewhere a project can end up, and listing Flux is what makes "keep what
-    | I have" an answer rather than a special case.
-    |
-    | Resolved from the container, like tasks, so a library may type-hint its
-    | own dependencies. Add your own here, or from a service provider with
-    | `Refit::library(new YourLibrary)`.
-    |
-    */
-
-    'libraries' => [
-        FluxLibrary::class,
-        SheafLibrary::class,
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
     | Tasks
     |--------------------------------------------------------------------------
     |
-    | The optional tasks `php artisan refit` offers once the icon set is chosen.
+    | The optional tasks `php artisan refit` offers once the layouts are chosen.
     | Each is resolved from the container, so a task may type-hint its own
     | dependencies. Add your own here, or register them from a service provider
     | with `Refit::task(new YourTask)`.
@@ -86,8 +63,8 @@ return [
     | Notes file
     |--------------------------------------------------------------------------
     |
-    | Where refit writes the run report when it has anything to flag — icons it
-    | could not translate, files it declined to touch. Set to null to keep the
+    | Where refit writes the run report when it has anything to flag — labels it
+    | had no icon for, files it declined to touch. Set to null to keep the
     | report on screen only.
     |
     */

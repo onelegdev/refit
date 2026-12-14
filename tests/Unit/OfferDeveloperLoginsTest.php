@@ -86,22 +86,6 @@ it('puts a card of links under the form, indented to sit with it', function (): 
     ]));
 });
 
-it('writes the components it was given, props and all', function (): void {
-    $sheaf = offer(
-        loginSource(),
-        ['<x-login-link label="Test User" />'],
-        card: ['x-ui.card', ''],
-        heading: ['x-ui.heading', 'size="xs"'],
-    );
-
-    // Sheaf's card takes no props worth passing, so the tag closes on its class
-    // rather than on a space where Flux's one would have been.
-    expect($sheaf)->toContain('<x-ui.card class="rounded-lg p-4 text-sm text-center">')
-        ->toContain('</x-ui.card>')
-        ->toContain('<x-ui.heading size="xs" class="mb-2">Log in as</x-ui.heading>')
-        ->not->toContain('flux:');
-});
-
 it('divides the logins, and only between them', function (): void {
     $one = offer(loginSource(), ['<x-login-link label="Test User" />']);
     $three = offer(loginSource(), array_fill(0, 3, '<x-login-link label="Test User" />'));

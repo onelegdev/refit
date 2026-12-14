@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace Onelegdev\Refit\Appearance;
 
-use Onelegdev\Refit\Contracts\Library;
-use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
-use Onelegdev\Refit\Plan\Actions\RebindAppearanceToTheme;
-
 /**
  * How one library's JavaScript holds the appearance, and how to write to it.
  *
@@ -16,19 +11,7 @@ use Onelegdev\Refit\Plan\Actions\RebindAppearanceToTheme;
  * in a component, so it is the one piece a rename cannot carry across. Flux ships
  * an Alpine magic — `$flux.appearance` for the stored preference,
  * `$flux.dark` for what that currently resolves to, and an assignment to
- * `$flux.appearance` to change it. Sheaf writes the same feature as `$theme`,
- * where `storedTheme` and `isResolvedToDark` line up property for property and
- * the write does not: `setTheme()` is the only thing that persists the choice and
- * puts `.dark` on the document, and assigning to `storedTheme` would move the
- * control and nothing else.
- *
- * So a switch refit writes is written against the runtime the project is ending
- * on, rather than written in Flux and translated afterwards. The translation
- * exists — {@see RebindAppearanceToTheme} is what carries the kit's own appearance
- * controls onto `$theme` during a migration — but it has no answer for a write,
- * by design: there is no sound rewrite of an arbitrary assignment, so it reports
- * one instead. A control refit is authoring from scratch should not be arriving
- * at that report.
+ * `$flux.appearance` to change it.
  *
  * Which is what makes this a value object with one entry per library and no
  * fallback: a library refit knows nothing about is a library whose dark mode it
@@ -36,17 +19,6 @@ use Onelegdev\Refit\Plan\Actions\RebindAppearanceToTheme;
  */
 final class ThemeRuntime
 {
-    /**
-     * Each library's runtime: the stored preference, the resolved boolean, and
-     * the function a write goes through — null where a write is an assignment.
-     *
-     * @var array<string, array{string, string, string|null}>
-     */
-    private const array RUNTIMES = [
-        FluxLibrary::KEY => ['$flux.appearance', '$flux.dark', null],
-        SheafLibrary::KEY => ['$theme.storedTheme', '$theme.isResolvedToDark', '$theme.setTheme'],
-    ];
-
     private function __construct(
         private readonly string $stored,
         private readonly string $resolved,
@@ -54,17 +26,12 @@ final class ThemeRuntime
     ) {}
 
     /**
-     * The runtime of the library this project is ending on, or null for one refit
-     * does not know.
-     *
-     * No target means nobody has asked the library question yet — a test, or a
-     * task driven by hand. The kit ships Flux, so Flux is the honest assumption.
+     * Flux's runtime: `$flux.appearance` holds the preference, `$flux.dark` what
+     * it resolves to, and a write is a plain assignment.
      */
-    public static function for(?Library $target): ?self
+    public static function for(): self
     {
-        $runtime = self::RUNTIMES[$target?->key() ?? FluxLibrary::KEY] ?? null;
-
-        return $runtime === null ? null : new self(...$runtime);
+        return new self('$flux.appearance', '$flux.dark', null);
     }
 
     /**
@@ -88,13 +55,8 @@ final class ThemeRuntime
      * three values — to the runtime.
      *
      * A model on its own is enough where a write is an assignment, because that
-     * is what `x-model` does. Where it is a call it is not: assigning to Sheaf's
-     * `storedTheme` updates the reactive object without persisting anything or
-     * touching the document, so the model reads and a `change` listener beside it
-     * puts the choice through the setter. Which is exactly the pair
-     * {@see RebindAppearanceToTheme} leaves behind on a migrated control — a
-     * group refit writes itself should come out bound the same way as one it
-     * carried across.
+     * is what `x-model` does. Where it is a call it is not, so the model reads
+     * and a `change` listener beside it puts the choice through the setter.
      */
     public function model(): string
     {

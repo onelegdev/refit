@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Onelegdev\Refit\Libraries\Flux\Pro;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Plan\Plan;
 use Onelegdev\Refit\Plan\Stage;
 use Onelegdev\Refit\Project\ProjectDetector;
@@ -46,15 +45,8 @@ function withComposerHome(string $path): Closure
     };
 }
 
-it('offers the paid tier only to a project staying on Flux without it', function (): void {
-    $project = detectFixture('livewire');
-
-    // Before the library question has been answered there is no target, so
-    // there is nothing to offer an upgrade to yet.
-    expect(Pro::offered($project))->toBeFalse()
-        ->and(Pro::offered($project->targeting(new FluxLibrary)))->toBeTrue()
-        // Buying a licence for the library the run is about to remove.
-        ->and(Pro::offered($project->targeting(new SheafLibrary)))->toBeFalse();
+it('offers the paid tier to a project without it', function (): void {
+    expect(Pro::offered(detectFixture('livewire')))->toBeTrue();
 });
 
 it('says nothing to a project that already has Flux Pro', function (): void {
@@ -64,7 +56,7 @@ it('says nothing to a project that already has Flux Pro', function (): void {
 
     file_put_contents($root.'/composer.json', (string) json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
-    expect(Pro::offered((new ProjectDetector)->detect($root)->targeting(new FluxLibrary)))->toBeFalse();
+    expect(Pro::offered((new ProjectDetector)->detect($root)))->toBeFalse();
 });
 
 it('stores the licence, adds the repository and requires the package, in that order', function (): void {
@@ -140,7 +132,7 @@ it('finds a licence Composer already holds, wherever it is kept', function (): v
 });
 
 it('stops offering to remove the @source line once Flux Pro is on the way in', function (): void {
-    $project = detectFixture('livewire')->targeting(new FluxLibrary);
+    $project = detectFixture('livewire');
     $task = new RemoveFluxProSource;
 
     // The line points at the licensed stubs, so it is dead weight on the free
@@ -159,11 +151,9 @@ it('asks whether to add Flux Pro, and asks for a licence when Composer holds non
 
     try {
         $this->artisan('refit', ['--force' => true, '--dry-run' => true])
-            ->expectsQuestion('Which component library should this project end up on?', 'flux')
             ->expectsQuestion('Add Flux Pro to this project?', true)
             ->expectsQuestion('Which email address is your Flux licence under?', 'dev@example.com')
             ->expectsQuestion('Your Flux Pro licence key', 'flux-licence-key')
-            ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
             ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
             ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
             ->expectsQuestion('Which tasks would you like to run?', [])
@@ -179,9 +169,7 @@ it('leaves a project alone when the answer is no', function (): void {
     useKit('livewire');
 
     $this->artisan('refit', ['--force' => true, '--dry-run' => true])
-        ->expectsQuestion('Which component library should this project end up on?', 'flux')
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['remove-flux-pro-source'])
@@ -196,7 +184,7 @@ it('takes the decision from --answers without prompting', function (): void {
     $this->artisan('refit', [
         '--force' => true,
         '--dry-run' => true,
-        '--answers' => json_encode(['flux-pro' => true, 'icons' => 'keep', 'tasks' => []]),
+        '--answers' => json_encode(['flux-pro' => true, 'tasks' => []]),
     ])
         ->expectsOutputToContain('composer require livewire/flux-pro')
         ->doesntExpectOutputToContain('--auth')
@@ -208,7 +196,6 @@ it('takes the decision from --answers without prompting', function (): void {
         '--dry-run' => true,
         '--answers' => json_encode([
             'flux-pro' => ['email' => 'dev@example.com', 'key' => 'flux-licence-key'],
-            'icons' => 'keep',
             'tasks' => [],
         ]),
     ])
@@ -220,7 +207,7 @@ it('takes the decision from --answers without prompting', function (): void {
     $this->artisan('refit', [
         '--force' => true,
         '--dry-run' => true,
-        '--answers' => json_encode(['icons' => 'keep', 'tasks' => ['remove-flux-pro-source']]),
+        '--answers' => json_encode(['tasks' => ['remove-flux-pro-source']]),
     ])
         ->doesntExpectOutputToContain('livewire/flux-pro')
         ->assertSuccessful();

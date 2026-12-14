@@ -9,7 +9,6 @@ use Onelegdev\Refit\Blade\Edits;
 use Onelegdev\Refit\Blade\Element;
 use Onelegdev\Refit\Blade\Nesting;
 use Onelegdev\Refit\Blade\TagParser;
-use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
 use Onelegdev\Refit\Libraries\Vocabulary;
 use Onelegdev\Refit\Plan\Report;
 use Onelegdev\Refit\Project\Project;
@@ -151,31 +150,21 @@ final class GuardSignedInChrome extends BladeSweep
     /**
      * The button variant for the one of the two ways in to press.
      *
-     * The one variant name Flux and Sheaf share outright, so it survives a
-     * target's rename pass untouched — {@see ComponentMap::VALUES} says why the
-     * others do not. The quiet one beside it is not shared and so is asked of
-     * the library instead: {@see Vocabulary::$quietVariant}.
+     * The quiet one beside it is asked of the library instead:
+     * {@see Vocabulary::$quietVariant}.
      */
     private const string PROMINENT = 'primary';
 
     /**
      * The attribute a leading icon goes in.
      *
-     * The one icon attribute Flux and Sheaf spell the same way, which is why it
-     * is written here rather than asked of the library. They disagree about the
-     * trailing one — `icon-trailing` against `iconAfter` — and nothing here
-     * writes one: a way in reads icon first, the way the kit's own menu items
-     * and sidebar items do.
+     * Only the leading one: a way in reads icon first, the way the kit's own
+     * menu items and sidebar items do.
      */
     private const string ICON = 'icon';
 
     /**
      * What each way in says, as the kit's own welcome page says it.
-     *
-     * Named rather than written where they are used, because the sweep has to
-     * answer for them before it has written anything: {@see labels()} is read
-     * by the contributor that brings artwork for buttons nobody has written
-     * yet.
      *
      * @var array<string, string>
      */
@@ -208,48 +197,6 @@ final class GuardSignedInChrome extends BladeSweep
     public function describe(): string
     {
         return sprintf('guard  the %s layout chrome that needs a signed-in user', $this->family);
-    }
-
-    /**
-     * The icons the ways in will wear, for a plan that has to bring the artwork
-     * for one of them.
-     *
-     * Public for the same reason {@see regions()} is: the task that built this
-     * sweep has to answer a question about what it is going to write before a
-     * line of it has been written.
-     *
-     * @return list<string>
-     */
-    public function icons(): array
-    {
-        return array_values($this->icons);
-    }
-
-    /**
-     * The labels this sweep will write with nothing but words on them.
-     *
-     * Public for the same reason {@see icons()} is, and asked by a different
-     * contributor: the sweep that puts an icon on a labelled button reads the
-     * tree as it stands when the plan is built, and these buttons are not in it
-     * yet. A label they are told is coming is a label they can bring artwork
-     * for, which on a Lucide run is the difference between the icon the project
-     * is heading for and the one it has just left.
-     *
-     * Empty where there is nothing for that sweep to reach: a way in wearing
-     * its icon already has made the decision, and one with no words in it has
-     * no label to read.
-     *
-     * @return list<string>
-     */
-    public function labels(): array
-    {
-        if (! $this->labels || $this->icons !== []) {
-            return [];
-        }
-
-        return $this->registration
-            ? [self::LABELS['login'], self::LABELS['register']]
-            : [self::LABELS['login']];
     }
 
     /**
@@ -425,8 +372,7 @@ final class GuardSignedInChrome extends BladeSweep
 
     /**
      * The tag families to parse, including the target's own where it is not one
-     * of them already — Sheaf's `x-ui.` is covered by `x-`, and parsing both
-     * would find every tag twice.
+     * of them already — parsing a prefix twice would find every tag twice.
      *
      * @return list<string>
      */
@@ -698,8 +644,8 @@ final class GuardSignedInChrome extends BladeSweep
 
         // Register is the one to press, the way the kit's own welcome page has it,
         // and log in is the quieter half of the pair. Both are said outright:
-        // writing no variant on one of them means an outline button in Flux and
-        // the prominent one in Sheaf, which would make the two read alike there.
+        // writing no variant on one of them means an outline button in Flux,
+        // which would leave the pair saying less than the kit's own page does.
         return [
             sprintf('<div%s>', $this->attribute(array_merge(
                 // A box is a plain element and has to be told how to lay out,
@@ -718,8 +664,8 @@ final class GuardSignedInChrome extends BladeSweep
      * One way in, named as the kit's own welcome page names it.
      *
      * What it shows is the task's to answer, and the icon it shows with it is
-     * spelled in whichever set the run is heading for — so the name arrives
-     * ready to write rather than being worked out here.
+     * named by the task — so the name arrives ready to write rather than being
+     * worked out here.
      *
      * A way in with nothing but an icon in it still has to say what it is, or a
      * screen reader is left reading the route: the label the icon stands in for
@@ -807,8 +753,8 @@ final class GuardSignedInChrome extends BladeSweep
      * so where the kit wrote `hidden lg:block` the box says nothing and lets
      * `hidden lg:flex` stand alone.
      *
-     * One behind a variant settles nothing. Sheaf's rail hides its menu with
-     * `max-md:hidden` and leaves the rest of the sizes to the element's own
+     * One behind a variant settles nothing. A rail that hides its menu with
+     * `max-md:hidden` leaves the rest of the sizes to the element's own
      * display, so a box reading that as settled comes out with no display at
      * all — and then its `gap-2` has no axis to space and the links inside it
      * no line to share. A variant beside a bare `flex` is the case Tailwind is

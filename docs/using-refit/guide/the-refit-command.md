@@ -63,32 +63,27 @@ undo. `--force` skips this check and both of its halves.
 
 ## Ask
 
-Four questions, in order — and the order is the point, because each one narrows
+Three questions, in order — and the order is the point, because each one narrows
 the next:
 
-1. **Library.** Keep Flux, or replace it. See
-   [Libraries](/docs/using-refit/guide/libraries). A target the project is not set
-   up for is still offered — installing it is the first thing the plan does.
-2. **Icons.** Only the sets your chosen library can resolve are offered. See
-   [Icons](/docs/using-refit/guide/icons).
-3. **Layouts.** Which of the kit's two app shells and three auth layouts the
+1. **Flux Pro.** Whether to [add Flux's paid tier](#flux-pro), asked only when
+   the project does not have it already.
+2. **Layouts.** Which of the kit's two app shells and three auth layouts the
    application should render — one question per family, defaulting to the one it
    renders now. See [Layouts](/docs/using-refit/guide/layouts).
-4. **Tasks.** A multiselect of the tasks that fit the detected kit *and* the
-   chosen target. Only applicable tasks are listed, so you are never asked to
-   pick something that would do nothing. See
-   [Tasks](/docs/using-refit/guide/tasks).
+3. **Tasks.** A multiselect of the tasks that fit the detected kit. Only
+   applicable tasks are listed, so you are never asked to pick something that
+   would do nothing. See [Tasks](/docs/using-refit/guide/tasks).
 
-The layout answers come before the task list for the same reason the library
-comes before the icons: one of the cleanup tasks deletes the layouts nothing
-renders, and "nothing renders it" has to mean the shell this run is leaving
-rather than the one the kit shipped.
+The first two come before the task list because they change what the project
+*is* rather than what is done to it. One of the cleanup tasks is only worth
+offering to a project staying on the free tier, and another deletes the layouts
+nothing renders — and "nothing renders it" has to mean the shell this run is
+leaving rather than the one the kit shipped.
 
-Keeping Flux adds one question between the first two: whether to
-[add Flux Pro](/docs/using-refit/guide/libraries#flux-pro), asked only when the
-project does not have it already. It comes before the rest because it changes
-what the project *is* — one of the cleanup tasks is only worth offering to a
-project staying on the free tier.
+Refit works on Flux, the library the kit ships, and leaves its components and its
+icons as they are: it changes where files live and how they are put together, not
+what they are drawn with.
 
 A task can then ask a follow-up question of its own, and only the tasks you
 picked get to ask — which corner [the toasts stack in](/docs/using-refit/guide/tasks#move-the-toast-stack-to-another-corner),
@@ -103,6 +98,56 @@ task's name — the line you ticked it by — goes above its own questions. A
 question is then free to read as a follow-up to the task rather than saying the
 whole of it again, and a run of them never leaves you wondering which task you
 are answering for.
+
+### Flux Pro
+
+```
+ Add Flux Pro to this project?
+ A paid licence. Refit adds Flux's Composer repository and requires livewire/flux-pro.
+```
+
+Flux Pro is a licensed package in a private Composer repository, so it is never
+part of what `laravel new` installs. Answering yes puts up to three steps in the
+`Dependencies` stage, each skipped once it has been taken:
+
+| Step | When |
+|---|---|
+| `composer config --auth http-basic.composer.fluxui.dev <email> <key>` | Only when Composer does not already hold a licence for Flux's repository |
+| `composer config repositories.flux-pro composer https://composer.fluxui.dev` | Only when `composer.json` does not name the repository |
+| `composer require livewire/flux-pro` | Always |
+
+That is what `php artisan flux:activate` does, asked as part of the plan rather
+than as a command of its own. Refit runs the three commands itself because
+`flux:activate` prompts and then hands its terminal to Composer, and every step
+of a run has to be a line you can read before you agree to it.
+
+Refit asks for the email address and licence key only when Composer cannot
+already authenticate against Flux's repository — it looks in `COMPOSER_AUTH`,
+the project's `auth.json`, and Composer's own home directory, the same three
+places in the same order Composer does. If you have activated Flux before,
+anywhere on the machine, the question does not come up and the package is the
+only thing missing.
+
+The key is read with a hidden prompt and redacted everywhere refit writes the
+command down — the plan you confirm, the line echoed as it runs, and
+`REFIT-NOTES.md`:
+
+```
+run    composer config --auth http-basic.composer.fluxui.dev you@example.com ******** (Storing your Flux licence in auth.json)
+```
+
+Composer puts it in the project's `auth.json`, which the kit's `.gitignore`
+already covers.
+
+None of the three steps is required: nothing else in the plan rewrites a view
+onto a Pro component, so a mistyped licence costs you the upgrade rather than the
+run. The failure is reported at the end with the command to run by hand, and the
+rest of your answers are applied.
+
+Answering yes also takes
+[the `@source` cleanup](/docs/using-refit/guide/tasks#remove-the-flux-pro-source-line-from-appcss)
+off the task list, since that line stops being dead weight the moment the
+licensed stubs are on their way in.
 
 ## Plan
 
@@ -144,9 +189,11 @@ any warnings, writes them to `REFIT-NOTES.md` if there are any
 
 A failure is reported and stepped over — a half-applied run is harder to reason
 about than one skipped file, and a clean tree means `git checkout .` is always
-there. The `Dependencies` stage is the exception: it installs what every later
-stage rewrites your views *onto*, so a failure there stops the run instead. It is
-the first stage, so nothing has been touched yet and there is nothing to unpick.
+there. The one exception is a `Dependencies` step marked as required, which a
+[custom task](/docs/using-refit/guide/custom-tasks) can add for a package its
+rewrites depend on: a failure there stops the run instead. It is the first stage,
+so nothing has been touched yet and there is nothing to unpick. None of refit's
+own steps is required.
 
 ## Running without prompts
 
@@ -154,16 +201,14 @@ the first stage, so nothing has been touched yet and there is nothing to unpick.
 suite drives the command:
 
 ```bash
-php artisan refit --answers='{"icons":"lucide","tasks":["partials-to-components","namespace-components"]}'
+php artisan refit --answers='{"tasks":["partials-to-components","namespace-components"]}'
 ```
 
 | Key | Value |
 |---|---|
-| `library` | `flux` or `sheaf`. Omitted means `flux`, which is what the kit ships. An unregistered key fails the run rather than falling back |
-| `icons` | An icon set your chosen library offers. Anything else falls back to that library's first choice |
 | `layouts` | An object keyed by layout family — `{"app":"header","auth":"split"}`. A family left out, or answered with a layout the kit does not have, keeps the one it renders now. See [Layouts](/docs/using-refit/guide/layouts) |
 | `tasks` | A list of task keys. Unknown keys are ignored — see [Tasks](/docs/using-refit/guide/tasks) for the list |
-| `flux-pro` | `true` to add [Flux Pro](/docs/using-refit/guide/libraries#flux-pro) using a licence Composer already holds, or an object with `email` and `key` for a machine where it does not. Omitted means no |
+| `flux-pro` | `true` to add [Flux Pro](#flux-pro) using a licence Composer already holds, or an object with `email` and `key` for a machine where it does not. Omitted means no |
 | A task's own key | An object of that task's follow-up answers, for a task that asks any. A missing or unoffered answer falls back to the question's default; a question that takes several answers reads a list and drops the values it never offered one at a time |
 
 With `--answers` there is no confirmation step (passing answers *is* the

@@ -10,11 +10,6 @@ use Onelegdev\Refit\Appearance\SwitchVariant;
 use Onelegdev\Refit\Appearance\ThemeRuntime;
 use Onelegdev\Refit\Contracts\Asks;
 use Onelegdev\Refit\Contracts\Task;
-use Onelegdev\Refit\Icons\IconMap;
-use Onelegdev\Refit\Icons\IconStrategy;
-use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
-use Onelegdev\Refit\Libraries\Flux\Overrides;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Plan\Actions\DeleteFile;
 use Onelegdev\Refit\Plan\Actions\DropAppearanceRow;
 use Onelegdev\Refit\Plan\Actions\RemoveLinesContaining;
@@ -55,12 +50,12 @@ use Symfony\Component\Finder\Finder;
  *
  * What the switch is *made* of is not asked, because the project has already
  * answered it: every shape is built out of the library's own components, so a
- * switch is `flux:switch` or `x-ui.switch`, a button is that library's button in
+ * switch is `flux:switch`, a button is that library's button in
  * its quiet variant, and three segments are its segmented radio group — the same
  * component the kit's own appearance page is written in. The control picks up
  * the accent colour, the focus ring and the sizing the rest of the application
  * has, and restyling the library's button restyles this one too.
- * {@see SwitchControls} is where the two spellings are kept.
+ * {@see SwitchControls} is where the names are kept.
  *
  * What is left hand-written is the markup no library ships: the row a switch
  * sits in between its icons, and the spans that swap one icon for another. The
@@ -68,10 +63,7 @@ use Symfony\Component\Finder\Finder;
  * appearance is three words, and neither library has a field behind this control
  * to model. {@see SwitchComponent} is what puts the two together.
  *
- * The icons are spelled in whichever set the run is heading for, and on a Lucide
- * run the task brings its own artwork for them — the same thing the settings
- * icons do, and for the same reason: nothing else in the run can know a name is
- * coming.
+ * The icons are the Heroicons the kit's own appearance page already writes.
  *
  * Nothing is offered on a project heading for a library whose dark mode refit
  * cannot write, the way a corner no library can spell is not offered either. The
@@ -152,11 +144,8 @@ final class DarkModeSwitch implements Asks, Task
     /**
      * The icon each appearance wears, as Heroicons spells it.
      *
-     * Heroicons because that is the set the kit speaks and the one every
-     * translation in {@see IconMap} starts from. All three are names the kit's
-     * own appearance page already writes, so a run that changes icon set is
-     * already translating them — this table is what lets the switch be written
-     * with the result rather than with the Flux spelling.
+     * Heroicons because that is the set the kit speaks, and all three are names
+     * the kit's own appearance page already writes.
      *
      * All three are needed whichever shape was picked, because every shape is
      * written into the component and the two that reach `system` need something
@@ -185,12 +174,10 @@ final class DarkModeSwitch implements Asks, Task
      * @param  string  $anchor  the component the switch is rendered above
      * @param  string  $settings  what becomes of the appearance settings page — {@see KEEP} or {@see REMOVE}
      * @param  array<string, array{string, string}>  $placements  container => the shape it gets and the classes it wears
-     * @param  OverrideGenerator  $generator  the Lucide artwork refit bundles, which is what a Flux project draws a Lucide icon from
      */
     public function __construct(
         private readonly string $anchor = self::ANCHOR,
         private readonly array $placements = RenderDarkModeSwitch::PLACEMENTS,
-        private readonly OverrideGenerator $generator = new OverrideGenerator,
         private readonly string $settings = self::KEEP,
     ) {}
 
@@ -216,7 +203,7 @@ final class DarkModeSwitch implements Asks, Task
 
     public function appliesTo(Project $project): bool
     {
-        if ($project->exists(self::WHERE) || ! $this->writable($project)) {
+        if ($project->exists(self::WHERE)) {
             return false;
         }
 
@@ -236,7 +223,7 @@ final class DarkModeSwitch implements Asks, Task
      */
     public function questions(Project $project): array
     {
-        if (! $this->writable($project) || $this->page($project) === null) {
+        if ($this->page($project) === null) {
             // Nothing to ask about: a kit whose appearance page has already gone
             // is a kit with one control rather than two.
             return [];
@@ -256,47 +243,19 @@ final class DarkModeSwitch implements Asks, Task
 
     public function answered(Answers $answers): Task
     {
-        return new self($this->anchor, $this->placements, $this->generator, $answers->get('settings'));
+        return new self($this->anchor, $this->placements, $answers->get('settings'));
     }
 
     public function contribute(Plan $plan, Project $project, Report $report): void
     {
-        $runtime = ThemeRuntime::for($project->target);
-        $icons = $this->icons($project);
-
-        // Neither branch is reachable through a prompt: the task is not offered
-        // where it cannot be written. This is --answers, which resolves a task by
-        // key without asking whether it applies, or a run driving the task by
-        // hand. Worth a line rather than a silent no-op.
-        if ($runtime === null) {
-            $report->warn(sprintf(
-                'Left the dark mode switch out — refit does not know how %s holds the appearance.',
-                $project->target?->label() ?? 'this library',
-            ));
-
-            return;
-        }
-
-        if ($icons === []) {
-            $report->warn(
-                'Left the dark mode switch out — the icon set this run is heading for cannot spell '
-                .'all three appearances, and a switch is icons and nothing else.',
-            );
-
-            return;
-        }
-
-        $this->bundleArtwork($plan, $project, $icons);
-
         $plan->add(Stage::Write, new WriteFile(
             self::WHERE,
-            (new SwitchComponent(self::DEFAULT, $runtime, $this->controls($project), $icons))->render(),
+            (new SwitchComponent(self::DEFAULT, ThemeRuntime::for(), SwitchControls::for(), self::ICONS))->render(),
             sprintf('write  %s (every shape, %s by default)', self::WHERE, self::DEFAULT->shape()),
         ));
 
-        // In the reconcile stage, because the shell is not settled before it: a
-        // target may have rewritten the chrome from its own stubs, and refit's
-        // own layout tasks may have deleted or flattened half the family.
+        // In the reconcile stage, because the shell is not settled before it:
+        // refit's own layout tasks may have deleted or flattened half the family.
         $plan->add(Stage::Reconcile, $this->action());
 
         if ($this->settings === self::REMOVE) {
@@ -534,133 +493,5 @@ final class DarkModeSwitch implements Asks, Task
         }
 
         return implode(', ', $said);
-    }
-
-    /**
-     * Can a switch be written for this project at all?
-     *
-     * Two things have to be true, and neither is about the shape: refit has to
-     * know where the library keeps the appearance, and the icon set the run is
-     * heading for has to be able to spell all three of them. A switch is icons
-     * and nothing else, so one that cannot draw an appearance is not a switch.
-     */
-    private function writable(Project $project): bool
-    {
-        return ThemeRuntime::for($project->target) !== null && $this->icons($project) !== [];
-    }
-
-    /**
-     * The components the switch is built out of, as the library this project is
-     * ending on ships them.
-     *
-     * Flux when nothing has been chosen yet, because Flux is what the kit ships.
-     */
-    private function controls(Project $project): SwitchControls
-    {
-        return SwitchControls::for(
-            $project->target?->vocabulary(),
-            $project->targets(SheafLibrary::KEY),
-        );
-    }
-
-    /**
-     * The icons the switch wears on this run, in the set the run is heading for.
-     *
-     * All three, whichever shape was chosen, because every shape is written into
-     * the component. All or nothing with it: a set refit cannot spell every
-     * appearance in gets none of them, rather than a component with one icon
-     * missing from the middle of a shape.
-     *
-     * No strategy means nobody has asked the icon question yet — a test, or a
-     * task driven by hand. The kit ships Heroicons, so Heroicons is the honest
-     * assumption, the same way Flux is for the library.
-     *
-     * @return array<string, string>
-     */
-    private function icons(Project $project): array
-    {
-        $named = [];
-
-        foreach (self::ICONS as $mode => $heroicon) {
-            $name = match ($project->icons ?? IconStrategy::Keep) {
-                IconStrategy::Keep, IconStrategy::Heroicons => $heroicon,
-                IconStrategy::Lucide => $this->lucide($heroicon),
-                IconStrategy::Phosphor => $this->phosphor($heroicon),
-            };
-
-            if ($name === null) {
-                return [];
-            }
-
-            $named[$mode] = $name;
-        }
-
-        return $named;
-    }
-
-    /**
-     * The Lucide name, where refit bundles something to draw it with.
-     *
-     * The artwork is asked about here rather than when it is written, for the
-     * reason {@see OpenLayoutsToGuests} gives: a name with no drawing behind it
-     * is not a name this task can offer, because Flux would fall back to its own
-     * Heroicons and put one icon from the set the project is leaving in the
-     * middle of the new one.
-     */
-    private function lucide(string $heroicon): ?string
-    {
-        $lucide = IconMap::toLucide($heroicon);
-
-        return $lucide !== null && $this->generator->has($lucide) ? $lucide : null;
-    }
-
-    /**
-     * The Phosphor name, carrying the mark Sheaf's icon component reads a set
-     * that is not its default by — the same prefix the Phosphor sweep puts on
-     * every other name in the tree.
-     */
-    private function phosphor(string $heroicon): ?string
-    {
-        $phosphor = IconMap::toPhosphor($heroicon);
-
-        return $phosphor === null ? null : SheafLibrary::PHOSPHOR_PREFIX.$phosphor;
-    }
-
-    /**
-     * Bring the artwork for the icons this switch draws itself with.
-     *
-     * Flux draws Lucide through override files, and the icon pass generates one
-     * for every Lucide name the project already uses. All three of these are
-     * names the kit's appearance page writes, so in a stock kit the pass is
-     * already bringing them — which is exactly why the plan is asked first: the
-     * same file planned twice is a preview line promising work nobody needs. What
-     * this covers is the kit that has had its appearance page taken out, where
-     * refit is the only thing naming them.
-     *
-     * Nothing to do on any other run. Heroicons needs no file at all — both
-     * libraries resolve a bare name out of the set themselves — and Phosphor
-     * arrives as a Composer package with Sheaf.
-     *
-     * @param  array<string, string>  $icons
-     */
-    private function bundleArtwork(Plan $plan, Project $project, array $icons): void
-    {
-        if (($project->icons ?? IconStrategy::Keep) !== IconStrategy::Lucide) {
-            return;
-        }
-
-        foreach ($icons as $mode => $name) {
-            $path = Overrides::icon($name);
-
-            if ($plan->writes($path)) {
-                continue;
-            }
-
-            $plan->add(Stage::Write, new WriteFile(
-                $path,
-                $this->generator->render($name),
-                sprintf('write  %s (Lucide "%s", for the dark mode switch\'s %s)', $path, $name, $mode),
-            ));
-        }
     }
 }

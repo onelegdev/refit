@@ -49,11 +49,6 @@ use Onelegdev\Refit\Project\Project;
  * — this reads markup and nothing else. A label refit has never seen is reported
  * rather than matched on a guess, and a row that already names an icon has made
  * the decision itself and keeps it.
- *
- * The label is read wherever the library of the moment keeps it: Flux's nav item
- * carries it as contents, and Sheaf's carries it as a `label` attribute by the
- * time this runs, the migration having moved it there. Both spellings are the
- * same words, so both are read the same way.
  */
 final class IconSettingsSections extends BladeSweep
 {
@@ -174,9 +169,7 @@ final class IconSettingsSections extends BladeSweep
     /**
      * The icon names this sweep would write into one file, without writing them.
      *
-     * What the task asks to decide whether it is worth offering at all, and —
-     * on a Lucide run, where Flux draws an icon from a file rather than from a
-     * set — which artwork it has to bring with it.
+     * What the task asks to decide whether it is worth offering at all.
      *
      * The layout's own heading names nothing: it writes the prop, and the pages
      * that pass it are where the names are. So this is the menu, the call sites

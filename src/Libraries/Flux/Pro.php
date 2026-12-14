@@ -46,14 +46,11 @@ final class Pro
     /**
      * Is the paid tier worth offering to this project at all?
      *
-     * Only to a project staying on Flux, and only while it does not have it.
-     * Offering a licence for a library the run is about to remove would be
-     * selling somebody a part for the car they are scrapping.
+     * Only while it does not have it.
      */
     public static function offered(Project $project): bool
     {
-        return $project->targets(FluxLibrary::KEY)
-            && ! (new Composer($project->root))->has(FluxLibrary::PRO_PACKAGE);
+        return ! (new Composer($project->root))->has(FluxLibrary::PRO_PACKAGE);
     }
 
     /**
@@ -86,7 +83,7 @@ final class Pro
     /**
      * Everything this project needs before `livewire/flux-pro` can resolve.
      *
-     * Each step is skipped once it has been taken, the way Sheaf's install is, so
+     * Each step is skipped once it has been taken, so
      * this is as happy on a project that activated Flux a year ago as on one that
      * has never heard of the repository.
      *

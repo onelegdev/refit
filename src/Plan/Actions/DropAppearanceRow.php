@@ -17,9 +17,7 @@ use Onelegdev\Refit\Tasks\DarkModeSwitch;
  * is gone, so every settings page in the application stops rendering.
  *
  * The row is found by the route it names rather than by the words on it, which
- * is what makes this work on a translated menu and after a library migration:
- * the tag is `<flux:navlist.item>` on one project and `<x-ui.navlist.item>` on
- * the next, and `route('appearance.edit')` is the same on both.
+ * is what makes this work on a translated menu.
  *
  * A whole line goes, because that is how every kit writes the row — one item,
  * one line. A row spread over several lines would leave this sweep holding a

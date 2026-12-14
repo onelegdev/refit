@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace Onelegdev\Refit\Project;
 
-use Onelegdev\Refit\Contracts\Library;
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Support\Composer;
 
 /**
@@ -18,23 +16,6 @@ use Onelegdev\Refit\Support\Composer;
  */
 final class ProjectDetector
 {
-    /**
-     * @var list<Library>
-     */
-    private readonly array $libraries;
-
-    /**
-     * @param  list<Library>|null  $libraries  The libraries to probe for. Defaults
-     *                                         to the ones refit ships, so a bare
-     *                                         `new ProjectDetector` still works;
-     *                                         the service provider passes the
-     *                                         configured set instead.
-     */
-    public function __construct(?array $libraries = null)
-    {
-        $this->libraries = $libraries ?? [new FluxLibrary, new SheafLibrary];
-    }
-
     public function detect(string $root): Project
     {
         $root = rtrim($root, DIRECTORY_SEPARATOR);
@@ -49,21 +30,25 @@ final class ProjectDetector
     }
 
     /**
+     * The libraries installed in the project — Flux, when it is there.
+     *
+     * Flux Pro is never in composer.json — it is a private repository the user
+     * adds themselves — so the lock file is the honest signal.
+     *
      * @return list<LibraryInstall>
      */
     private function installedLibraries(string $root): array
     {
-        $installed = [];
+        $composer = new Composer($root);
 
-        foreach ($this->libraries as $library) {
-            $install = $library->detect($root);
-
-            if ($install instanceof LibraryInstall) {
-                $installed[] = $install;
-            }
+        if (! $composer->has(FluxLibrary::PACKAGE)) {
+            return [];
         }
 
-        return $installed;
+        return [new LibraryInstall(
+            key: FluxLibrary::KEY,
+            pro: $composer->has(FluxLibrary::PRO_PACKAGE),
+        )];
     }
 
     /**

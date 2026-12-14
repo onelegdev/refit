@@ -216,9 +216,6 @@ final class ProfileImage implements Asks, Task
         $plan->add(Stage::Reconcile, new RenderAvatarUploader);
 
         if ($this->chrome === self::IMAGE) {
-            // Behind the library migration in the same stage, which is what lets
-            // one table of tag names cover both libraries: by the time this runs,
-            // a Sheaf run has already renamed the chrome's tags.
             $plan->add(Stage::Reconcile, new ShowAvatarInChrome);
         }
 

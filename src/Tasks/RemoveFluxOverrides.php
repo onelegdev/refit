@@ -6,7 +6,6 @@ namespace Onelegdev\Refit\Tasks;
 
 use Onelegdev\Refit\Contracts\Task;
 use Onelegdev\Refit\Libraries\Flux\Overrides;
-use Onelegdev\Refit\Libraries\FluxLibrary;
 use Onelegdev\Refit\Plan\Actions\DeleteFile;
 use Onelegdev\Refit\Plan\Actions\RemoveDirectoryIfEmpty;
 use Onelegdev\Refit\Plan\Plan;
@@ -22,13 +21,12 @@ use Onelegdev\Refit\Project\Project;
  * stops following it the moment Flux changes its version. This deletes that and
  * anything else under `resources/views/flux`, except the icons.
  *
- * The icons are left to the icon question. Deleting them here would break every
- * usage of a name Heroicons does not have, undo the overrides the Lucide answer
- * writes, and quietly contradict "keep the current mix". Going all Heroicons
- * already removes them properly, usages and all.
+ * The icons stay. The kit vendors a few Lucide icons in `icon/` because
+ * Heroicons has nothing by those names, and its own views use them: deleting the
+ * files would break every one of those usages.
  *
- * The root goes too once it is empty, which only happens when the icon answer
- * emptied `icon/` as well — so an occupied root is expected, not reported.
+ * The root goes too once it is empty, which only happens in a project that has
+ * no `icon/` to keep — so an occupied root is expected, not reported.
  */
 final class RemoveFluxOverrides implements Task
 {
@@ -54,8 +52,7 @@ final class RemoveFluxOverrides implements Task
 
     public function appliesTo(Project $project): bool
     {
-        // A project leaving Flux loses the whole directory in Flux's teardown.
-        return $project->targets(FluxLibrary::KEY) && $this->overrides($project) !== [];
+        return $this->overrides($project) !== [];
     }
 
     public function contribute(Plan $plan, Project $project, Report $report): void

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Libraries\Vocabulary;
 use Onelegdev\Refit\Plan\Actions\GuardSignedInChrome;
 use Onelegdev\Refit\Plan\Report;
@@ -262,7 +261,7 @@ it('carries the guarded chrome\'s classes onto the box the ways in sit in', func
 });
 
 it('gives the box a display where the kit left it one to give', function (): void {
-    // Sheaf's rail hides its menu with `max-md:hidden` and leaves every other
+    // A rail that hides its menu with `max-md:hidden` leaves every other
     // size to the element's own display. Read as settled, the box comes out
     // with no display at all — and then its `gap-2` has no axis to space and
     // the links inside it no line to share.
@@ -309,16 +308,6 @@ it('keeps what the kit wrote beside a display', function (): void {
         ->toContain('<flux:button :href="route(\'login\')" class="w-full ms-auto">');
 });
 
-it('asks the library it is ending on for the quieter of the two', function (): void {
-    // Writing no variant on the log in link would mean an outline button in Flux
-    // and the prominent one in Sheaf, where the pair would then read alike.
-    $source = '<x-ui.profile :name="auth()->user()->name" :action="route(\'logout\')" />';
-
-    expect(guardChrome($source, vocabulary: (new SheafLibrary)->vocabulary(), registration: true))
-        ->toContain('<x-ui.button :href="route(\'login\')" variant="ghost" class="flex-1">')
-        ->toContain('<x-ui.button :href="route(\'register\')" variant="primary" class="flex-1">');
-});
-
 it('wears the icon the chosen set spells, beside the words', function (): void {
     // The name arrives ready to write: the icon pass has already run by the time
     // the guard does, so there is nothing left to translate it.
@@ -345,13 +334,6 @@ it('keeps the words where it has no icon to stand in for them', function (): voi
         ->toContain('<flux:button :href="route(\'login\')">{{ __(\'Log in\') }}</flux:button>');
 });
 
-it('writes the link in the tag of the library the project is ending on', function (): void {
-    $source = '<x-ui.profile :name="auth()->user()->name" :action="route(\'logout\')" />';
-
-    expect(guardChrome($source, vocabulary: (new SheafLibrary)->vocabulary()))
-        ->toContain('<x-ui.button :href="route(\'login\')">{{ __(\'Log in\') }}</x-ui.button>');
-});
-
 it('leaves a guard somebody has already written', function (): void {
     $source = <<<'BLADE'
     @auth
@@ -376,21 +358,4 @@ it('finds the family wherever refit has left its files', function (): void {
     // The folded layout, and the variants that moved up beside it.
     expect(guardChrome($source, 'resources/views/layouts/app.blade.php'))->toContain('@auth')
         ->and(guardChrome($source, 'resources/views/layouts/app-header.blade.php'))->toContain('@auth');
-});
-
-it('says which labels it is going to write, for the sweep that icons them', function (): void {
-    $action = fn (array $icons, bool $labels, bool $registration): GuardSignedInChrome => new GuardSignedInChrome(
-        'app',
-        (new FluxLibrary)->vocabulary(),
-        $registration,
-        $icons,
-        $labels,
-    );
-
-    // Words are a label the button sweep can reach; an icon is a decision
-    // already made, and a way in with neither has nothing to read.
-    expect($action([], true, true)->labels())->toBe(['Log in', 'Register'])
-        ->and($action([], true, false)->labels())->toBe(['Log in'])
-        ->and($action(['login' => 'arrow-right-end-on-rectangle'], true, true)->labels())->toBe([])
-        ->and($action(['login' => 'arrow-right-end-on-rectangle'], false, true)->labels())->toBe([]);
 });

@@ -42,7 +42,7 @@ its meaning — a wrapper that centres its contents, a panel whose direct childr
 have to declare a place in a grid.
 
 ```php
-$elements = (new Nesting)->elements($source, ['div', 'form', 'x-ui.']);
+$elements = (new Nesting)->elements($source, ['div', 'form', 'flux:']);
 ```
 
 Each `Element` is an opening tag paired with the closing tag that ends it, so it
@@ -75,12 +75,6 @@ Every method is a pure string transform:
 |---|---|
 | `rename()` | Rename a tag, both its opening and closing forms, leaving lookalikes alone |
 | `addAttribute()` | Add an attribute to tags that do not already carry it |
-| `rewriteAttributeValues()` | Rewrite literal attribute values under a prefix, via a callback |
-| `rewriteNameSuffix()` | Rewrite the dotted tail of a name, e.g. `flux:icon.**home**` |
-
-`rewriteAttributeValues()` hands the callback the tag *and* the attribute, which
-is what lets `RewriteIconNames` treat `name` as an icon on `<flux:icon>` and as
-an ordinary field name everywhere else.
 
 ## BladeSweep
 

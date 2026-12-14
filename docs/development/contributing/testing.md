@@ -25,7 +25,7 @@ coverage, then Pest.
 | Suite | What lives there |
 |---|---|
 | `tests/ArchTest.php` | Pest's PHP and security presets, no `dd()`/`env()`/`exit()`, strict types everywhere |
-| `tests/Unit` | Pure machinery: the tag parser, the rewriter, the guard, the grouper, the icon map |
+| `tests/Unit` | Pure machinery: the tag parser, the rewriter, the guard, the grouper |
 | `tests/Feature` | Detection, plans, tasks and the command, against real starter kits |
 
 Unit tests take inline snippets and assert on strings; nothing there touches a
@@ -58,13 +58,7 @@ before trusting a pass.
 | `requireFixture($kit)` | The fixture path, or a skip |
 | `detectFixture($kit)` | A detected `Project` for a fixture, read-only |
 | `copyFixture($kit)` | A throwaway copy in the temp directory, cleaned up at shutdown |
-| `requireFluxPro($kit)` | A fixture's licensed Flux stubs, or a skip |
-| `fluxScanner()` / `sheafScanner()` | An `IconScanner` reading one library's vocabulary |
-| `sheafComponents()` | Every tag a Sheaf install answers to, from the recorded manifest |
-| `sheafKit($kit)` | A copied fixture staged as if Sheaf were already installed |
-| `migratedSheafKit($kit)` | A staged fixture refit has already moved to Sheaf, shared per process |
-| `installSteps($root)` / `reconcileSteps($root)` | One stage of a Sheaf plan, as described lines |
-| `fluxTagsUnder($root)` | Every `<flux:*>` tag left in a tree |
+| `useKit($kit)` | A copy with `chisel.php` removed, set as the application's base path |
 
 Anything that applies a plan must use `copyFixture()`. Applying against the
 fixture itself corrupts it for every later test in the run.
@@ -103,97 +97,33 @@ Point the application at a throwaway kit and drive it with `--answers`, which is
 what the flag exists for:
 
 ```php
-$root = copyFixture('livewire');
-
-@unlink($root.'/chisel.php');
-app()->setBasePath($root);
+useKit('livewire');
 
 $this->artisan('refit', [
     '--force' => true,
-    '--answers' => json_encode(['icons' => 'heroicons', 'tasks' => ['remove-flux-pro-source']]),
+    '--answers' => json_encode(['tasks' => ['remove-flux-pro-source']]),
 ])->assertSuccessful();
 ```
 
 `--force` stands in for a clean git tree — a fixture copy is not a repository —
 and `--answers` suppresses both the confirmation and the offer to remove refit.
-Omitting `library` means Flux, so a test written before libraries existed still
-drives the run it always did.
-
-### Testing a Sheaf run
-
-Fixtures are raw checkouts with no `vendor/`, so a Sheaf target has to be staged:
-`sheafKit()` adds `sheaf/cli` to the copied `composer.json`, writes a `resources/css/theme.css`, and creates the
-component directories the CLI would have written. That is not a fiction — those
-are exactly the two commands refit's preflight insists on, and pre-creating the
-components is what keeps the test about rewriting rather than about shelling out.
-
-A test that only reads the result should call `migratedSheafKit($kit)` instead.
-It migrates each kit and icon answer once per test process and hands every
-later caller the same tree, which is most of what keeps these tests fast. Take
-your own copy from `sheafKit()` whenever the test writes to the tree before or
-after the run, or runs refit with other answers.
-
-The Sheaf tests are split by what they cover, so a new one goes in the file it
-belongs to:
-
-| File | Covers |
-|---|---|
-| `SheafInstallTest` | The dependency stage: what gets installed, and what is skipped |
-| `SheafMigrationTest` | The whole tree: no Flux left, icons, theme, teardown |
-| `SheafChromeTest` | The layouts refit writes: sidebar, header, user menu, team switcher |
-| `SheafComponentsTest` | Components mapped across: modals, buttons, headings, badges, dropdowns |
-| `SheafFormsTest` | Form controls: labels, two-factor, OTP, select, segmented groups |
-
-The two assertions worth copying are the ones that would catch a bad mapping:
-no `<flux:*>` tag survives anywhere in the tree, and every `<x-ui.*>` tag produced
-names something in `sheafComponents()`.
 
 ## What skips, and why
 
-Two things skip rather than fail:
+Missing fixtures skip rather than fail. They are five Laravel applications
+fetched from GitHub; making them mandatory would fail a first `composer test` for
+reasons that have nothing to do with the change being made. The skip does not
+hide a regression in refit's own logic — it hides whether that logic still fits
+the kit, which is why a suite that has never downloaded them is not worth
+trusting.
 
-- **Missing fixtures.** They are five Laravel applications fetched from GitHub;
-  making them mandatory would fail a first `composer test` for reasons that have
-  nothing to do with the change being made.
-- **Missing Flux Pro.** It is a licensed package, absent from most checkouts and
-  from every fork's CI run, since GitHub does not pass secrets to workflows
-  triggered from a fork. The recorded names in
-  `resources/flux/internal-icons.json` are what refit falls back to, and those
-  are asserted without a licence in `tests/Unit/IconsTest.php`.
-
-Neither skip hides a regression in refit's own logic. See
-[The icon pipeline](/docs/development/internals/icon-pipeline) for the licensed job that
-covers the rest.
-
-Sheaf needs no such gate. Its registry is public and MIT, so
-`composer sheaf:check` runs anywhere, and the tests read the recorded manifest
-rather than the network. Lucide is public too, so `composer icons:check` runs
-anywhere as well.
-
-`composer refit:check` runs all three together, via `bin/check-resources.php`.
-It is a script rather than a list of Composer scripts because a list aborts at
-the first non-zero exit, which would let a drifted Lucide bundle hide what Flux
-and Sheaf had to say — the one time you most want to hear it. Every check runs,
-each reports as it goes, and a summary at the end says which of them failed.
-
-It passes `--optional` to the Flux scan, which turns "no Flux installed
-anywhere" from an error into a skip (exit 2, which is how the summary tells a
-skip from a clean run), so the aggregate is usable on a checkout without a
-licence. Asked for on its own, `composer flux:check` still fails in that
-situation: nothing was verified, and you asked for it to be verified.
+Flux Pro needs no such gate. The suite asserts the commands the Flux Pro
+question plans rather than running them, so it never needs a licence.
 
 ## CI
 
 The matrix is PHP 8.3 / 8.4 / 8.5 / 8.6 against Laravel 13 and Testbench 11,
 each on `prefer-lowest` and `prefer-stable`.
-
-Three jobs sit outside the matrix, one per vendored resource. `flux-pro`
-re-records the icons Flux renders internally, and needs a licence. `icons` checks
-the committed Lucide bundle against the latest release, and `sheaf-components`
-checks `ComponentMap` against Sheaf's registry; neither needs anything, so both
-run on every push and every fork's pull request. All three also run on the weekly
-schedule, which is the only thing that catches an upstream release landing
-between pull requests.
 
 Type coverage runs once, on PHP 8.6 / `prefer-stable`. It is a property of `src`
 rather than of the resolved dependency versions, and it *must* run on

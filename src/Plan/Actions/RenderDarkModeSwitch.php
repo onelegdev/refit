@@ -15,7 +15,7 @@ use Onelegdev\Refit\Tasks\DarkModeSwitch;
  * A component nothing renders is a file, not a feature, so the task that writes
  * one puts it on screen as well. Where is not a path: the kit ships two app
  * shells, `install:features` deletes neither, refit's own layout tasks flatten
- * and delete them, and a Sheaf run rewrites both from stubs. What survives all of
+ * and delete them. What survives all of
  * that is the user menu — every app layout in every variation renders one, and it
  * is the one row in the chrome that is already about the person reading rather
  * than about the application.
@@ -38,8 +38,7 @@ use Onelegdev\Refit\Tasks\DarkModeSwitch;
  *
  * What encloses the menu is what decides it, rather than the file it is in. The
  * layouts move: `install:features` deletes one of the two, "Flatten the layout
- * folders" renames what is left, and a Sheaf run writes both from stubs under
- * other tag names. A user menu inside a sidebar is a sidebar either way, and
+ * folders" renames what is left. A user menu inside a sidebar is a sidebar either way, and
  * {@see container()} is that reading — the nearest of the two containers still
  * open where the menu is written, in whatever namespace the library spells it.
  *
@@ -173,10 +172,8 @@ final class RenderDarkModeSwitch extends BladeSweep
      * Which of the shells this offset is written inside, or null for neither.
      *
      * The nearest container that is still open, which is the one the markup at
-     * this point belongs to. A library's own prefix is not spelled out — Flux
-     * writes `<flux:sidebar>` and Sheaf `<x-ui.sidebar>`, and a third library
-     * would write a third thing — so the name is matched after whatever prefix
-     * the tag carries, and never as the first half of a longer one:
+     * this point belongs to. The prefix is not spelled out, so the name is
+     * matched after whatever prefix the tag carries, and never as the first half of a longer one:
      * `<flux:sidebar.header>` is neither a sidebar nor a header.
      */
     private function container(string $source, int $offset): ?string

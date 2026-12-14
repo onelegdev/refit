@@ -9,19 +9,16 @@ namespace Onelegdev\Refit\Libraries;
  * button nobody is meant to press first.
  *
  * Everything the Blade rewriters need to work on a library without knowing which
- * one they are looking at. The two libraries refit ships disagree on every field
- * here, which is the whole reason this is a value object rather than a set of
- * constants: Flux writes `<flux:icon.home />` and `icon-trailing`, Sheaf writes
- * `<x-ui.icon name="home" />` and `iconAfter`.
+ * one they are looking at: Flux writes `<flux:icon.home />` and `icon-trailing`.
  */
 final class Vocabulary
 {
     /**
-     * @param  string  $prefix  What every component tag starts with — `flux:`, `x-ui.`.
+     * @param  string  $prefix  What every component tag starts with — `flux:`.
      * @param  string  $iconTag  The generic icon component's full tag name.
      * @param  string  $iconTagAttribute  The attribute {@see $iconTag} takes its name from.
      * @param  list<string>  $nameAttributes  Attributes that carry an icon name on any component.
-     * @param  string  $quietVariant  What this library calls the button beside the one to press — Flux's `subtle`, Sheaf's `ghost`.
+     * @param  string  $quietVariant  What this library calls the button beside the one to press — Flux's `subtle`.
      * @param  string|null  $dottedIconTag  The dotted form's prefix (`flux:icon.`), or null when the library has no such form.
      * @param  string|null  $variantAttribute  The attribute holding an icon's own weight, or null.
      * @param  string|null  $iconVariantAttribute  The pass-through form of the same, or null.
@@ -32,10 +29,7 @@ final class Vocabulary
         public readonly string $iconTagAttribute,
         public readonly array $nameAttributes,
         // There is no sensible default here, which is why it is asked for rather
-        // than assumed: the two libraries do not even agree on what writing no
-        // variant at all means. Flux draws an outline button, Sheaf falls back to
-        // `primary` — so a pair of links written without one comes out as two
-        // buttons to press there, and the choice between them stops reading.
+        // than assumed: writing no variant at all draws an outline button in Flux.
         public readonly string $quietVariant,
         public readonly ?string $dottedIconTag = null,
         public readonly ?string $variantAttribute = null,

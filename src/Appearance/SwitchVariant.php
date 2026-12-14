@@ -76,15 +76,9 @@ enum SwitchVariant: string
 
     /**
      * The stub this variant is written from.
-     *
-     * A library whose composition of the shape differs by more than the names of
-     * its components can have a copy of its own beside it, which is what
-     * {@see SwitchComponent} looks for first.
      */
-    public function stub(?string $library = null): string
+    public function stub(): string
     {
-        return $library === null
-            ? $this->value.'.blade.php.stub'
-            : $this->value.'.'.$library.'.blade.php.stub';
+        return $this->value.'.blade.php.stub';
     }
 }

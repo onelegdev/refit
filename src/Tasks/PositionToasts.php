@@ -7,11 +7,7 @@ namespace Onelegdev\Refit\Tasks;
 use Onelegdev\Refit\Blade\TagRewriter;
 use Onelegdev\Refit\Contracts\Asks;
 use Onelegdev\Refit\Contracts\Task;
-use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Plan\Actions\AddAttribute;
-use Onelegdev\Refit\Plan\Actions\RewriteToastCalls;
 use Onelegdev\Refit\Plan\Plan;
 use Onelegdev\Refit\Plan\Report;
 use Onelegdev\Refit\Plan\Stage;
@@ -23,7 +19,7 @@ use Onelegdev\Refit\Questions\Question;
  * Stack the toasts in a corner of your choosing.
  *
  * Every kit renders a bare `<flux:toast.group>` in each layout, which leaves the
- * stack in the `bottom right` both libraries default to — the corner a cookie bar
+ * stack in the `bottom right` Flux defaults to — the corner a cookie bar
  * or a mobile keyboard tends to occupy. Giving the container a `position` moves
  * it, and is the whole change: the container positions the toasts inside it.
  *
@@ -31,29 +27,14 @@ use Onelegdev\Refit\Questions\Question;
  * it. They are all equally true of it, and the layout is the only thing that
  * makes one better than another.
  *
- * The answer is a corner, not an attribute value, because the two libraries do
- * not spell a corner the same way and do not offer the same ones:
- *
- *     Flux    position="top end"    top|bottom, start|center|end
- *     Sheaf   position="top-right"  top|bottom-left|right, and nothing else
- *
- * Flux's `start` and `end` follow the text direction, which is the better
- * attribute to write on a Flux project even though the labels here read as a
- * left and a right; Sheaf's four corners are literal, and it falls back to its
- * own default for anything it does not recognise. So each corner is spelled per
- * library in {@see SPELLINGS}, and a corner a library cannot reach is not
- * offered on a project heading for it — the two midpoints, on a Sheaf run.
+ * The answer is a corner, not an attribute value, because the labels read as a
+ * left and a right while Flux spells them `start` and `end` — which follow the
+ * text direction, and are the better attribute to write. So each corner is
+ * spelled in {@see SPELLINGS}.
  *
  * The bottom right is the one corner nobody is offered, because it is the one
  * every project already has. Leaving the task unpicked is how you keep it, and
  * that is a cheaper way of saying so than an attribute that changes nothing.
- *
- * The attribute lands on whatever the container is called by the time the plan
- * runs. A project leaving Flux has the group renamed on its way out, in the same
- * reconcile pass and ahead of this, so the tag is read from {@see ComponentMap}
- * rather than written out a second time — and Sheaf positions on the container
- * exactly as Flux does, which is what {@see RewriteToastCalls} reports when it
- * drops a `position` from a per-call `Flux::toast()`.
  *
  * A container that already carries a position is left alone, so a project that
  * has made its own choice keeps it — whichever corner was picked here.
@@ -69,8 +50,6 @@ final class PositionToasts implements Asks, Task
 
     /**
      * The corner a run that answers nothing lands on, and the first one offered.
-     *
-     * Every library spells this one, so it is always a live answer.
      */
     private const string CORNER = 'top-right';
 
@@ -88,23 +67,16 @@ final class PositionToasts implements Asks, Task
     ];
 
     /**
-     * How each library spells a corner, and therefore which ones it can reach.
+     * How Flux spells each corner.
      *
-     * @var array<string, array<string, string>>
+     * @var array<string, string>
      */
     private const array SPELLINGS = [
-        FluxLibrary::KEY => [
-            'top-right' => 'top end',
-            'top-center' => 'top center',
-            'top-left' => 'top start',
-            'bottom-center' => 'bottom center',
-            'bottom-left' => 'bottom start',
-        ],
-        SheafLibrary::KEY => [
-            'top-right' => 'top-right',
-            'top-left' => 'top-left',
-            'bottom-left' => 'bottom-left',
-        ],
+        'top-right' => 'top end',
+        'top-center' => 'top center',
+        'top-left' => 'top start',
+        'bottom-center' => 'bottom center',
+        'bottom-left' => 'bottom start',
     ];
 
     public function __construct(
@@ -134,10 +106,6 @@ final class PositionToasts implements Asks, Task
 
     public function appliesTo(Project $project): bool
     {
-        if ($this->corners($project) === []) {
-            return false;
-        }
-
         foreach ($project->blades() as $path) {
             $source = $project->get($path);
 
@@ -158,16 +126,10 @@ final class PositionToasts implements Asks, Task
      */
     public function questions(Project $project): array
     {
-        $corners = $this->corners($project);
-
-        if ($corners === []) {
-            return [];
-        }
-
         return [new Question(
             key: 'corner',
             label: 'Which corner should the toasts stack in?',
-            options: $corners,
+            options: self::CORNERS,
             hint: 'They cover whatever is under them, and the bottom right is where they are now.',
         )];
     }
@@ -179,64 +141,12 @@ final class PositionToasts implements Asks, Task
 
     public function contribute(Plan $plan, Project $project, Report $report): void
     {
-        $spellings = $this->spellings($project);
-
-        if ($spellings === []) {
-            // Only reachable through --answers, which resolves a task by key
-            // without asking whether it applies. Worth a line rather than a
-            // silent no-op, which is the shape this used to fail in.
-            $report->warn(sprintf(
-                'Left the toast position alone — refit does not know how %s spells a corner.',
-                $project->target?->label() ?? 'this library',
-            ));
-
-            return;
-        }
-
         $plan->add(Stage::Reconcile, new AddAttribute(
-            $this->tag($project),
+            self::TAG,
             self::ATTRIBUTE,
-            $spellings[$this->corner] ?? $spellings[self::CORNER],
+            self::SPELLINGS[$this->corner] ?? self::SPELLINGS[self::CORNER],
             $this->rewriter,
         ));
-    }
-
-    /**
-     * The corners this project's target can actually reach.
-     *
-     * @return array<string, string>
-     */
-    private function corners(Project $project): array
-    {
-        return array_intersect_key(self::CORNERS, $this->spellings($project));
-    }
-
-    /**
-     * How this project's target spells a corner, empty for one refit cannot.
-     *
-     * No target means nobody has asked the library question yet — a test, or a
-     * task driven by hand. The kit ships Flux, so Flux is the honest assumption.
-     *
-     * @return array<string, string>
-     */
-    private function spellings(Project $project): array
-    {
-        return self::SPELLINGS[$project->target?->key() ?? FluxLibrary::KEY] ?? [];
-    }
-
-    /**
-     * The tag the attribute belongs on once the plan has run.
-     *
-     * Flux's own container while the project is staying; whatever the migration
-     * renames it to when it is not.
-     */
-    private function tag(Project $project): string
-    {
-        if ($project->targets(SheafLibrary::KEY)) {
-            return ComponentMap::tag(self::TAG) ?? self::TAG;
-        }
-
-        return self::TAG;
     }
 
     /**

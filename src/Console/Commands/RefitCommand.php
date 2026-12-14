@@ -9,9 +9,7 @@ use Illuminate\Console\Command;
 use JsonException;
 use Onelegdev\Refit\Contracts\Action;
 use Onelegdev\Refit\Contracts\Asks;
-use Onelegdev\Refit\Contracts\Library;
 use Onelegdev\Refit\Contracts\Task;
-use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Layouts\LayoutChoice;
 use Onelegdev\Refit\Libraries\Flux\Pro;
 use Onelegdev\Refit\Libraries\FluxLibrary;
@@ -74,33 +72,15 @@ class RefitCommand extends Command
 
         $this->summarise($project);
 
-        $target = $this->askLibrary($refit, $answers);
-
-        if (! $target instanceof Library) {
-            return self::FAILURE;
-        }
-
-        $project = $project->targeting($target);
-
-        if (! $this->libraryPreflight($target, $project)) {
-            return self::FAILURE;
-        }
-
         $pro = $this->askPro($project, $answers);
 
         if ($pro instanceof Pro) {
-            // Attached before the icon and task questions, because it changes
+            // Attached before the task questions, because it changes
             // what the project is rather than what is done to it: the cleanup
             // task that drops the Flux Pro `@source` line is only worth offering
             // to a project staying on the free tier.
             $project = $project->upgrading(FluxLibrary::KEY);
         }
-
-        $strategy = $this->askIcons($target, $answers);
-
-        // Attached before the tasks are asked anything, so a task's own
-        // questions can be written against the icon set the run is heading for.
-        $project = $project->withIcons($strategy);
 
         $layouts = $this->askLayouts($project, $answers);
 
@@ -115,7 +95,7 @@ class RefitCommand extends Command
         $tasks = $this->askTasks($refit, $project, $answers);
 
         $report = new Report;
-        $plan = $this->build($refit, $project, $target, $strategy, $tasks, $pro, $report);
+        $plan = $this->build($project, $tasks, $pro, $report);
 
         if ($plan->isEmpty()) {
             $this->components->info('Nothing to do — the choices you made leave the project as it is.');
@@ -223,83 +203,11 @@ class RefitCommand extends Command
     }
 
     /**
-     * Which library the user wants to end on.
-     *
-     * Asked before icons because it decides what the icon question even means:
-     * Flux resolves artwork through a view directory it owns, Sheaf through a
-     * component the application owns, and only one of them can offer Lucide.
-     *
-     * @param  array<string, mixed>|null  $answers
-     */
-    private function askLibrary(Refit $refit, ?array $answers): ?Library
-    {
-        $options = $refit->libraryOptions();
-
-        if ($options === []) {
-            $this->components->error('No UI libraries are registered — check the `libraries` key in config/refit.php.');
-
-            return null;
-        }
-
-        if ($answers !== null) {
-            // Flux is the default because it is what the kit ships: an --answers
-            // payload written before libraries existed still means "keep Flux".
-            $given = $answers['library'] ?? FluxLibrary::KEY;
-            $library = $refit->resolveLibrary(is_string($given) ? $given : '');
-
-            if (! $library instanceof Library) {
-                $this->components->error(sprintf(
-                    'Unknown library [%s]. Registered: %s.',
-                    is_string($given) ? $given : gettype($given),
-                    implode(', ', array_keys($options)),
-                ));
-
-                return null;
-            }
-
-            return $library;
-        }
-
-        if (count($options) === 1) {
-            return $refit->resolveLibrary((string) array_key_first($options));
-        }
-
-        $hints = $refit->libraryHints();
-
-        $choice = select(
-            label: 'Which component library should this project end up on?',
-            options: $options,
-            default: FluxLibrary::KEY,
-            hint: 'Anything other than Flux rewrites every view, and Flux comes out.',
-            info: fn (int|string|null $key): string => is_string($key) ? ($hints[$key] ?? '') : '',
-        );
-
-        return $refit->resolveLibrary((string) $choice);
-    }
-
-    /**
-     * Refuse when the chosen target is not something this project can take yet.
-     */
-    private function libraryPreflight(Library $target, Project $project): bool
-    {
-        $problems = $target->preflight($project);
-
-        foreach ($problems as $problem) {
-            $this->components->error($problem);
-        }
-
-        return $problems === [];
-    }
-
-    /**
-     * Whether to add Flux's paid tier, for a project that is staying on Flux.
+     * Whether to add Flux's paid tier.
      *
      * Asked here rather than offered as a task because it is not one: it decides
      * what the project *is* before anything is planned, and the questions after
-     * it read the answer. Named libraries rather than asked generically — Flux
-     * Pro is a Composer package behind a licence, where Sheaf's paid tier is an
-     * account its own CLI logs in to, so there is no second case to abstract over
-     * yet.
+     * it read the answer.
      *
      * `--answers` takes `true` for "add it, the licence is already on this
      * machine", or an object with `email` and `key` for one where it is not.
@@ -367,44 +275,6 @@ class RefitCommand extends Command
             email: is_string($email) ? $email : '',
             key: is_string($key) ? $key : '',
         );
-    }
-
-    /**
-     * @param  array<string, mixed>|null  $answers
-     */
-    private function askIcons(Library $target, ?array $answers): IconStrategy
-    {
-        $strategies = $target->iconStrategies();
-        $default = $strategies[0] ?? IconStrategy::Keep;
-
-        if ($answers !== null) {
-            $given = $answers['icons'] ?? $default->value;
-            $chosen = IconStrategy::tryFrom(is_string($given) ? $given : '');
-
-            return $chosen !== null && in_array($chosen, $strategies, true) ? $chosen : $default;
-        }
-
-        if (count($strategies) < 2) {
-            return $default;
-        }
-
-        $options = [];
-        $hints = [];
-
-        foreach ($strategies as $case) {
-            $options[$case->value] = $case->label();
-            $hints[$case->value] = $case->hint();
-        }
-
-        $choice = select(
-            label: 'The kit ships Heroicons with a few Lucide icons vendored in. What would you like?',
-            options: $options,
-            default: $default->value,
-            hint: 'Only the sets your chosen library can resolve are listed.',
-            info: fn (int|string|null $key): string => is_string($key) ? ($hints[$key] ?? '') : '',
-        );
-
-        return IconStrategy::from($choice);
     }
 
     /**
@@ -501,15 +371,14 @@ class RefitCommand extends Command
      * Put a chosen task's own questions to the user, and hand it the answers.
      *
      * Only the tasks the user picked are asked, so nobody answers a question for
-     * work that is not going to happen, and the project is settled by now — the
-     * target is attached and the icon set chosen, so a question can be narrowed
-     * to the project the task is about to rewrite.
+     * work that is not going to happen, and the project is settled by now, so a
+     * question can be narrowed to the project the task is about to rewrite.
      *
      * The task is named above its questions, so a run of them never leaves you
      * wondering which task you are answering for. {@see asking()}
      *
      * A task answers its own questions out of `--answers` under a key of its
-     * own, beside `library`, `icons` and `tasks`, so one payload drives the whole
+     * own, beside `tasks`, so one payload drives the whole
      * run. An answer that is missing or not on offer falls back to the question's
      * default, which is also what a question with a single option is given
      * without asking. A question that takes several answers reads a list there
@@ -632,33 +501,19 @@ class RefitCommand extends Command
     /**
      * @param  list<Task>  $tasks
      */
-    private function build(Refit $refit, Project $project, Library $target, IconStrategy $strategy, array $tasks, ?Pro $pro, Report $report): Plan
+    private function build(Project $project, array $tasks, ?Pro $pro, Report $report): Plan
     {
         $plan = new Plan;
 
-        // Before the migration, so the licensed package is in place by the time
-        // anything reads the vendor directory. Contributed here rather than by
-        // the library, for the reason `askPro()` gives: this is the user's answer
-        // to a question only Flux has.
+        // First, so the licensed package is in place by the time anything reads
+        // the vendor directory.
         $pro?->contribute($plan, $project);
 
         // Then the layout choice, which is the user's other answer about what the
         // project is. It lands in the write stage either way, so where it is
-        // contributed only decides where it reads in the preview — above the
-        // migration, beside the rest of what was asked before the task list.
+        // contributed only decides where it reads in the preview — beside the
+        // rest of what was asked before the task list.
         $project->layouts?->contribute($plan, $project, $report);
-
-        // Migration first: the icon sweeps rewrite tags, so they have to run
-        // against the ones the migration has already produced rather than the
-        // Flux ones it replaced.
-        $target->planMigration($plan, $project, $strategy, $report);
-        $target->planIcons($plan, $project, $strategy, $report);
-
-        // Then the libraries being left clean up after themselves, which they can
-        // only do once the tags that used them are gone.
-        foreach ($this->leaving($refit, $project, $target) as $library) {
-            $library->planTeardown($plan, $project, $report);
-        }
 
         foreach ($tasks as $task) {
             $task->contribute($plan, $project, $report);
@@ -684,36 +539,6 @@ class RefitCommand extends Command
         }
 
         return $plan;
-    }
-
-    /**
-     * The installed libraries this run is leaving behind.
-     *
-     * Detection records what is on disk; the target is what the user chose. Every
-     * library that is one but not the other is being left, and gets to say what
-     * that means for the project. In practice that is Flux, because Flux is what
-     * the kit ships — but nothing here names it, so the next target is a
-     * migration and no cleanup at all.
-     *
-     * @return list<Library>
-     */
-    private function leaving(Refit $refit, Project $project, Library $target): array
-    {
-        $leaving = [];
-
-        foreach ($project->libraries as $install) {
-            if ($install->key === $target->key()) {
-                continue;
-            }
-
-            $library = $refit->resolveLibrary($install->key);
-
-            if ($library instanceof Library) {
-                $leaving[] = $library;
-            }
-        }
-
-        return $leaving;
     }
 
     private function preview(Plan $plan): void

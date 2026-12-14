@@ -104,11 +104,10 @@ final class OfferDeveloperLogins extends BladeSweep
      * small text and centred under the form it follows.
      *
      * The shape and the room are written out rather than left to the component's
-     * own sizing, because neither library keeps them on the tag. Flux derives
-     * both from CSS variables in `flux.css`, Sheaf writes them as `:where()`
-     * defaults in the component it installs — so a card gets its geometry from a
+     * own sizing, because Flux does not keep them on the tag: it derives both
+     * from CSS variables in `flux.css` — so a card gets its geometry from a
      * stylesheet, and a project whose build does not have that stylesheet gets a
-     * square, unpadded box. Utilities land in Tailwind's own layer, above both,
+     * square, unpadded box. Utilities land in Tailwind's own layer, above it,
      * and they are in the view refit just wrote, which is a file Tailwind
      * scans. One version of this is what every kit renders.
      *

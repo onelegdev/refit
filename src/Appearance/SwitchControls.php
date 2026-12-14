@@ -5,30 +5,19 @@ declare(strict_types=1);
 namespace Onelegdev\Refit\Appearance;
 
 use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegdev\Refit\Libraries\Sheaf\Components;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Libraries\Vocabulary;
-use Onelegdev\Refit\Plan\Actions\MuteSecondaryText;
-use Onelegdev\Refit\Plan\Actions\ShapeSegmentedGroups;
 
 /**
- * The components one library gives a dark mode switch its parts from.
+ * The Flux components a dark mode switch is given its parts from.
  *
  * A switch is a switch, a button is a button and three segments are a radio
- * group, and both libraries refit knows ship all three. So the shapes are
- * written out of the library the project is ending on rather than hand-rolled
- * out of utilities: the control picks up the accent colour, the focus ring, the
- * hover and the sizing the rest of the application already has, and a project
- * that restyles its buttons restyles this one with them.
+ * group, and Flux ships all three. So the shapes are written out of Flux rather
+ * than hand-rolled out of utilities: the control picks up the accent colour, the
+ * focus ring, the hover and the sizing the rest of the application already has,
+ * and a project that restyles its buttons restyles this one with them.
  *
- * Only the pieces no library has are written by hand — the row a switch sits in
- * between its two icons, and the spans that swap one icon for another.
- *
- * Which tag each piece is spelled with is read out of {@see ComponentMap}, the
- * same table the migration renames the kit's own components through, so there is
- * one place where "Flux's radio is Sheaf's radio.item" is written down. Flux is
- * what the names start as, because Flux is what the kit ships.
+ * Only the pieces Flux does not have are written by hand — the row a switch sits
+ * in between its two icons, and the spans that swap one icon for another.
  */
 final class SwitchControls
 {
@@ -68,78 +57,58 @@ final class SwitchControls
      * the icon is in the slot rather than in the `icon` prop, because which icon
      * a shape shows is decided by `.dark` on the document and a prop cannot be
      * two names at once. So the shape says it out loud.
-     *
-     * Sheaf has no such prop. Nothing is written in its place — a prop a library
-     * does not read is a stray HTML attribute, which is the bug
-     * {@see MuteSecondaryText} exists to undo.
      */
     private const string SQUARE = ' square';
 
-    /**
-     * The components {@see ComponentMap} has no translation for, and their Sheaf
-     * names.
-     *
-     * The map covers every `<flux:*>` tag the five starter kits write, which is
-     * what a migration has to rename and no more. A switch is not among them —
-     * the kit has no switch anywhere — so the one shape that wants one names it
-     * here instead. `switch` is in Sheaf's own recorded registry, which is what
-     * {@see Components} is.
-     *
-     * @var array<string, string>
-     */
-    private const array UNMAPPED = [
-        self::SWITCH => 'x-ui.switch',
-    ];
-
-    public function __construct(private readonly Vocabulary $vocabulary, private readonly bool $sheaf = false) {}
+    public function __construct(private readonly Vocabulary $vocabulary) {}
 
     /**
-     * The controls as the library this project is ending on spells them.
+     * The controls, spelled in Flux's vocabulary.
      */
-    public static function for(?Vocabulary $vocabulary, bool $sheaf = false): self
+    public static function for(): self
     {
-        return new self($vocabulary ?? (new FluxLibrary)->vocabulary(), $sheaf);
+        return new self((new FluxLibrary)->vocabulary());
     }
 
     public function switch(): string
     {
-        return $this->tag(self::SWITCH);
+        return self::SWITCH;
     }
 
     public function button(): string
     {
-        return $this->tag(self::BUTTON);
+        return self::BUTTON;
     }
 
     public function radioGroup(): string
     {
-        return $this->tag(self::RADIO_GROUP);
+        return self::RADIO_GROUP;
     }
 
     public function radio(): string
     {
-        return $this->tag(self::RADIO);
+        return self::RADIO;
     }
 
     /**
-     * The button beside the one to press — Flux's `subtle`, Sheaf's `ghost`.
+     * The button beside the one to press — Flux's `subtle`.
      *
      * A dark mode switch is chrome rather than an action, so it is drawn the way
      * the library draws a button nobody is meant to press first.
      */
     public function dropdown(): string
     {
-        return $this->tag(self::DROPDOWN);
+        return self::DROPDOWN;
     }
 
     public function menu(): string
     {
-        return $this->tag(self::MENU);
+        return self::MENU;
     }
 
     public function menuGroup(): string
     {
-        return $this->tag(self::MENU_GROUP);
+        return self::MENU_GROUP;
     }
 
     /**
@@ -147,20 +116,12 @@ final class SwitchControls
      */
     public function menuRadio(): string
     {
-        return $this->tag(self::MENU_RADIO);
+        return self::MENU_RADIO;
     }
 
     public function menuItem(): string
     {
-        return $this->tag(self::MENU_ITEM);
-    }
-
-    /**
-     * The library these are spelled in, where it has stubs of its own.
-     */
-    public function library(): ?string
-    {
-        return $this->sheaf ? SheafLibrary::KEY : null;
+        return self::MENU_ITEM;
     }
 
     public function quiet(): string
@@ -169,37 +130,26 @@ final class SwitchControls
     }
 
     /**
-     * What a square, text-free button needs said, where the library has a word
-     * for it — with the space in front of it, so a library without one leaves no
-     * gap in the tag.
+     * What a square, text-free button needs said, with the space in front of it.
      */
     public function square(): string
     {
-        return $this->sheaf ? '' : self::SQUARE;
+        return self::SQUARE;
     }
 
     /**
      * Everything a group of segments needs said.
-     *
-     * Flux reads `segmented` as a complete description. Sheaf reads it as the
-     * pill background alone and defaults the rest the other way, so the two props
-     * {@see ShapeSegmentedGroups} adds to a migrated group are written here too —
-     * a control refit writes itself and one it carried across should come out the
-     * same shape.
      */
     public function segmented(): string
     {
-        return $this->sheaf
-            ? implode(' ', [self::SEGMENTED, ...array_values(ShapeSegmentedGroups::SHAPE)])
-            : self::SEGMENTED;
+        return self::SEGMENTED;
     }
 
     /**
      * One icon, as this library writes an icon.
      *
-     * Flux resolves a bare name and has a tag per icon; Sheaf has one component
-     * that takes the name as an attribute. Both are read off the vocabulary, which
-     * is the same thing every icon rewrite in refit reads.
+     * Read off the vocabulary, which is the same thing every icon rewrite in
+     * refit reads.
      */
     public function icon(string $name, string $classes = ''): string
     {
@@ -216,21 +166,5 @@ final class SwitchControls
         }
 
         return sprintf('<%s%s%s />', $this->vocabulary->dottedIconTag, $name, $class);
-    }
-
-    /**
-     * One of Flux's component names, as the target library spells it.
-     *
-     * Flux's own on a Flux run, and whatever the migration would have renamed it
-     * to on a Sheaf one. A name the map has no answer for stays as it is, which
-     * cannot happen for the three here and is still better than writing nothing.
-     */
-    private function tag(string $flux): string
-    {
-        if (! $this->sheaf) {
-            return $flux;
-        }
-
-        return ComponentMap::tag($flux) ?? self::UNMAPPED[$flux] ?? $flux;
     }
 }

@@ -78,7 +78,7 @@ public function appliesTo(Project $project): bool
 | `componentStyle` | `ComponentStyle::SingleFile` or `ClassBased`, with a `viewDirectory()` helper |
 | `features` / `has(Feature)` | `Teams`, `WorkOs`, `Passkeys`, `TwoFactor`, `Registration` |
 | `libraries` / `library($key)` | The UI libraries installed here, and whether each is the paid tier |
-| `target` / `targets($key)` | The library the user chose to end on |
+| `layouts` / `renders($family)` | The layouts the user chose, and the one each family ends up rendering |
 | `chiselPending` | Whether `chisel.php` is still present |
 | `path()`, `exists()`, `get()` | Project-relative path helpers |
 | `blades()` | Every Blade file, as project-relative paths |
@@ -88,14 +88,17 @@ public function appliesTo(Project $project): bool
 moves and deletes files while it runs, so an action reading them at apply time
 sees the settled tree.
 
-`target` is the only member detection does not fill in — it is the library the
-user picked, attached once that question has been asked. A task that only makes
-sense for one target says so in `appliesTo()`:
+`layouts` is the only member detection does not fill in — it is the user's
+answer to the layout question, attached once that question has been asked, and
+`renders()` falls back to what is on disk where there is no answer. Saying yes to
+Flux Pro is attached the same way, as `library('flux')->pro`, before the task
+list is shown. A task that only makes sense on the free tier says so in
+`appliesTo()`:
 
 ```php
 public function appliesTo(Project $project): bool
 {
-    return $project->targets('flux');
+    return $project->library('flux')?->pro !== true;
 }
 ```
 
@@ -163,13 +166,13 @@ so a run that picked several tasks never leaves them wondering which task a
 question belongs to.
 
 Nothing is asked of a task the user did not pick, so nobody answers a question
-about work that is not going to happen. And nothing is asked until the library
-and the icon set are settled, so a question can be narrowed to the project the
-task is about to rewrite — the same way `appliesTo()` narrows the task itself.
-Refit's other asking task leans on both:
+about work that is not going to happen. And nothing is asked until Flux Pro and
+the layouts are settled, so a question can be narrowed to the project the task
+is about to rewrite — the same way `appliesTo()` narrows the task itself.
+Refit's other asking task leans on that:
 [`guests-in-app-layouts`](/docs/using-refit/guide/tasks#what-the-log-in-and-register-buttons-show)
-reads `$project->icons` to spell the icon on the way in a guest gets, and to
-bring the artwork for it where the run needs a file to draw it from.
+asks about the log in button alone on a kit without registration, and about
+both buttons on one with it.
 
 ### Questions
 
@@ -192,19 +195,23 @@ way an action's `describe()` has to.
 A question left with a single option is not asked — its one answer is taken as
 given. That is what makes a question safe to narrow to what the project in front
 of you can actually take, which is why `questions()` is handed the `Project` at
-all. The shipped task narrows on the target: an answer is a corner rather than an
-attribute value, and the two midpoints are dropped on a run heading for Sheaf,
-whose toast reads four literal corners and nothing else.
+all. Refit's [`login-links`](/docs/using-refit/guide/tasks#offer-developer-logins-on-the-login-page)
+narrows on the user model: an unverified login is only offered where something
+stops an unverified user reaching the dashboard, because anywhere else it is a
+login like any other wearing a name that says otherwise.
 
 ```php
 public function questions(Project $project): array
 {
-    $corners = $this->cornersFor($project->target);
+    $accounts = $this->verifies($project)
+        ? self::ACCOUNTS
+        : array_diff_key(self::ACCOUNTS, ['unverified' => '']);
 
-    return $corners === [] ? [] : [new Question(
-        key: 'corner',
-        label: 'Which corner should the toasts stack in?',
-        options: $corners,
+    return [new Question(
+        key: 'accounts',
+        label: 'Which developer logins should the login page offer?',
+        options: $accounts,
+        multiple: true,
     )];
 }
 ```
@@ -290,7 +297,7 @@ public function answered(Answers $answers): Task
 ### Answering without prompts
 
 A task reads its answers out of [`--answers`](/docs/using-refit/guide/the-refit-command#running-without-prompts)
-under a key of its own, beside `library`, `icons` and `tasks`:
+under a key of its own, beside `flux-pro`, `layouts` and `tasks`:
 
 ```bash
 php artisan refit --answers='{"tasks":["position-toasts"],"position-toasts":{"corner":"bottom-left"}}'
@@ -303,7 +310,7 @@ php artisan refit --answers='{"tasks":["login-links"],"login-links":{"accounts":
 ```
 
 An answer that is missing, or that the question never offered, falls back to the
-question's default rather than failing the run — the same way an unknown icon set
+question's default rather than failing the run — the same way an unknown layout
 does. There is nothing to ask again: the options were narrowed to the answers
 that make sense before the question was put. A list drops the values it never
 offered one at a time, so a payload naming two live answers and one typo still
@@ -338,10 +345,9 @@ tree as a whole in `Reconcile` or later.
 | `MoveComponentsIntoFolders` | `Move` | Sort loose components into subfolders, recording each move in a ledger |
 | `ReplaceInFile` | `Reconcile` | Swap one literal string for another in a single named file |
 | `AddAttribute` | `Reconcile` | Give a component tag an attribute it does not have yet |
-| `RewriteIconNames` | `Reconcile` | Translate icon names in both the forms Flux accepts |
 | `ReplaceIncludeWithComponent` | `Reconcile` | `@include('partials.head')` → `<x-head />` |
 | `ApplyLedgerRenames` | `Reconcile` | Point every reference at the names a ledger recorded |
-| `RunProcess` | `Format` | Run a command in the project root, reporting a failure rather than throwing |
+| `RunProcess` | `Format` | Run a command in the project root, reporting a failure rather than throwing — or, with `required: true` in `Dependencies`, stopping the run |
 
 Writing one of your own means implementing `Contracts\Action`:
 

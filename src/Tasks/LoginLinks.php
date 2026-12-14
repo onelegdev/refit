@@ -6,9 +6,6 @@ namespace Onelegdev\Refit\Tasks;
 
 use Onelegdev\Refit\Contracts\Asks;
 use Onelegdev\Refit\Contracts\Task;
-use Onelegdev\Refit\Libraries\FluxLibrary;
-use Onelegdev\Refit\Libraries\Sheaf\ComponentMap;
-use Onelegdev\Refit\Libraries\SheafLibrary;
 use Onelegdev\Refit\Plan\Actions\OfferDeveloperLogins;
 use Onelegdev\Refit\Plan\Actions\RunProcess;
 use Onelegdev\Refit\Plan\Plan;
@@ -105,45 +102,6 @@ final class LoginLinks implements Asks, Task
      * declared.
      */
     private const string USER_MODEL = 'app/Models/User.php';
-
-    /**
-     * Sheaf's name for its card, which is both the tag's suffix and what
-     * `sheaf:install` is asked for.
-     */
-    private const string SHEAF_CARD = 'card';
-
-    /**
-     * The two components the block is built from, per library: the card it sits
-     * in and the heading over it, each as a tag and the props it is written with.
-     *
-     * Two spellings rather than one, because this is written in the same pass
-     * that renames Flux's tags and after it — nothing downstream would translate
-     * a `flux:card` into Sheaf's.
-     *
-     * Sheaf's card takes no props worth passing: its `size` is a max width rather
-     * than a padding, its default is already wider than the column the login form
-     * sits in, and it has no variants — the surface it paints is Sheaf's own,
-     * which is the reason to be using it.
-     *
-     * Its heading does take one, because the two libraries put the same words at
-     * different points on the scale: Flux's `base` is 14px, and `xs` is where
-     * Sheaf writes that. {@see ComponentMap::VALUES} is where the translation is
-     * recorded, for the headings the kit itself wrote — this is the same step,
-     * taken by hand because the pass that would have taken it has already run by
-     * the time this is written.
-     *
-     * @var array<string, array{array{string, string}, array{string, string}}>
-     */
-    private const array COMPONENTS = [
-        FluxLibrary::KEY => [
-            OfferDeveloperLogins::FLUX_CARD,
-            OfferDeveloperLogins::FLUX_HEADING,
-        ],
-        SheafLibrary::KEY => [
-            [ComponentMap::PREFIX.self::SHEAF_CARD, ''],
-            [ComponentMap::PREFIX.'heading', 'size="xs"'],
-        ],
-    ];
 
     /**
      * The one account that is already there, and so the only one a run that
@@ -316,65 +274,10 @@ final class LoginLinks implements Asks, Task
             ));
         }
 
-        $this->bringCard($plan, $project);
-
-        [$card, $heading] = $this->components($project);
-
         // In the reconcile stage, because the login view is not settled before
         // it: the auth views move out of `pages/` in the move stage, and the
         // sweep has to read the tree that move left behind.
-        $plan->add(Stage::Reconcile, new OfferDeveloperLogins($links, $card, $heading));
-    }
-
-    /**
-     * The card and the heading the block is written with, as the library the run
-     * ends on spells them.
-     *
-     * No target means nobody has asked the library question yet — a test, or a
-     * task driven by hand. The kit ships Flux, so Flux is the honest assumption.
-     *
-     * @return array{array{string, string}, array{string, string}}
-     */
-    private function components(Project $project): array
-    {
-        return self::COMPONENTS[$project->target?->key() ?? FluxLibrary::KEY]
-            ?? self::COMPONENTS[FluxLibrary::KEY];
-    }
-
-    /**
-     * Bring the card component on a run that will not otherwise have one.
-     *
-     * Flux's is in the free edition, so a Flux project already has it. Sheaf's
-     * arrives one component at a time, and the migration only installs the ones
-     * the kit's own views need — a card is not among them, because the kit builds
-     * its cards out of divs. So the task that names it is the task that has to
-     * bring it, the same way the settings icons bring their own artwork.
-     *
-     * Required, for the same reason the package install is: the view this plan
-     * writes points at the component, and a login page wrapped in a tag nothing
-     * resolves renders no page at all.
-     */
-    private function bringCard(Plan $plan, Project $project): void
-    {
-        if (! $project->targets(SheafLibrary::KEY)
-            || SheafLibrary::hasComponent($project, self::SHEAF_CARD)) {
-            return;
-        }
-
-        $command = ['php', 'artisan', 'sheaf:install', self::SHEAF_CARD, '--no-interaction'];
-
-        // A folder with the file missing. Sheaf asks what to do about a component
-        // that already exists and cannot answer its own question without a
-        // terminal, and --force is the only flag that skips it.
-        if ($project->exists(SheafLibrary::COMPONENT_DIRECTORY.'/'.self::SHEAF_CARD)) {
-            $command[] = '--force';
-        }
-
-        $plan->add(Stage::Dependencies, new RunProcess(
-            $command,
-            sprintf('Installing Sheaf\'s "%s"', self::SHEAF_CARD),
-            required: true,
-        ));
+        $plan->add(Stage::Reconcile, new OfferDeveloperLogins($links));
     }
 
     /**
