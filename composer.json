@@ -71,26 +71,6 @@
       "Composer\\Config::disableProcessTimeout",
       "@php bin/install-starter-kits.php"
     ],
-    "icons:run": [
-      "@php bin/download-icons.php"
-    ],
-    "icons:check": [
-      "@php bin/download-icons.php --check"
-    ],
-    "flux:run": [
-      "@php bin/scan-flux-internals.php"
-    ],
-    "flux:check": [
-      "@php bin/scan-flux-internals.php --check"
-    ],
-    "refit:check": [
-      "@php bin/check-resources.php"
-    ],
-    "refit:refresh": [
-      "Composer\\Config::disableProcessTimeout",
-      "@icons:run",
-      "@starter-kits"
-    ],
     "lint": [
       "vendor/bin/pint --parallel"
     ],

@@ -9,9 +9,7 @@ use Illuminate\Console\Command;
 use JsonException;
 use Onelegdev\Refit\Contracts\Action;
 use Onelegdev\Refit\Contracts\Asks;
-use Onelegdev\Refit\Contracts\Library;
 use Onelegdev\Refit\Contracts\Task;
-use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Layouts\LayoutChoice;
 use Onelegdev\Refit\Libraries\Flux\Pro;
 use Onelegdev\Refit\Libraries\FluxLibrary;
@@ -80,18 +78,12 @@ class RefitCommand extends Command
         $pro = $this->askPro($project, $answers);
 
         if ($pro instanceof Pro) {
-            // Attached before the icon and task questions, because it changes
+            // Attached before the task questions, because it changes
             // what the project is rather than what is done to it: the cleanup
             // task that drops the Flux Pro `@source` line is only worth offering
             // to a project staying on the free tier.
             $project = $project->upgrading(FluxLibrary::KEY);
         }
-
-        $strategy = $this->askIcons($target, $answers);
-
-        // Attached before the tasks are asked anything, so a task's own
-        // questions can be written against the icon set the run is heading for.
-        $project = $project->withIcons($strategy);
 
         $layouts = $this->askLayouts($project, $answers);
 
@@ -106,7 +98,7 @@ class RefitCommand extends Command
         $tasks = $this->askTasks($refit, $project, $answers);
 
         $report = new Report;
-        $plan = $this->build($project, $target, $strategy, $tasks, $pro, $report);
+        $plan = $this->build($project, $tasks, $pro, $report);
 
         if ($plan->isEmpty()) {
             $this->components->info('Nothing to do — the choices you made leave the project as it is.');
@@ -289,44 +281,6 @@ class RefitCommand extends Command
     }
 
     /**
-     * @param  array<string, mixed>|null  $answers
-     */
-    private function askIcons(Library $target, ?array $answers): IconStrategy
-    {
-        $strategies = $target->iconStrategies();
-        $default = $strategies[0] ?? IconStrategy::Keep;
-
-        if ($answers !== null) {
-            $given = $answers['icons'] ?? $default->value;
-            $chosen = IconStrategy::tryFrom(is_string($given) ? $given : '');
-
-            return $chosen !== null && in_array($chosen, $strategies, true) ? $chosen : $default;
-        }
-
-        if (count($strategies) < 2) {
-            return $default;
-        }
-
-        $options = [];
-        $hints = [];
-
-        foreach ($strategies as $case) {
-            $options[$case->value] = $case->label();
-            $hints[$case->value] = $case->hint();
-        }
-
-        $choice = select(
-            label: 'The kit ships Heroicons with a few Lucide icons vendored in. What would you like?',
-            options: $options,
-            default: $default->value,
-            hint: 'Only the sets Flux can resolve are listed.',
-            info: fn (int|string|null $key): string => is_string($key) ? ($hints[$key] ?? '') : '',
-        );
-
-        return IconStrategy::from($choice);
-    }
-
-    /**
      * Which of the layouts the kit ships the application should render.
      *
      * Asked here rather than offered as a task, for the reason `askPro()` gives:
@@ -420,15 +374,14 @@ class RefitCommand extends Command
      * Put a chosen task's own questions to the user, and hand it the answers.
      *
      * Only the tasks the user picked are asked, so nobody answers a question for
-     * work that is not going to happen, and the project is settled by now — the
-     * icon set is chosen, so a question can be narrowed
-     * to the project the task is about to rewrite.
+     * work that is not going to happen, and the project is settled by now, so a
+     * question can be narrowed to the project the task is about to rewrite.
      *
      * The task is named above its questions, so a run of them never leaves you
      * wondering which task you are answering for. {@see asking()}
      *
      * A task answers its own questions out of `--answers` under a key of its
-     * own, beside `icons` and `tasks`, so one payload drives the whole
+     * own, beside `tasks`, so one payload drives the whole
      * run. An answer that is missing or not on offer falls back to the question's
      * default, which is also what a question with a single option is given
      * without asking. A question that takes several answers reads a list there
@@ -551,7 +504,7 @@ class RefitCommand extends Command
     /**
      * @param  list<Task>  $tasks
      */
-    private function build(Project $project, Library $target, IconStrategy $strategy, array $tasks, ?Pro $pro, Report $report): Plan
+    private function build(Project $project, array $tasks, ?Pro $pro, Report $report): Plan
     {
         $plan = new Plan;
 
@@ -564,8 +517,6 @@ class RefitCommand extends Command
         // contributed only decides where it reads in the preview — beside the
         // rest of what was asked before the task list.
         $project->layouts?->contribute($plan, $project, $report);
-
-        $target->planIcons($plan, $project, $strategy, $report);
 
         foreach ($tasks as $task) {
             $task->contribute($plan, $project, $report);

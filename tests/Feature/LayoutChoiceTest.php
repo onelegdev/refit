@@ -217,7 +217,6 @@ it('takes the layout choice out of --answers without prompting', function (): vo
     $this->artisan('refit', [
         '--force' => true,
         '--answers' => json_encode([
-            'icons' => 'keep',
             'layouts' => ['app' => 'header', 'auth' => 'split'],
             'tasks' => ['single-layout'],
         ]),
@@ -241,7 +240,6 @@ it('shows the switch in the plan without making it on a dry run', function (): v
         '--force' => true,
         '--dry-run' => true,
         '--answers' => json_encode([
-            'icons' => 'keep',
             'layouts' => ['app' => 'header', 'auth' => 'split'],
             'tasks' => ['single-layout'],
         ]),
@@ -260,7 +258,7 @@ it('keeps the layout the kit renders when --answers says nothing about layouts',
 
     $this->artisan('refit', [
         '--force' => true,
-        '--answers' => json_encode(['icons' => 'keep', 'tasks' => ['single-layout']]),
+        '--answers' => json_encode(['tasks' => ['single-layout']]),
     ])->assertSuccessful();
 
     expect(is_file($root.'/resources/views/layouts/app/sidebar.blade.php'))->toBeTrue()
@@ -272,7 +270,6 @@ it('asks which layouts to use before it asks about the tasks', function (): void
 
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'header')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'card')
         ->expectsQuestion('Which tasks would you like to run?', [])

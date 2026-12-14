@@ -5,14 +5,7 @@ declare(strict_types=1);
 namespace Onelegdev\Refit\Libraries;
 
 use Onelegdev\Refit\Contracts\Library;
-use Onelegdev\Refit\Icons\IconScanner;
-use Onelegdev\Refit\Icons\IconStrategy;
-use Onelegdev\Refit\Libraries\Flux\IconPlanner;
-use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
-use Onelegdev\Refit\Plan\Plan;
-use Onelegdev\Refit\Plan\Report;
 use Onelegdev\Refit\Project\LibraryInstall;
-use Onelegdev\Refit\Project\Project;
 use Onelegdev\Refit\Support\Composer;
 
 /**
@@ -42,7 +35,7 @@ final class FluxLibrary implements Library
 
     public function hint(): string
     {
-        return 'Changes no components. The icon question still applies.';
+        return 'Changes no components.';
     }
 
     public function vocabulary(): Vocabulary
@@ -83,18 +76,5 @@ final class FluxLibrary implements Library
             key: self::KEY,
             pro: $composer->has(self::PRO_PACKAGE),
         );
-    }
-
-    public function iconStrategies(): array
-    {
-        return [IconStrategy::Keep, IconStrategy::Heroicons, IconStrategy::Lucide];
-    }
-
-    public function planIcons(Plan $plan, Project $project, IconStrategy $strategy, Report $report): void
-    {
-        $vocabulary = $this->vocabulary();
-
-        (new IconPlanner($vocabulary, new IconScanner($vocabulary), new OverrideGenerator))
-            ->contribute($plan, $project, $strategy, $report);
     }
 }

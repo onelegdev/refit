@@ -166,11 +166,6 @@ final class GuardSignedInChrome extends BladeSweep
     /**
      * What each way in says, as the kit's own welcome page says it.
      *
-     * Named rather than written where they are used, because the sweep has to
-     * answer for them before it has written anything: {@see labels()} is read
-     * by the contributor that brings artwork for buttons nobody has written
-     * yet.
-     *
      * @var array<string, string>
      */
     private const array LABELS = [
@@ -202,48 +197,6 @@ final class GuardSignedInChrome extends BladeSweep
     public function describe(): string
     {
         return sprintf('guard  the %s layout chrome that needs a signed-in user', $this->family);
-    }
-
-    /**
-     * The icons the ways in will wear, for a plan that has to bring the artwork
-     * for one of them.
-     *
-     * Public for the same reason {@see regions()} is: the task that built this
-     * sweep has to answer a question about what it is going to write before a
-     * line of it has been written.
-     *
-     * @return list<string>
-     */
-    public function icons(): array
-    {
-        return array_values($this->icons);
-    }
-
-    /**
-     * The labels this sweep will write with nothing but words on them.
-     *
-     * Public for the same reason {@see icons()} is, and asked by a different
-     * contributor: the sweep that puts an icon on a labelled button reads the
-     * tree as it stands when the plan is built, and these buttons are not in it
-     * yet. A label they are told is coming is a label they can bring artwork
-     * for, which on a Lucide run is the difference between the icon the project
-     * is heading for and the one it has just left.
-     *
-     * Empty where there is nothing for that sweep to reach: a way in wearing
-     * its icon already has made the decision, and one with no words in it has
-     * no label to read.
-     *
-     * @return list<string>
-     */
-    public function labels(): array
-    {
-        if (! $this->labels || $this->icons !== []) {
-            return [];
-        }
-
-        return $this->registration
-            ? [self::LABELS['login'], self::LABELS['register']]
-            : [self::LABELS['login']];
     }
 
     /**
@@ -711,8 +664,8 @@ final class GuardSignedInChrome extends BladeSweep
      * One way in, named as the kit's own welcome page names it.
      *
      * What it shows is the task's to answer, and the icon it shows with it is
-     * spelled in whichever set the run is heading for — so the name arrives
-     * ready to write rather than being worked out here.
+     * named by the task — so the name arrives ready to write rather than being
+     * worked out here.
      *
      * A way in with nothing but an icon in it still has to say what it is, or a
      * screen reader is left reading the route: the label the icon stands in for

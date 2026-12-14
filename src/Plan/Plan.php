@@ -31,9 +31,9 @@ final class Plan
     /**
      * Does the plan already write this file?
      *
-     * Asked by a contributor that brings a file of its own: a task naming an
-     * icon the icon pass is already generating should leave that file to it,
-     * rather than putting a second line in the preview for the same work.
+     * Asked by a contributor that brings a file of its own: a file another
+     * contributor is already writing should be left to it, rather than putting
+     * a second line in the preview for the same work.
      */
     public function writes(string $path): bool
     {

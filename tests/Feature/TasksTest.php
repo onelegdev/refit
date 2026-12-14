@@ -5,8 +5,6 @@ declare(strict_types=1);
 use Onelegdev\Refit\Avatar\Uploader;
 use Onelegdev\Refit\Contracts\Library;
 use Onelegdev\Refit\Contracts\Task;
-use Onelegdev\Refit\Icons\IconStrategy;
-use Onelegdev\Refit\Libraries\Flux\OverrideGenerator;
 use Onelegdev\Refit\Libraries\FluxLibrary;
 use Onelegdev\Refit\Plan\Actions\ResolveAvatarUrl;
 use Onelegdev\Refit\Plan\Applier;
@@ -619,14 +617,14 @@ it('keeps a toast group that already chose a position', function (): void {
 });
 
 /**
- * Run the button task against a throwaway kit, with the library and the icon
- * set already settled — which is the state it is contributed in.
+ * Run the button task against a throwaway kit, with the library already
+ * settled — which is the state it is contributed in.
  *
  * @return array{Project, Report}
  */
-function runButtonIcons(string $kit, Library $target, IconStrategy $icons): array
+function runButtonIcons(string $kit, Library $target): array
 {
-    $project = (new ProjectDetector)->detect(copyFixture($kit))->targeting($target)->withIcons($icons);
+    $project = (new ProjectDetector)->detect(copyFixture($kit))->targeting($target);
     $plan = new Plan;
     $report = new Report;
 
@@ -651,7 +649,7 @@ function viewsWith(Project $project, string $needle): array
 }
 
 it('gives the buttons the kit left bare the icon their label asks for', function (string $kit): void {
-    [$project] = runButtonIcons($kit, new FluxLibrary, IconStrategy::Keep);
+    [$project] = runButtonIcons($kit, new FluxLibrary);
 
     // The save button is written the same way in all five variations, and the
     // account deletion is the one every kit puts behind a danger button.
@@ -660,7 +658,7 @@ it('gives the buttons the kit left bare the icon their label asks for', function
 })->with(starterKits());
 
 it('reads a label the kit wrote on a line of its own', function (): void {
-    [$project] = runButtonIcons('livewire', new FluxLibrary, IconStrategy::Keep);
+    [$project] = runButtonIcons('livewire', new FluxLibrary);
 
     expect($project->get('resources/views/pages/auth/reset-password.blade.php'))
         ->toContain('<flux:button icon="key" type="submit" variant="primary"')
@@ -670,7 +668,7 @@ it('reads a label the kit wrote on a line of its own', function (): void {
 });
 
 it('leaves the buttons the kit had already chosen an icon for alone', function (): void {
-    [$project] = runButtonIcons('livewire-teams', new FluxLibrary, IconStrategy::Keep);
+    [$project] = runButtonIcons('livewire-teams', new FluxLibrary);
     $edit = $project->get('resources/views/pages/teams/⚡edit.blade.php');
 
     expect($edit)->toContain('<flux:button variant="primary" icon="user-plus" data-test="invite-member-button">')
@@ -680,50 +678,14 @@ it('leaves the buttons the kit had already chosen an icon for alone', function (
 it('says which labels it had no icon for', function (): void {
     // "Keep invitation" is the button for declining to cancel an invitation, and
     // there is no icon for that which is not the one for cancelling it.
-    [, $report] = runButtonIcons('livewire-teams', new FluxLibrary, IconStrategy::Keep);
+    [, $report] = runButtonIcons('livewire-teams', new FluxLibrary);
 
     expect($report->notes())->toHaveCount(1)
         ->and($report->notes()[0])->toContain('"Keep invitation"');
 });
 
-it('spells the icons in the set the run is heading for', function (): void {
-    [$project] = runButtonIcons('livewire', new FluxLibrary, IconStrategy::Lucide);
-
-    expect($project->get('resources/views/pages/auth/reset-password.blade.php'))
-        ->toContain('<flux:button icon="key-round" type="submit" variant="primary"')
-        ->and(viewsWith($project, 'icon="x"'))->not->toBeEmpty();
-});
-
-it('brings the artwork for the Lucide icons the buttons are the first to name', function (): void {
-    // The kit has no `x-mark` anywhere, so the icon pass never generates Lucide's
-    // `x` — and a name with no override behind it is drawn by Flux's own
-    // Heroicons. The task that names it brings its drawing. `key` the kit does
-    // have, so that override is the icon pass's to write.
-    $project = detectFixture('livewire')->targeting(new FluxLibrary)->withIcons(IconStrategy::Lucide);
-    $plan = new Plan;
-    $report = new Report;
-
-    (new FluxLibrary)->planIcons($plan, $project, IconStrategy::Lucide, $report);
-    (new IconButtons)->contribute($plan, $project, $report);
-
-    $lines = $plan->describe();
-
-    expect($lines)->toContain('  write  resources/views/flux/icon/x.blade.php (Lucide "x", for a button icon)')
-        ->and(array_filter($lines, fn (string $line): bool => str_contains($line, 'flux/icon/key-round.blade.php')))
-        ->toHaveCount(1);
-});
-
-it('brings no artwork where the icon set needs none', function (): void {
-    $project = detectFixture('livewire')->targeting(new FluxLibrary)->withIcons(IconStrategy::Heroicons);
-    $plan = new Plan;
-
-    (new IconButtons)->contribute($plan, $project, new Report);
-
-    expect(array_keys($plan->grouped()))->toBe(['Reconcile']);
-});
-
 it('has nothing left to do once the buttons have icons', function (): void {
-    [$project] = runButtonIcons('livewire', new FluxLibrary, IconStrategy::Keep);
+    [$project] = runButtonIcons('livewire', new FluxLibrary);
 
     expect((new IconButtons)->appliesTo($project))->toBeFalse();
 });
@@ -743,14 +705,14 @@ it('takes a table of its own, spelled however the caller spells it', function ()
 });
 
 /**
- * Run the settings task against a throwaway kit, with the library and the icon
- * set already settled — which is the state it is contributed in.
+ * Run the settings task against a throwaway kit, with the library already
+ * settled — which is the state it is contributed in.
  *
  * @return array{Project, Report}
  */
-function runSettingsIcons(string $kit, Library $target, IconStrategy $icons): array
+function runSettingsIcons(string $kit, Library $target): array
 {
-    $project = (new ProjectDetector)->detect(copyFixture($kit))->targeting($target)->withIcons($icons);
+    $project = (new ProjectDetector)->detect(copyFixture($kit))->targeting($target);
     $plan = new Plan;
     $report = new Report;
 
@@ -776,7 +738,7 @@ function settingsLayout(Project $project): string
 }
 
 it('puts an icon on every row of the settings menu', function (string $kit): void {
-    [$project] = runSettingsIcons($kit, new FluxLibrary, IconStrategy::Keep);
+    [$project] = runSettingsIcons($kit, new FluxLibrary);
 
     expect(settingsLayout($project))
         ->toContain('<flux:navlist.item icon="user" :href="route(\'profile.edit\')"')
@@ -784,7 +746,7 @@ it('puts an icon on every row of the settings menu', function (string $kit): voi
 })->with(starterKits());
 
 it('puts the team and security rows behind their own icons where the kit has them', function (): void {
-    [$project] = runSettingsIcons('livewire-teams', new FluxLibrary, IconStrategy::Keep);
+    [$project] = runSettingsIcons('livewire-teams', new FluxLibrary);
 
     expect(settingsLayout($project))
         ->toContain('<flux:navlist.item icon="shield-check" :href="route(\'security.edit\')"')
@@ -792,7 +754,7 @@ it('puts the team and security rows behind their own icons where the kit has the
 });
 
 it('opens the settings layout\'s heading to an icon the page names', function (): void {
-    [$project] = runSettingsIcons('livewire', new FluxLibrary, IconStrategy::Keep);
+    [$project] = runSettingsIcons('livewire', new FluxLibrary);
 
     expect(settingsLayout($project))
         ->toContain('<flux:heading class="flex items-center gap-2">')
@@ -805,7 +767,7 @@ it('opens the settings layout\'s heading to an icon the page names', function ()
 });
 
 it('names the icon at every page that calls the layout', function (string $kit): void {
-    [$project] = runSettingsIcons($kit, new FluxLibrary, IconStrategy::Keep);
+    [$project] = runSettingsIcons($kit, new FluxLibrary);
 
     // The password form's own heading, rather than the word on its menu row.
     expect(viewsWith($project, 'settings.layout icon="key" :heading="__(\'Update password\')"'))->not->toBeEmpty()
@@ -813,7 +775,7 @@ it('names the icon at every page that calls the layout', function (string $kit):
 })->with(['livewire', 'livewire-class-components', 'livewire-teams']);
 
 it('puts an icon on the sections further down the security page', function (string $kit): void {
-    [$project] = runSettingsIcons($kit, new FluxLibrary, IconStrategy::Keep);
+    [$project] = runSettingsIcons($kit, new FluxLibrary);
 
     expect(viewsWith($project, '<flux:icon name="lock-closed" class="size-4" />'))->not->toBeEmpty()
         ->and(viewsWith($project, '<flux:icon name="finger-print" class="size-4" />'))->not->toBeEmpty()
@@ -822,7 +784,7 @@ it('puts an icon on the sections further down the security page', function (stri
 })->with(['livewire', 'livewire-class-components', 'livewire-teams']);
 
 it('leaves the headings a settings page writes outside the layout alone', function (): void {
-    [$project] = runSettingsIcons('livewire-teams', new FluxLibrary, IconStrategy::Keep);
+    [$project] = runSettingsIcons('livewire-teams', new FluxLibrary);
 
     // The screen-reader heading above the slot says the same word as the menu
     // row, and the modal titles below it say the same words as the sections.
@@ -840,7 +802,7 @@ it('leaves a row that already chose an icon alone', function (): void {
         (string) file_get_contents($layout),
     ));
 
-    $project = (new ProjectDetector)->detect($root)->targeting(new FluxLibrary)->withIcons(IconStrategy::Keep);
+    $project = (new ProjectDetector)->detect($root)->targeting(new FluxLibrary);
     $plan = new Plan;
     $report = new Report;
 
@@ -862,7 +824,7 @@ it('says which settings sections it had no icon for', function (): void {
         (string) file_get_contents($layout),
     ));
 
-    $project = (new ProjectDetector)->detect($root)->targeting(new FluxLibrary)->withIcons(IconStrategy::Keep);
+    $project = (new ProjectDetector)->detect($root)->targeting(new FluxLibrary);
     $plan = new Plan;
     $report = new Report;
 
@@ -873,46 +835,12 @@ it('says which settings sections it had no icon for', function (): void {
         ->and($report->notes()[0])->toContain('"Billing"');
 });
 
-it('spells the settings icons in the set the run is heading for', function (): void {
-    [$project] = runSettingsIcons('livewire', new FluxLibrary, IconStrategy::Lucide);
-
-    expect(settingsLayout($project))
-        ->toContain('icon="swatch-book"')
-        ->toContain('icon="user"')
-        ->and(viewsWith($project, 'icon="key-round"'))->not->toBeEmpty();
-});
-
-it('brings the artwork for the Lucide icons the settings sections are the first to name', function (): void {
-    // `users` the kit already draws, so that override is the icon pass's to
-    // write; the person, the shield and the swatches are refit's.
-    $project = detectFixture('livewire-teams')->targeting(new FluxLibrary)->withIcons(IconStrategy::Lucide);
-    $plan = new Plan;
-    $report = new Report;
-
-    (new FluxLibrary)->planIcons($plan, $project, IconStrategy::Lucide, $report);
-    (new IconSettings)->contribute($plan, $project, $report);
-
-    $lines = $plan->describe();
-
-    expect($lines)->toContain('  write  resources/views/flux/icon/shield-check.blade.php (Lucide "shield-check", for a settings icon)')
-        ->toContain('  write  resources/views/flux/icon/swatch-book.blade.php (Lucide "swatch-book", for a settings icon)')
-        ->and(array_filter($lines, fn (string $line): bool => str_contains($line, 'flux/icon/users.blade.php')))
-        ->toHaveCount(1)
-        // The padlock and the fingerprint the security page's own sections want
-        // are names the kit already draws, so those two stay the icon pass's.
-        ->and(array_filter($lines, fn (string $line): bool => str_contains($line, 'flux/icon/lock.blade.php')))
-        ->toHaveCount(1)
-        ->and(array_filter($lines, fn (string $line): bool => str_contains($line, 'flux/icon/fingerprint-pattern.blade.php')))
-        ->toHaveCount(1);
-});
-
 it('lands on the settings layout wherever the rest of the run has moved it', function (): void {
     $root = useKit('livewire-teams');
 
     $this->artisan('refit', [
         '--force' => true,
         '--answers' => json_encode([
-            'icons' => 'lucide',
             'tasks' => ['components-out-of-pages', 'icon-settings'],
         ]),
     ])->assertSuccessful();
@@ -922,17 +850,13 @@ it('lands on the settings layout wherever the rest of the run has moved it', fun
     // The layout is out of the pages folder and the pages call it by its new
     // name, so the sweep had to find both after the move.
     expect($project->get('resources/views/components/settings/layout.blade.php'))
-        ->toContain('<flux:navlist.item icon="swatch-book"')
+        ->toContain('<flux:navlist.item icon="swatch"')
         ->toContain('<flux:icon :name="$icon"')
-        ->and(viewsWith($project, '<x-settings.layout icon="user"'))->not->toBeEmpty()
-        // And the artwork for the names refit was the first to write.
-        ->and($project->exists('resources/views/flux/icon/user.blade.php'))->toBeTrue()
-        ->and($project->exists('resources/views/flux/icon/shield-check.blade.php'))->toBeTrue()
-        ->and($project->exists('resources/views/flux/icon/swatch-book.blade.php'))->toBeTrue();
+        ->and(viewsWith($project, '<x-settings.layout icon="user"'))->not->toBeEmpty();
 });
 
 it('has nothing left to do once the settings sections have icons', function (): void {
-    [$project] = runSettingsIcons('livewire', new FluxLibrary, IconStrategy::Keep);
+    [$project] = runSettingsIcons('livewire', new FluxLibrary);
 
     expect((new IconSettings)->appliesTo($project))->toBeFalse();
 });
@@ -1126,35 +1050,24 @@ it('has nothing left to guard once the shell renders for a guest', function (): 
 });
 
 /**
- * Open the layouts of a project that has already answered the library and the
- * icon question, which is the project the command hands a task.
+ * Open the layouts of a project with its library settled, which is the project
+ * the command hands a task.
  */
 function runGuests(
     string $kit,
     Library $target,
-    IconStrategy $icons,
     string $show = 'text',
-    ?OverrideGenerator $generator = null,
 ): Project {
-    $project = (new ProjectDetector)->detect(copyFixture($kit))->targeting($target)->withIcons($icons);
+    $project = (new ProjectDetector)->detect(copyFixture($kit))->targeting($target);
     $plan = new Plan;
     $report = new Report;
-    $task = new OpenLayoutsToGuests('app', 'text', $generator ?? new OverrideGenerator);
+    $task = new OpenLayoutsToGuests('app', 'text');
 
     $task->answered(new Answers(['show' => $show]))->contribute($plan, $project, $report);
 
     (new Applier)->apply($plan, $project, $report);
 
     return $project;
-}
-
-/**
- * An artwork bundle with nothing in it, standing in for an icon refit cannot
- * draw — which is the one thing that leaves a run with no icon to offer.
- */
-function emptyBundle(): OverrideGenerator
-{
-    return new OverrideGenerator(iconDirectory: sys_get_temp_dir().'/refit-no-icons');
 }
 
 /**
@@ -1173,7 +1086,7 @@ it('asks whether the way in is words or a drawing, and nothing else', function (
     // Whether the words get an icon beside them is every button's question
     // rather than these two's, so it is the button sweep that answers it.
     $questions = (new OpenLayoutsToGuests)->questions(
-        detectFixture('livewire')->targeting(new FluxLibrary)->withIcons(IconStrategy::Keep),
+        detectFixture('livewire')->targeting(new FluxLibrary),
     );
 
     expect($questions)->toHaveCount(1)
@@ -1187,67 +1100,16 @@ it('names the buttons the prompt is about, and only the ones the kit has', funct
     // The prompt names the buttons rather than the task asking about them, and
     // the WorkOS kits hand registration to AuthKit — so there is one to name.
     $questions = (new OpenLayoutsToGuests)->questions(
-        detectFixture('livewire-workos')->targeting(new FluxLibrary)->withIcons(IconStrategy::Keep),
+        detectFixture('livewire-workos')->targeting(new FluxLibrary),
     );
 
     expect($questions[0]->label)->toBe('What should the log in button a guest gets show?');
 });
 
-it('asks nothing where it has no icon it could draw', function (): void {
-    // The one thing that leaves a run with nothing to offer: a Lucide name refit
-    // bundles no artwork for. Flux would resolve it against its own Heroicons
-    // and leave one icon from the set the project is leaving in the new one.
-    $questions = (new OpenLayoutsToGuests('app', 'text', emptyBundle()))->questions(
-        detectFixture('livewire')->targeting(new FluxLibrary)->withIcons(IconStrategy::Lucide),
-    );
-
-    expect($questions)->toBe([]);
-});
-
-it('leaves the way in made of words where it has no icon it could draw', function (): void {
-    $project = runGuests('livewire', new FluxLibrary, IconStrategy::Lucide, 'icon', emptyBundle());
-
-    expect(waysIn($project))->not->toBeEmpty()
-        ->each(fn ($tag) => $tag->not->toContain('icon='));
-});
-
-it('brings the artwork for the Lucide icon only it names', function (): void {
-    // `log-in` is in the kit nowhere, so the icon pass never generates an
-    // override for it — and a name with no override behind it is drawn by Flux's
-    // own Heroicons. The task that names it brings its drawing.
-    $project = runGuests('livewire', new FluxLibrary, IconStrategy::Lucide, 'icon');
-
-    expect($project->get('resources/views/layouts/app/sidebar.blade.php'))
-        ->toContain('<flux:button :href="route(\'login\')" icon="log-in" :aria-label="__(\'Log in\')" variant="subtle" class="flex-1" />')
-        ->toContain('<flux:button :href="route(\'register\')" icon="user-plus" :aria-label="__(\'Register\')" variant="primary" class="flex-1" />')
-        ->and($project->get('resources/views/flux/icon/log-in.blade.php'))
-        ->toContain('Credit: Lucide')
-        ->and($project->exists('resources/views/flux/icon/user-plus.blade.php'))->toBeTrue();
-});
-
-it('leaves an override the icon pass is already writing to the icon pass', function (): void {
-    // `user-plus` is in the teams kits, so the Lucide pass generates its override
-    // already. The same file planned twice is a preview line promising work
-    // nobody needs.
-    $project = detectFixture('livewire-teams')->targeting(new FluxLibrary)->withIcons(IconStrategy::Lucide);
-    $plan = new Plan;
-    $report = new Report;
-
-    (new FluxLibrary)->planIcons($plan, $project, IconStrategy::Lucide, $report);
-    (new OpenLayoutsToGuests('app', 'icon'))->contribute($plan, $project, $report);
-
-    $lines = $plan->describe();
-
-    expect(array_filter($lines, fn (string $line): bool => str_contains($line, 'flux/icon/user-plus.blade.php')))
-        ->toHaveCount(1)
-        ->and($lines)
-        ->toContain('  write  resources/views/flux/icon/log-in.blade.php (Lucide "log-in", for the way in a guest gets)');
-});
-
 it('writes the way in with nothing but words when that is the answer', function (): void {
     // Which is the answer nobody has to give: the icon on it, if it gets one, is
     // the button sweep's to write.
-    $project = runGuests('livewire', new FluxLibrary, IconStrategy::Heroicons, 'text');
+    $project = runGuests('livewire', new FluxLibrary, 'text');
 
     expect($project->get('resources/views/layouts/app/sidebar.blade.php'))
         ->toContain('<flux:button :href="route(\'login\')" variant="subtle" class="flex-1">{{ __(\'Log in\') }}</flux:button>')
@@ -1256,39 +1118,26 @@ it('writes the way in with nothing but words when that is the answer', function 
 
 it('leaves the icon on a way in made of words to the button sweep', function (): void {
     // The guard writes the way in bare and the sweep reads it the way it reads
-    // every other button — which is also what brings the artwork for a Lucide
-    // name no file in the tree holds yet.
+    // every other button.
     $root = useKit('livewire');
 
     $this->artisan('refit', [
         '--force' => true,
         '--answers' => json_encode([
-            'icons' => 'lucide',
             'tasks' => ['guests-in-app-layouts', 'icon-buttons'],
         ]),
     ])->assertSuccessful();
 
     expect(file_get_contents($root.'/resources/views/layouts/app/sidebar.blade.php'))
-        ->toContain('<flux:button icon="log-in" :href="route(\'login\')" variant="subtle" class="flex-1">{{ __(\'Log in\') }}</flux:button>')
+        ->toContain('<flux:button icon="arrow-right-end-on-rectangle" :href="route(\'login\')" variant="subtle" class="flex-1">{{ __(\'Log in\') }}</flux:button>')
         ->toContain('<flux:button icon="user-plus" :href="route(\'register\')" variant="primary" class="flex-1">{{ __(\'Register\') }}</flux:button>')
-        ->and(is_file($root.'/resources/views/flux/icon/log-in.blade.php'))->toBeTrue();
-});
-
-it('brings no artwork for a way in no sweep is going to put an icon on', function (): void {
-    // The guest task alone leaves the words bare, so a drawing for the icon the
-    // sweep would have written is a file nothing in the project draws from.
-    $project = detectFixture('livewire')->targeting(new FluxLibrary)->withIcons(IconStrategy::Lucide);
-    $plan = new Plan;
-
-    (new OpenLayoutsToGuests)->contribute($plan, $project, new Report);
-
-    expect($plan->writes('resources/views/flux/icon/log-in.blade.php'))->toBeFalse();
+        ->and(is_file($root.'/resources/views/flux/icon/log-in.blade.php'))->toBeFalse();
 });
 
 it('leaves an icon on its own saying what it stands for', function (): void {
     // A button with nothing in it reads as its own route to a screen reader, so
     // the label the icon replaced becomes the aria-label.
-    $project = runGuests('livewire', new FluxLibrary, IconStrategy::Heroicons, 'icon');
+    $project = runGuests('livewire', new FluxLibrary, 'icon');
 
     expect($project->get('resources/views/layouts/app/sidebar.blade.php'))
         ->toContain('<flux:button :href="route(\'login\')" icon="arrow-right-end-on-rectangle" :aria-label="__(\'Log in\')" variant="subtle" class="flex-1" />')
@@ -1322,20 +1171,6 @@ it('deletes the non-icon Flux overrides and keeps the icons', function (string $
         ->and($project->exists('resources/views/flux/icon/layout-grid.blade.php'))->toBeTrue()
         ->and($report->warnings())->toBe([]);
 })->with(starterKits());
-
-it('removes the whole Flux override directory once the icons have gone too', function (): void {
-    $root = copyFixture('livewire');
-    $project = (new ProjectDetector)->detect($root)->targeting(new FluxLibrary);
-    $plan = new Plan;
-    $report = new Report;
-
-    app(FluxLibrary::class)->planIcons($plan, $project, IconStrategy::Heroicons, $report);
-    (new RemoveFluxOverrides)->contribute($plan, $project, $report);
-    (new Applier)->apply($plan, $project, $report);
-
-    expect($project->exists('resources/views/flux'))->toBeFalse()
-        ->and($report->warnings())->toBe([]);
-});
 
 it('does not offer the override cleanup once only icons are left', function (): void {
     [$project] = runTask(new RemoveFluxOverrides, 'livewire');
@@ -1511,7 +1346,6 @@ it('asks which developer logins to offer, and writes the ones picked', function 
 
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['login-links'])
@@ -1559,26 +1393,23 @@ it('falls back to the one account the kit seeds when --answers names none it kno
 
 /**
  * Run the dark mode switch over a copied fixture, as a project heading for one
- * library and one icon set.
+ * library.
  *
  * @return array{Project, Plan, Report}
  */
 function runSwitch(
     string $kit = 'livewire',
     ?Library $target = null,
-    ?IconStrategy $icons = null,
     ?Report $report = null,
-    ?OverrideGenerator $generator = null,
     string $settings = DarkModeSwitch::KEEP,
 ): array {
     $project = (new ProjectDetector)->detect(copyFixture($kit))
-        ->targeting($target ?? new FluxLibrary)
-        ->withIcons($icons ?? IconStrategy::Keep);
+        ->targeting($target ?? new FluxLibrary);
 
     $plan = new Plan;
     $report ??= new Report;
 
-    (new DarkModeSwitch(generator: $generator ?? new OverrideGenerator))
+    (new DarkModeSwitch)
         ->answered(new Answers(['settings' => $settings]))
         ->contribute($plan, $project, $report);
 
@@ -1649,48 +1480,6 @@ it('binds the switch to Flux\'s appearance runtime', function (): void {
         ->toContain('<flux:radio value="system" icon="computer-desktop"');
 });
 
-it('spells the switch icons in the set the run is heading for', function (): void {
-    [$lucide] = runSwitch(icons: IconStrategy::Lucide);
-
-    expect($lucide->get(DarkModeSwitch::WHERE))
-        ->toContain('<flux:icon.monitor class="size-5" />')
-        ->not->toContain('computer-desktop')
-        // And the artwork to draw them with, which is what a Flux project reads
-        // a Lucide name out of.
-        ->and($lucide->get('resources/views/flux/icon/monitor.blade.php'))->toContain('Credit: Lucide');
-});
-
-it('leaves the switch\'s overrides to the icon pass where it is already writing them', function (): void {
-    // All three appearances are named by the kit's own settings page, so on a
-    // stock kit the Lucide pass is already generating every override this task
-    // would have brought. The same file planned twice is a preview line
-    // promising work nobody needs.
-    $project = detectFixture('livewire')->targeting(new FluxLibrary)->withIcons(IconStrategy::Lucide);
-    $plan = new Plan;
-    $report = new Report;
-
-    (new FluxLibrary)->planIcons($plan, $project, IconStrategy::Lucide, $report);
-    (new DarkModeSwitch)->contribute($plan, $project, $report);
-
-    $lines = $plan->describe();
-
-    expect(array_filter($lines, fn (string $line): bool => str_contains($line, 'flux/icon/monitor.blade.php')))
-        ->toHaveCount(1);
-});
-
-it('offers nothing where it could not draw the three appearances', function (): void {
-    $project = detectFixture('livewire')->targeting(new FluxLibrary)->withIcons(IconStrategy::Lucide);
-    $task = new DarkModeSwitch(generator: emptyBundle());
-    $plan = new Plan;
-    $report = new Report;
-
-    $task->contribute($plan, $project, $report);
-
-    expect($task->appliesTo($project))->toBeFalse()
-        ->and($plan->isEmpty())->toBeTrue()
-        ->and(implode("\n", $report->warnings()))->toContain('cannot spell all three appearances');
-});
-
 it('says so rather than writing a switch for a runtime it does not know', function (): void {
     $library = Mockery::mock(Library::class);
     $library->shouldReceive('key')->andReturn('nobody');
@@ -1721,7 +1510,6 @@ it('asks nothing about the shape, and one thing about the settings', function ()
     // the run only gets this far if no such question was ever put.
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['dark-mode-switch'])

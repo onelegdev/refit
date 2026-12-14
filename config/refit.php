@@ -46,7 +46,7 @@ return [
     | Tasks
     |--------------------------------------------------------------------------
     |
-    | The optional tasks `php artisan refit` offers once the icon set is chosen.
+    | The optional tasks `php artisan refit` offers once the layouts are chosen.
     | Each is resolved from the container, so a task may type-hint its own
     | dependencies. Add your own here, or register them from a service provider
     | with `Refit::task(new YourTask)`.
@@ -84,8 +84,8 @@ return [
     | Notes file
     |--------------------------------------------------------------------------
     |
-    | Where refit writes the run report when it has anything to flag — icons it
-    | could not translate, files it declined to touch. Set to null to keep the
+    | Where refit writes the run report when it has anything to flag — labels it
+    | had no icon for, files it declined to touch. Set to null to keep the
     | report on screen only.
     |
     */

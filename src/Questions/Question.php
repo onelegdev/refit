@@ -81,9 +81,9 @@ final class Question
     /**
      * The answer to use for whatever was passed in `--answers`.
      *
-     * An unknown value falls back to the default rather than failing the run, as
-     * an unknown icon set does: the question has already been narrowed to the
-     * answers that make sense, so there is nothing to ask again.
+     * An unknown value falls back to the default rather than failing the run:
+     * the question has already been narrowed to the answers that make sense, so
+     * there is nothing to ask again.
      */
     public function resolve(mixed $given): string
     {

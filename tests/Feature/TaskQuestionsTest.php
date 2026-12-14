@@ -18,7 +18,6 @@ it('asks a chosen task its own questions, and plans with the answer', function (
 
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['greeting'])
@@ -39,7 +38,6 @@ it('names the task whose questions it is putting', function (): void {
     // of the ticked tasks wants to know.
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['greeting'])
@@ -55,7 +53,7 @@ it('names no task on a run that puts no questions', function (): void {
 
     $this->artisan('refit', [
         '--force' => true,
-        '--answers' => json_encode(['icons' => 'keep', 'tasks' => ['greeting']]),
+        '--answers' => json_encode(['tasks' => ['greeting']]),
     ])->doesntExpectOutputToContain((new AsksHowToGreet)->label())
         ->assertSuccessful();
 });
@@ -65,7 +63,6 @@ it('asks nothing about a task the user did not pick', function (): void {
 
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', [])
@@ -80,7 +77,6 @@ it('takes a question with a single option as answered', function (): void {
     // so the run only gets this far if that question was never put.
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['greeting'])
@@ -98,7 +94,6 @@ it('reads a task\'s answers out of --answers under its own key', function (): vo
     $this->artisan('refit', [
         '--force' => true,
         '--answers' => json_encode([
-            'icons' => 'keep',
             'tasks' => ['greeting'],
             'greeting' => ['tone' => 'casual'],
         ]),
@@ -112,7 +107,7 @@ it('falls back to the default for a question --answers says nothing about', func
 
     $this->artisan('refit', [
         '--force' => true,
-        '--answers' => json_encode(['icons' => 'keep', 'tasks' => ['greeting']]),
+        '--answers' => json_encode(['tasks' => ['greeting']]),
     ])->assertSuccessful();
 
     expect(file_get_contents($root.'/'.AsksHowToGreet::WHERE))->toBe("Good day\n");
@@ -124,7 +119,6 @@ it('falls back to the default for an answer the question never offered', functio
     $this->artisan('refit', [
         '--force' => true,
         '--answers' => json_encode([
-            'icons' => 'keep',
             'tasks' => ['greeting'],
             'greeting' => ['tone' => 'shouty', 'where' => '../outside.blade.php'],
         ]),

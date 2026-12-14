@@ -154,7 +154,6 @@ it('asks whether to add Flux Pro, and asks for a licence when Composer holds non
             ->expectsQuestion('Add Flux Pro to this project?', true)
             ->expectsQuestion('Which email address is your Flux licence under?', 'dev@example.com')
             ->expectsQuestion('Your Flux Pro licence key', 'flux-licence-key')
-            ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
             ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
             ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
             ->expectsQuestion('Which tasks would you like to run?', [])
@@ -171,7 +170,6 @@ it('leaves a project alone when the answer is no', function (): void {
 
     $this->artisan('refit', ['--force' => true, '--dry-run' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['remove-flux-pro-source'])
@@ -186,7 +184,7 @@ it('takes the decision from --answers without prompting', function (): void {
     $this->artisan('refit', [
         '--force' => true,
         '--dry-run' => true,
-        '--answers' => json_encode(['flux-pro' => true, 'icons' => 'keep', 'tasks' => []]),
+        '--answers' => json_encode(['flux-pro' => true, 'tasks' => []]),
     ])
         ->expectsOutputToContain('composer require livewire/flux-pro')
         ->doesntExpectOutputToContain('--auth')
@@ -198,7 +196,6 @@ it('takes the decision from --answers without prompting', function (): void {
         '--dry-run' => true,
         '--answers' => json_encode([
             'flux-pro' => ['email' => 'dev@example.com', 'key' => 'flux-licence-key'],
-            'icons' => 'keep',
             'tasks' => [],
         ]),
     ])
@@ -210,7 +207,7 @@ it('takes the decision from --answers without prompting', function (): void {
     $this->artisan('refit', [
         '--force' => true,
         '--dry-run' => true,
-        '--answers' => json_encode(['icons' => 'keep', 'tasks' => ['remove-flux-pro-source']]),
+        '--answers' => json_encode(['tasks' => ['remove-flux-pro-source']]),
     ])
         ->doesntExpectOutputToContain('livewire/flux-pro')
         ->assertSuccessful();

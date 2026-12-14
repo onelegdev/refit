@@ -17,7 +17,7 @@ use Onelegdev\Refit\Questions\Question;
  * both answers are equally true of it. That is what this is for.
  *
  * Questions are put to the user only for the tasks they picked, and only once
- * the library and the icon set are settled, so a question can be written against
+ * Flux Pro and the layouts are settled, so a question can be written against
  * the project the task is actually going to rewrite.
  *
  * Implement it alongside {@see Task}; refit asks nothing of a task that does not:

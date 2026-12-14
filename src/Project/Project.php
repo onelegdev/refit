@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Onelegdev\Refit\Project;
 
 use Onelegdev\Refit\Contracts\Library;
-use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Layouts\LayoutChoice;
 use Onelegdev\Refit\Layouts\LayoutFamily;
 use Symfony\Component\Finder\Finder;
@@ -17,10 +16,9 @@ use Symfony\Component\Finder\Finder;
  * are resolved against the project root so the whole package can be pointed at a
  * fixture directory during tests.
  *
- * `target`, `icons` and `layouts` are the fields disk cannot answer — the
- * library the user chose to end on, what they want done about the kit's mixed
- * icon set, and which of the layouts it ships the application is to render —
- * attached by {@see targeting()}, {@see withIcons()} and {@see rendering()} once
+ * `target` and `layouts` are the fields disk cannot answer — the library the
+ * run ends on, and which of the layouts it ships the application is to render —
+ * attached by {@see targeting()} and {@see rendering()} once
  * those questions have been asked. Carrying them here rather than threading them
  * through every signature keeps the `Task` contract to the two arguments it has
  * always had.
@@ -38,7 +36,6 @@ final class Project
         public readonly array $libraries,
         public readonly bool $chiselPending,
         public readonly ?Library $target = null,
-        public readonly ?IconStrategy $icons = null,
         public readonly ?LayoutChoice $layouts = null,
     ) {}
 
@@ -81,28 +78,6 @@ final class Project
             libraries: $this->libraries,
             chiselPending: $this->chiselPending,
             target: $library,
-            icons: $this->icons,
-            layouts: $this->layouts,
-        );
-    }
-
-    /**
-     * The same project, with the chosen icon strategy attached.
-     *
-     * Separate from {@see targeting()} because the two are asked in order: the
-     * library decides what the icon question even means, so it is attached
-     * first and this lands on a project that already knows its target.
-     */
-    public function withIcons(IconStrategy $icons): self
-    {
-        return new self(
-            root: $this->root,
-            componentStyle: $this->componentStyle,
-            features: $this->features,
-            libraries: $this->libraries,
-            chiselPending: $this->chiselPending,
-            target: $this->target,
-            icons: $icons,
             layouts: $this->layouts,
         );
     }
@@ -130,7 +105,6 @@ final class Project
             ),
             chiselPending: $this->chiselPending,
             target: $this->target,
-            icons: $this->icons,
             layouts: $this->layouts,
         );
     }
@@ -138,7 +112,7 @@ final class Project
     /**
      * The same project, with the chosen layouts attached.
      *
-     * Asked after the icon set and before the tasks, so a task planning against
+     * Asked before the tasks, so a task planning against
      * the layouts can plan against the ones the run is going to leave behind.
      */
     public function rendering(LayoutChoice $layouts): self
@@ -150,7 +124,6 @@ final class Project
             libraries: $this->libraries,
             chiselPending: $this->chiselPending,
             target: $this->target,
-            icons: $this->icons,
             layouts: $layouts,
         );
     }

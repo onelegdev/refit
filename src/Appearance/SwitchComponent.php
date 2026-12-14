@@ -41,10 +41,8 @@ use RuntimeException;
  *
  * {@see ThemeRuntime} answers the bindings, so a stub is written once and comes
  * out bound to Flux's `$flux`. {@see SwitchControls} answers the components. The
- * icons are named by the task, which has already translated them into whichever
- * set the run is heading for — so a stub names an *appearance* and never an
- * icon, and a Lucide run gets `monitor` where a Heroicons one gets
- * `computer-desktop`.
+ * icons are named by the task, so a stub names an *appearance* and never an
+ * icon.
  *
  * What is left in a stub is the markup no library ships: the row a switch sits
  * in between its icons, and the spans that swap one icon for another.

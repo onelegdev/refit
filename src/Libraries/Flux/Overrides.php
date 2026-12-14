@@ -14,26 +14,14 @@ use RecursiveIteratorIterator;
  * own views.
  *
  * The kit puts four Lucide icons and a restyled navlist group in there. Refit
- * treats the two halves differently — the icons belong to the icon question, the
- * rest does not — so both readers can leave a subdirectory out.
+ * treats the two halves differently — the icons are kept, the rest is not — so
+ * the reader can leave a subdirectory out.
  */
 final class Overrides
 {
     public const string ROOT = 'resources/views/flux';
 
     public const string ICONS = 'icon';
-
-    /**
-     * Where the override for one icon name goes.
-     *
-     * Flux resolves `icon="house"` through `flux::icon.house`, and a Blade file
-     * at this path is what takes precedence over the artwork Flux ships — the
-     * mechanism the whole Lucide answer rests on.
-     */
-    public static function icon(string $name): string
-    {
-        return self::ROOT.'/'.self::ICONS.'/'.$name.'.blade.php';
-    }
 
     /**
      * Every file under the root, as sorted project-relative paths.

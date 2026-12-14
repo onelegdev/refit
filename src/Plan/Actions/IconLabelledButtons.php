@@ -25,8 +25,7 @@ use Onelegdev\Refit\Project\Project;
  * The label is the whole input. A button saying "Delete account" wants the
  * trash, one saying "Log out" wants the arrow leaving the rectangle, and no part
  * of that is a judgement about the project — which is why the table of labels
- * lives in the task and this only reads markup. What arrives here is already
- * spelled in whichever icon set the run is heading for.
+ * lives in the task and this only reads markup.
  *
  * Only contents refit can read as a label count. A single `{{ __('…') }}` or a
  * line of plain text is a label; anything with markup, a variable or a second
@@ -101,9 +100,7 @@ final class IconLabelledButtons extends BladeSweep
     /**
      * The icon names this sweep would write into one file, without writing them.
      *
-     * What the task asks to decide whether it is worth offering at all, and —
-     * on a Lucide run, where Flux draws an icon from a file rather than from a
-     * set — which artwork it has to bring with it.
+     * What the task asks to decide whether it is worth offering at all.
      *
      * @return list<string>
      */

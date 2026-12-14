@@ -3,23 +3,14 @@
 declare(strict_types=1);
 
 use Onelegdev\Refit\Blade\TagParser;
-use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Project\ProjectDetector;
 use Onelegdev\Refit\Refit;
 
-it('keeps every library and icon hint short enough to survive the prompt box', function (): void {
-    // Both are select() prompts, whose info line is truncated to the box width.
-    // The box is as wide as the longest label or the prompt's own title, so the
-    // floor is Prompts' minimum width of 60 and the budget is 59 characters.
-    // Over that and the hint is cut off mid-word - which is exactly what the
-    // old `label — hint` option lines did to all six of these.
-    $hints = array_merge(
-        app(Refit::class)->libraryHints(),
-        array_combine(
-            array_map(fn (IconStrategy $case): string => $case->value, IconStrategy::cases()),
-            array_map(fn (IconStrategy $case): string => $case->hint(), IconStrategy::cases()),
-        ),
-    );
+it('keeps every library hint short enough to survive the prompt box', function (): void {
+    // A select() prompt's info line is truncated to the box width. The box is
+    // as wide as the longest label or the prompt's own title, so the floor is
+    // Prompts' minimum width of 60 and the budget is 59 characters.
+    $hints = app(Refit::class)->libraryHints();
 
     expect(array_keys(array_filter($hints, fn (string $hint): bool => mb_strlen($hint) > 59)))->toBe([])
         ->and(array_keys(array_filter($hints, fn (string $hint): bool => $hint === '')))->toBe([]);
@@ -59,7 +50,7 @@ it('shows a plan and changes nothing on a dry run', function (): void {
     $this->artisan('refit', [
         '--force' => true,
         '--dry-run' => true,
-        '--answers' => json_encode(['icons' => 'heroicons', 'tasks' => ['remove-flux-pro-source']]),
+        '--answers' => json_encode(['tasks' => ['remove-flux-pro-source']]),
     ])
         ->expectsOutputToContain('Refit will make')
         ->expectsOutputToContain('Dry run: nothing was changed.')
@@ -74,12 +65,11 @@ it('applies the answers it is given without prompting', function (): void {
 
     $this->artisan('refit', [
         '--force' => true,
-        '--answers' => json_encode(['icons' => 'lucide', 'tasks' => ['remove-flux-pro-source', 'partials-to-components']]),
+        '--answers' => json_encode(['tasks' => ['remove-flux-pro-source', 'partials-to-components']]),
     ])->assertSuccessful();
 
     expect(file_get_contents($root.'/resources/css/app.css'))->not->toContain('flux-pro')
-        ->and(is_file($root.'/resources/views/components/head.blade.php'))->toBeTrue()
-        ->and(is_file($root.'/resources/views/flux/icon/house.blade.php'))->toBeTrue();
+        ->and(is_file($root.'/resources/views/components/head.blade.php'))->toBeTrue();
 });
 
 it('asks a chosen task its own question before planning', function (): void {
@@ -87,7 +77,6 @@ it('asks a chosen task its own question before planning', function (): void {
 
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['position-toasts'])
@@ -105,7 +94,6 @@ it('asks what a guest\'s way in should show, and plans with the answer', functio
 
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['guests-in-app-layouts'])
@@ -119,33 +107,12 @@ it('asks what a guest\'s way in should show, and plans with the answer', functio
         ->not->toContain('{{ __(\'Log in\') }}');
 });
 
-it('spells a task\'s icon in the set the run is heading for, artwork and all', function (): void {
-    $root = useKit('livewire');
-
-    $this->artisan('refit', [
-        '--force' => true,
-        '--answers' => json_encode([
-            'icons' => 'lucide',
-            'tasks' => ['guests-in-app-layouts'],
-            'guests-in-app-layouts' => ['show' => 'icon'],
-        ]),
-    ])->assertSuccessful();
-
-    // `log-in` is in the kit nowhere, so the icon pass generates no override for
-    // it and the task that names it has to bring the artwork itself — without
-    // the file Flux draws its own Heroicon there instead.
-    expect(file_get_contents($root.'/resources/views/layouts/app/sidebar.blade.php'))
-        ->toContain('icon="log-in"')
-        ->and(is_file($root.'/resources/views/flux/icon/log-in.blade.php'))->toBeTrue();
-});
-
 it('hands a task the answers --answers holds under its own key', function (): void {
     $root = useKit('livewire');
 
     $this->artisan('refit', [
         '--force' => true,
         '--answers' => json_encode([
-            'icons' => 'keep',
             'tasks' => ['position-toasts'],
             'position-toasts' => ['corner' => 'top-left'],
         ]),
@@ -164,7 +131,7 @@ it('throws the compiled views away once the run is otherwise done', function ():
     $this->artisan('refit', [
         '--force' => true,
         '--dry-run' => true,
-        '--answers' => json_encode(['icons' => 'heroicons', 'tasks' => []]),
+        '--answers' => json_encode(['tasks' => ['remove-flux-pro-source']]),
     ])
         ->expectsOutputToContain('Finish')
         ->expectsOutputToContain('run    php artisan view:clear (Clearing the compiled views)')
@@ -176,7 +143,7 @@ it('reports a plan with nothing in it rather than pretending to work', function 
 
     $this->artisan('refit', [
         '--force' => true,
-        '--answers' => json_encode(['icons' => 'keep', 'tasks' => []]),
+        '--answers' => json_encode(['tasks' => []]),
     ])
         ->expectsOutputToContain('Nothing to do')
         ->assertSuccessful();
@@ -197,7 +164,6 @@ it('deletes the published config when it is asked to remove itself', function ()
 
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['remove-flux-pro-source'])
@@ -216,7 +182,6 @@ it('leaves the published config alone when refit is staying', function (): void 
 
     $this->artisan('refit', ['--force' => true])
         ->expectsQuestion('Add Flux Pro to this project?', false)
-        ->expectsQuestion('The kit ships Heroicons with a few Lucide icons vendored in. What would you like?', 'keep')
         ->expectsQuestion('Which layout should the signed-in pages use?', 'sidebar')
         ->expectsQuestion('Which layout should the login and registration pages use?', 'simple')
         ->expectsQuestion('Which tasks would you like to run?', ['remove-flux-pro-source'])
@@ -233,7 +198,6 @@ it('leaves every view structurally intact after a full run', function (string $k
     $this->artisan('refit', [
         '--force' => true,
         '--answers' => json_encode([
-            'icons' => 'lucide',
             'tasks' => ['partials-to-components', 'namespace-components', 'position-toasts', 'single-layout', 'flatten-layouts', 'remove-flux-pro-source', 'remove-flux-overrides'],
         ]),
     ])->assertSuccessful();
@@ -264,7 +228,6 @@ it('groups promoted partials along with everything else', function (): void {
     $this->artisan('refit', [
         '--force' => true,
         '--answers' => json_encode([
-            'icons' => 'keep',
             'tasks' => ['partials-to-components', 'namespace-components'],
         ]),
     ])->assertSuccessful();

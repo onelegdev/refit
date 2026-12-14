@@ -4,12 +4,8 @@ declare(strict_types=1);
 
 namespace Onelegdev\Refit\Contracts;
 
-use Onelegdev\Refit\Icons\IconStrategy;
 use Onelegdev\Refit\Libraries\Vocabulary;
-use Onelegdev\Refit\Plan\Plan;
-use Onelegdev\Refit\Plan\Report;
 use Onelegdev\Refit\Project\LibraryInstall;
-use Onelegdev\Refit\Project\Project;
 use Onelegdev\Refit\Refit;
 
 /**
@@ -49,16 +45,4 @@ interface Library
      * This library's footprint in a project, or null when it is not installed.
      */
     public function detect(string $root): ?LibraryInstall;
-
-    /**
-     * The icon answers this target can offer.
-     *
-     * Libraries resolve icons differently enough that the question is theirs to
-     * ask: Flux overrides artwork through a view directory.
-     *
-     * @return list<IconStrategy>
-     */
-    public function iconStrategies(): array;
-
-    public function planIcons(Plan $plan, Project $project, IconStrategy $strategy, Report $report): void;
 }
