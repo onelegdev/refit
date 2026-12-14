@@ -34,8 +34,14 @@ declare(strict_types=1);
 |   --no-link         Skip wiring this checkout into the application.
 |   --no-node         Skip installing and building NPM dependencies.
 |   --phpunit         Install PHPUnit instead of Pest.
-|   --git             Initialise a Git repository in each application.
+|   --git             Initialise a Git repository in each application and commit it.
 |   --help            Show this help.
+|
+| Both installers are driven: the Laravel CLI (`laravel` 0.3 and later), which
+| asks PHP or Rust first and takes no `--no-interaction` or `--git`, and the
+| older laravel/installer, which takes both. The Git repository is set up here
+| rather than by either of them, after refit is wired in, so the working tree
+| is clean and `php artisan refit` runs without `--force`.
 |
 | The WorkOS variations install without credentials. Their pages render, but
 | signing in needs WORKOS_* values in the application's .env.
@@ -108,6 +114,18 @@ function main(array $argv): int
         return 1;
     }
 
+    $git = null;
+
+    if (isset($options['git'])) {
+        $git = locate('git');
+
+        if ($git === null) {
+            error('Git is required for --git.');
+
+            return 1;
+        }
+    }
+
     $variants = selectedVariants($options['only'] ?? null);
 
     if ($variants === []) {
@@ -151,6 +169,10 @@ function main(array $argv): int
             if (! linkPackage($composer, $path, $package)) {
                 return 1;
             }
+        }
+
+        if ($git !== null && ! commit($git, $path, $name)) {
+            return 1;
         }
 
         $installed[$name] = $path;
@@ -239,16 +261,17 @@ function install(string $installer, string $name, array $flags, string $destinat
 {
     $database = $options['database'] ?? '';
 
-    $command = array_merge([$installer, 'new', PREFIX.$name], $flags, [
+    $command = array_merge([$installer, 'new'], isLaravelCli($installer) ? ['--php'] : [], [PREFIX.$name], $flags, [
         '--database='.($database !== '' ? $database : 'sqlite'),
         isset($options['phpunit']) ? '--phpunit' : '--pest',
         isset($options['no-node']) ? '--no-node' : '--npm',
         '--no-boost',
-        '--no-interaction',
     ]);
 
-    if (isset($options['git'])) {
-        $command[] = '--git';
+    // The Laravel CLI asks nothing once every choice is a flag, and rejects
+    // `--no-interaction`; the older installer needs it to stop asking.
+    if (! isLaravelCli($installer)) {
+        $command[] = '--no-interaction';
     }
 
     if (isset($options['force'])) {
@@ -259,6 +282,45 @@ function install(string $installer, string $name, array $flags, string $destinat
         error("  {$name}: `laravel new` failed.");
 
         return false;
+    }
+
+    return true;
+}
+
+/**
+ * Whether `laravel` is the Laravel CLI rather than the older laravel/installer.
+ *
+ * The CLI installs Laravel for PHP or for Rust, and asks which unless told
+ * with `--php`. The older installer has no such flag and fails on it.
+ */
+function isLaravelCli(string $installer): bool
+{
+    static $cli = [];
+
+    // A whole word, since both installers also list `--phpunit`.
+    return $cli[$installer] ??= preg_match(
+        '/--php\b/',
+        (string) shell_exec(escapeshellarg($installer).' new --help 2>&1'),
+    ) === 1;
+}
+
+/**
+ * Put an installed application under Git, with everything so far committed.
+ */
+function commit(string $git, string $path, string $name): bool
+{
+    $steps = [
+        [$git, 'init', '--quiet'],
+        [$git, 'add', '--all'],
+        [$git, 'commit', '--quiet', '--allow-empty', '--message', "Install the {$name} starter kit"],
+    ];
+
+    foreach ($steps as $step) {
+        if (run($step, $path) !== 0) {
+            error('  Unable to commit ['.basename($path).'].');
+
+            return false;
+        }
     }
 
     return true;
