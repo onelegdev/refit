@@ -43,48 +43,6 @@ final class TagRewriter
     }
 
     /**
-     * Rewrite the literal value of named attributes on tags under a prefix.
-     *
-     * The callback receives the tag, the attribute, and its current value, and
-     * returns a replacement or null to leave it alone. Bound and boolean
-     * attributes are skipped: their value is a PHP expression, not a literal.
-     *
-     * @param  list<string>  $names
-     * @param  callable(Tag, Attribute, string): (string|null)  $callback
-     */
-    public function rewriteAttributeValues(
-        string $source,
-        string $prefix,
-        array $names,
-        callable $callback,
-    ): string {
-        $edits = new Edits;
-
-        foreach ($this->parser->parse($source, $prefix) as $tag) {
-            foreach ($tag->attributes as $attribute) {
-                if (! in_array($attribute->name, $names, true)) {
-                    continue;
-                }
-
-                if ($attribute->isBound() || $attribute->isBoolean() || $attribute->quote === '') {
-                    continue;
-                }
-
-                $value = (string) $attribute->value;
-                $replacement = $callback($tag, $attribute, $value);
-
-                if ($replacement === null || $replacement === $value) {
-                    continue;
-                }
-
-                $edits->replace($attribute->valueOffset(), $attribute->valueLength(), $replacement);
-            }
-        }
-
-        return $edits->apply($source);
-    }
-
-    /**
      * Add an attribute to every tag with the given name that lacks it.
      *
      * A tag that already names the attribute — literally or bound — is left
@@ -108,70 +66,6 @@ final class TagRewriter
                 $tag->nameOffset() + strlen($name),
                 0,
                 sprintf(' %s="%s"', $attribute, $value),
-            );
-        }
-
-        return $edits->apply($source);
-    }
-
-    /**
-     * Drop attributes from tags under a prefix, whitespace and all.
-     *
-     * The callback decides per attribute. The run of whitespace in front of the
-     * attribute goes with it, so a multi-line tag closes up instead of keeping a
-     * blank line where the attribute used to be.
-     *
-     * @param  callable(Tag, Attribute): bool  $callback
-     */
-    public function removeAttributes(string $source, string $prefix, callable $callback): string
-    {
-        $edits = new Edits;
-
-        foreach ($this->parser->parse($source, $prefix) as $tag) {
-            foreach ($tag->attributes as $attribute) {
-                if (! $callback($tag, $attribute)) {
-                    continue;
-                }
-
-                $start = $attribute->offset;
-
-                while ($start > 0 && in_array($source[$start - 1], TagParser::WHITESPACE, true)) {
-                    $start--;
-                }
-
-                $edits->replace($start, $attribute->offset + $attribute->length - $start, '');
-            }
-        }
-
-        return $edits->apply($source);
-    }
-
-    /**
-     * Rewrite the dotted suffix of tags such as `<flux:icon.home />`.
-     *
-     * @param  callable(string): (string|null)  $callback
-     */
-    public function rewriteNameSuffix(string $source, string $prefix, callable $callback): string
-    {
-        $edits = new Edits;
-
-        foreach ($this->parser->parse($source, $prefix) as $tag) {
-            $suffix = $tag->nameAfter($prefix);
-
-            if ($suffix === null || $suffix === '') {
-                continue;
-            }
-
-            $replacement = $callback($suffix);
-
-            if ($replacement === null || $replacement === $suffix) {
-                continue;
-            }
-
-            $edits->replace(
-                $tag->nameOffset() + strlen($prefix),
-                strlen($suffix),
-                $replacement,
             );
         }
 

@@ -50,13 +50,6 @@ it('does not match a tag that merely starts with the prefix', function (): void 
         ->toBe(['x-app-logo-icon', 'x-app-logo']);
 });
 
-it('reads the dotted suffix off a namespaced tag', function (): void {
-    $tags = $this->parser->parse('<flux:icon.chevron-down class="size-4" />', 'flux:');
-
-    expect($tags[0]->nameAfter('flux:icon.'))->toBe('chevron-down')
-        ->and($tags[0]->nameAfter('flux:input'))->toBeNull();
-});
-
 it('reports offsets that address the tag inside the source', function (): void {
     $source = 'before <flux:input required /> after';
 

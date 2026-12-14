@@ -43,14 +43,4 @@ final class Tag
     {
         return $this->offset + 1;
     }
-
-    /**
-     * The trailing portion of a dotted tag name, e.g. `home` for `flux:icon.home`.
-     */
-    public function nameAfter(string $prefix): ?string
-    {
-        return str_starts_with($this->name, $prefix)
-            ? substr($this->name, strlen($prefix))
-            : null;
-    }
 }
